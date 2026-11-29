@@ -1,5 +1,5 @@
 /**
- * MÃ ĐỒNG BỘ 2 CHIỀU CHO APP HÀ GYM (v30 — TỰ ĐỘNG GHI & CHỐNG TRÙNG LẶP DÒNG)
+ * MÃ ĐỒNG BỘ 2 CHIỀU CHO APP HÀ GYM (v31 — TỰ ĐỘNG GHI, KHÓA ĐỒNG THỜI & CHỐNG TRÙNG LẶP DÒNG)
  * Hướng dẫn gắn vào Sheet (Chỉ làm 1 lần, dùng vĩnh viễn):
  * 1. Mở file Google Sheet: https://docs.google.com/spreadsheets/d/1pPayEETE_yoW9lzxYy3Qdd2GV5yEqp1uQZq285eK-wQ/edit
  * 2. Trên thanh menu bấm: Tiện ích mở rộng (Extensions) -> Apps Script
@@ -31,12 +31,14 @@ function normDate(raw) {
 function doGet() {
   return jsonResponse({
     ok: true,
-    service: 'Ha Gym Cloud Sync v30',
+    service: 'Ha Gym Cloud Sync v31',
     sheetId: SPREADSHEET_ID
   });
 }
 
 function doPost(e) {
+  const lock = typeof LockService !== 'undefined' ? LockService.getScriptLock() : null;
+  if (lock) lock.waitLock(15000);
   try {
     const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
     const payload = JSON.parse(e.postData.contents);
@@ -51,7 +53,7 @@ function doPost(e) {
       for (let i = 1; i < displayVals.length; i++) {
         const dKey = normDate(displayVals[i][0]);
         const exKey = String(displayVals[i][3] || '').trim();
-        if (dKey && exKey) {
+        if (dKey && exKey && !rowIndexMap[dKey + '|' + exKey]) {
           rowIndexMap[dKey + '|' + exKey] = i + 1; // 1-based sheet row
         }
       }
@@ -68,7 +70,7 @@ function doPost(e) {
         const rowValues = [
           "'" + dStr, // Giữ chuẩn chuỗi DD/MM/YYYY, chống Google Sheet đảo tháng/ngày kiểu Mỹ
           Number(r.week) || '',
-          r.workout || '9 Bài Chuẩn (22 Hiệp)',
+          r.workout || '10 Bài Chuẩn (25 Hiệp)',
           exStr,
           Number(r.weight) || 0,
           Number(r.reps) || 0,
@@ -157,6 +159,8 @@ function doPost(e) {
     return jsonResponse({ ok: false, error: 'Unknown action: ' + action });
   } catch (err) {
     return jsonResponse({ ok: false, error: String(err) });
+  } finally {
+    if (lock) lock.releaseLock();
   }
 }
 
