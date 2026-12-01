@@ -1555,16 +1555,36 @@ function getExerciseStats(ex, options = {}) {
 }
 
 function getTargetSetsCount(ex) {
+  if (state.workoutMode === 'STRONGLIFTS') {
+    return ['EX08', 'EX15', 'EX09', 'EX16'].includes(ex.id) ? 3 : 2;
+  }
   if (state.workoutMode === 'WORKOUT_A' && ex.setsA) return ex.setsA;
   if (state.workoutMode === 'WORKOUT_B' && ex.setsB) return ex.setsB;
   return ex.sets;
+}
+
+function getTargetRepRange(ex) {
+  if (state.workoutMode === 'STRONGLIFTS' && ['EX08', 'EX15', 'EX09', 'EX16'].includes(ex.id)) {
+    return { repMin: 5, repMax: 5 };
+  }
+  return { repMin: ex.repMin, repMax: ex.repMax };
+}
+
+function getTargetRestSec(ex) {
+  if (state.workoutMode === 'STRONGLIFTS' && ['EX08', 'EX15', 'EX09', 'EX16'].includes(ex.id)) {
+    return Math.max(ex.restSec, 120);
+  }
+  return ex.restSec;
 }
 
 function initTodayDefaults() {
   EXERCISES.forEach(ex => {
     const stats = getExerciseStats(ex, { excludeToday: true });
     const numSets = getTargetSetsCount(ex);
-    const defaultRep = Math.min(ex.repMax, Math.max(ex.repMin, stats.recReps || ex.repMax));
+    const { repMin, repMax } = getTargetRepRange(ex);
+    const defaultRep = state.workoutMode === 'STRONGLIFTS' && repMax === 5
+      ? 5
+      : Math.min(repMax, Math.max(repMin, stats.recReps || repMax));
     if (!state.todaySession[ex.id]) {
       state.todaySession[ex.id] = {
         weight: stats.recWeight,
@@ -1649,9 +1669,11 @@ function syncTodaySessionToLogs(dateOverride = null) {
   const targetDate = normalizeDateVN(dateOverride || state.todaySessionDate || getTodayDateKey());
   const workoutLabel = state.workoutMode === 'ESSENTIAL_7'
     ? '8 Bài Chuẩn (18 Hiệp)'
-    : state.workoutMode === 'WORKOUT_A'
-      ? 'Workout A'
-      : 'Workout B';
+    : state.workoutMode === 'STRONGLIFTS'
+      ? 'StrongLifts 3×5 (14 Hiệp)'
+      : state.workoutMode === 'WORKOUT_A'
+        ? 'Workout A'
+        : 'Workout B';
 
   const baseLogCount = state.logs.filter(l => normalizeDateVN(l.date) !== targetDate).length;
   const weekNum = Math.max(6, Math.ceil((baseLogCount + 1) / 6));
@@ -1671,7 +1693,8 @@ function syncTodaySessionToLogs(dateOverride = null) {
       const totalReps = activeSets.reduce((acc, st) => acc + Number(st.reps), 0);
       const w = Number(s.weight) || 0;
       const vol = w * totalReps;
-      const allHitMax = activeSets.length >= numSets && activeSets.every(st => Number(st.reps) >= ex.repMax);
+      const { repMax } = getTargetRepRange(ex);
+      const allHitMax = activeSets.length >= numSets && activeSets.every(st => Number(st.reps) >= repMax);
       const nextW = allHitMax ? w + ex.inc : w;
       const durSec = getExerciseElapsedSec(s);
       const exCal = getExerciseCalorieInfo(ex, w, s.sets, numSets, bodyW, s);
@@ -1781,6 +1804,11 @@ function getTodayExercises() {
     const order = ['EX08', 'EX11', 'EX12', 'EX07', 'EX15', 'EX09', 'EX10', 'EX13', 'EX14'];
     return order.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
   }
+  if (state.workoutMode === 'STRONGLIFTS') {
+    // StrongLifts 3x5 (5 bài nặng · 14 hiệp · Tầng 2 -> Tầng 1 · Nghỉ 120s)
+    const order = ['EX08', 'EX12', 'EX15', 'EX09', 'EX16'];
+    return order.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
+  }
   return EXERCISES;
 }
 
@@ -1788,6 +1816,7 @@ function getSlotLabel(ex) {
   if (state.workoutMode === 'ESSENTIAL_7') return ex.slotE7 || ex.slot2F || ex.id;
   if (state.workoutMode === 'WORKOUT_A') return ex.slotA || 'Tùy chọn';
   if (state.workoutMode === 'WORKOUT_B') return ex.slotB || 'Tùy chọn';
+  if (state.workoutMode === 'STRONGLIFTS') return ['EX08', 'EX15', 'EX09', 'EX16'].includes(ex.id) ? 'SL 3×5' : 'SL Core';
   return ex.id;
 }
 
@@ -2810,7 +2839,9 @@ let segPillPos = 0;
 function getModeIndex(mode) {
   if (mode === 'ESSENTIAL_7') return 0;
   if (mode === 'WORKOUT_A') return 1;
-  return 2; // 'WORKOUT_B'
+  if (mode === 'WORKOUT_B') return 2;
+  if (mode === 'STRONGLIFTS') return 3;
+  return 0;
 }
 
 function setWorkoutMode(mode) {
@@ -3083,7 +3114,7 @@ function toggleSetDone(exId, setIdx) {
   const targetSet = s.sets[setIdx];
   targetSet.done = !targetSet.done;
   if (targetSet.done && (!targetSet.reps || targetSet.reps <= 0)) {
-    targetSet.reps = ex.repMax;
+    targetSet.reps = getTargetRepRange(ex).repMax;
   }
   if (exId === 'EX14' && targetSet.done) {
     getTodayActivity().farmerDone = true;
@@ -3144,10 +3175,11 @@ function toggleSetDone(exId, setIdx) {
     const latestBody = state.body[state.body.length - 1] || { weight: 74.0 };
     const bodyW = Number(latestBody.weight) || 74.0;
     const exCal = getExerciseCalorieInfo(ex, s.weight, s.sets, numSets, bodyW, s);
+    const restSecTarget = getTargetRestSec(ex);
     if (doneCount >= numSets) {
-      startRestTimer(ex.restSec, `✓ Xong ${ex.title} · ${formatDurationCompact(s.durationSec)} · ${exCal.burnedKcal} kcal`);
+      startRestTimer(restSecTarget, `✓ Xong ${ex.title} · ${formatDurationCompact(s.durationSec)} · ${exCal.burnedKcal} kcal`);
     } else {
-      startRestTimer(ex.restSec, `${ex.title} · Hiệp ${setIdx + 1}`);
+      startRestTimer(restSecTarget, `${ex.title} · Hiệp ${setIdx + 1}`);
     }
   } else {
     hapticTap(8);
@@ -3369,8 +3401,8 @@ function renderTodayTab() {
         ? 'Chặng 1 · Tầng 2 (Khởi động & Tập máy Tầng 2 trước)'
         : 'Chặng 2 · Đi xuống Tầng 1 (Tập xong về luôn)';
       const floorMeta = currentFloor === 2
-        ? (state.workoutMode === 'ESSENTIAL_7' ? '3 bài · 7 hiệp · ~14p' : state.workoutMode === 'WORKOUT_A' ? '2 bài · ~10 phút' : '4 bài · ~21 phút')
-        : (state.workoutMode === 'ESSENTIAL_7' ? '5 bài · 11 hiệp · ~24p' : state.workoutMode === 'WORKOUT_A' ? '7 bài · ~34 phút' : '5 bài · ~26 phút');
+        ? (state.workoutMode === 'ESSENTIAL_7' ? '3 bài · 7 hiệp · ~14p' : state.workoutMode === 'STRONGLIFTS' ? '2 bài · 5 hiệp · ~12p' : state.workoutMode === 'WORKOUT_A' ? '2 bài · ~10 phút' : '4 bài · ~21 phút')
+        : (state.workoutMode === 'ESSENTIAL_7' ? '5 bài · 11 hiệp · ~24p' : state.workoutMode === 'STRONGLIFTS' ? '3 bài nặng · 9 hiệp · ~26p' : state.workoutMode === 'WORKOUT_A' ? '7 bài · ~34 phút' : '5 bài · ~26 phút');
       listHtml += `
         <div class="section-header">
           <span class="section-title">${floorTitle}</span>
@@ -3415,12 +3447,14 @@ function renderTodayTab() {
     }
 
     let setRowsHtml = '';
+    const { repMin: tgtMin, repMax: tgtMax } = getTargetRepRange(ex);
+    const repRangeLabel = tgtMin === tgtMax ? `${tgtMax} ${unitLbl} (Nặng)` : `${tgtMin}–${tgtMax} ${unitLbl}`;
     for (let i = 0; i < numSets; i++) {
-      const st = s.sets[i] || { reps: ex.repMax, done: false };
+      const st = s.sets[i] || { reps: tgtMax, done: false };
       setRowsHtml += `
         <div class="set-row ${st.done ? 'done' : ''}">
           <span class="set-index">Hiệp ${i + 1}</span>
-          <span class="set-target tabular">${ex.repMin}–${ex.repMax} ${unitLbl} · ${ex.rir}</span>
+          <span class="set-target tabular">${repRangeLabel} · ${ex.rir}</span>
           <div class="set-reps-box">
             <input type="text" inputmode="numeric" pattern="[0-9]*" class="set-reps-field tabular" value="${st.reps}"
               onfocus="this.select()" onchange="updateSetReps('${ex.id}', ${i}, this.value)" aria-label="Số ${unitLbl} hiệp ${i + 1}">
@@ -3515,12 +3549,13 @@ function renderTodayTab() {
       </div>
     </div>
 
-    <!-- Sliding Segmented Control (8 Bài Chuẩn | Buổi A | Buổi B) -->
+    <!-- Sliding Segmented Control (8 Bài Chuẩn | Buổi A | Buổi B | SL 3×5) -->
     <div class="segmented-control">
       <div id="segPill" class="segmented-pill" style="transform:translateX(${modeIdx * 100}%);"></div>
       <button class="seg-btn ${state.workoutMode === 'ESSENTIAL_7' ? 'active' : ''}" onclick="setWorkoutMode('ESSENTIAL_7')">8 Bài Chuẩn</button>
       <button class="seg-btn ${state.workoutMode === 'WORKOUT_A' ? 'active' : ''}" onclick="setWorkoutMode('WORKOUT_A')">Buổi A</button>
       <button class="seg-btn ${state.workoutMode === 'WORKOUT_B' ? 'active' : ''}" onclick="setWorkoutMode('WORKOUT_B')">Buổi B</button>
+      <button class="seg-btn ${state.workoutMode === 'STRONGLIFTS' ? 'active' : ''}" onclick="setWorkoutMode('STRONGLIFTS')">SL 3×5</button>
     </div>
 
     <!-- Weekly Discipline Streak Banner (Min 3 Sessions/Week × Min 3 Exercises/Session) -->
@@ -3663,7 +3698,7 @@ function renderProgressTab() {
     let dKey = normalizeDateVN(l.date);
     if (dKey === '10/01/2026' && String(l.week) === '2') dKey = '01/10/2026';
     if (!sessionMap.has(dKey)) {
-      sessionMap.set(dKey, { date: dKey, countA: 0, countB: 0, e10: false, e9: false, e8: false, e7: false, full: false, exSet: new Set(), vol: 0, lastTag: l.workout });
+      sessionMap.set(dKey, { date: dKey, countA: 0, countB: 0, sl: false, e10: false, e9: false, e8: false, e7: false, full: false, exSet: new Set(), vol: 0, lastTag: l.workout });
     }
     const item = sessionMap.get(dKey);
     const exName = String(l.exercise || '').trim();
@@ -3671,7 +3706,8 @@ function renderProgressTab() {
     item.vol += Number(l.volume) || 0;
     item.lastTag = l.workout;
     const wStr = String(l.workout || '').toUpperCase();
-    if (wStr.includes('10 BÀI')) item.e10 = true;
+    if (wStr.includes('STRONGLIFT') || wStr.includes('3×5') || wStr.includes('3X5')) item.sl = true;
+    else if (wStr.includes('10 BÀI')) item.e10 = true;
     else if (wStr.includes('9 BÀI')) item.e9 = true;
     else if (wStr.includes('8 BÀI')) item.e8 = true;
     else if (wStr.includes('7 BÀI')) item.e7 = true;
@@ -3684,7 +3720,10 @@ function renderProgressTab() {
     const exCount = s.exSet.size;
     let label = 'Buổi A';
     let color = 'var(--green)';
-    if (s.e10) {
+    if (s.sl) {
+      label = 'StrongLifts 3×5';
+      color = 'var(--red)';
+    } else if (s.e10) {
       label = '10 Bài Chuẩn';
       color = 'var(--blue)';
     } else if (s.e9) {
@@ -4296,10 +4335,10 @@ async function saveWebhookUrl() {
 
 async function copyAppsScriptCode() {
   try {
-    const res = await fetch('./google-apps-script.gs?v=32', { cache: 'no-store' });
+    const res = await fetch('./google-apps-script.gs?v=33', { cache: 'no-store' });
     const code = await res.text();
     await navigator.clipboard.writeText(code);
-    showToast('Đã sao chép mã Google Apps Script v32');
+    showToast('Đã sao chép mã Google Apps Script v33');
   } catch (e) {
     showToast('Mở file google-apps-script.gs để chép mã');
   }
@@ -4394,7 +4433,7 @@ window.addEventListener('DOMContentLoaded', () => {
       refreshing = true;
       window.location.reload();
     });
-    navigator.serviceWorker.register('./sw.js?v=32', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('./sw.js?v=33', { updateViaCache: 'none' })
       .then((reg) => {
         reg.update();
       })
