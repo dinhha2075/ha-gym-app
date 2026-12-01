@@ -74,7 +74,7 @@ function rubberband(overshoot, dimension, constant = 0.55) {
 }
 
 // ============================================================================
-// 2. CANONICAL EXERCISE DATA (15 Exercises — Paired with Live Google Sheet)
+// 2. CANONICAL EXERCISE DATA (16 Exercises — Paired with Live Google Sheet)
 // ============================================================================
 const EXERCISES = [
   {
@@ -249,8 +249,8 @@ const EXERCISES = [
   {
     id: 'EX08',
     name: 'Incline Chest Press - Ghế nghiêng đẩy ngực trên máy',
-    title: 'Incline Chest Press',
-    vnSub: 'Ngực trên · Máy Vàng-Đen lắp tạ Tầng 2 (+2.5kg/bên)',
+    title: 'Ngồi/Nằm Đẩy Ngực Ghế Vàng',
+    vnSub: 'Ghế Vàng Tầng 2 (t2_incline_press) · Ngả nghiêng (+2.5kg/bên)',
     floor: 2,
     slotE7: 'T2-1',
     slot2F: 'T2-1',
@@ -444,6 +444,32 @@ const EXERCISES = [
     cues: 'Bài vua StrongLifts đốt calo & kích hoạt toàn thân: BẮT BUỘC cài 2 thanh chốt đỡ an toàn (Safety Pins) cao ngang nếp gấp hông dưới đáy squat trước khi gánh — nếu đuối chỉ cần ngồi hạ thanh tạ lên chốt đỡ và bước ra ngoài, an toàn tuyệt đối 100%. Gánh nháp 1 hiệp thanh nhẹ (20–40kg × 6), vào 3 hiệp chính × 6–8 lần, hít sâu gồng cứng bụng (bracing) đẩy mông nhẹ ra sau rồi ngồi xuống sâu ngang đùi song song sàn, đạp gót chân đứng thẳng. Đủ 8/8/8 lần buổi sau lắp thêm 2.5kg mỗi bên (+5kg).',
     mistakes: 'Quên cài chốt đỡ an toàn; nhón gót khi ngồi xuống; chụm 2 đầu gối vào trong; gù lưng dưới.',
     alt: 'Máy V-Squat Vàng-Đen Tầng 1 / Leg Press 45°'
+  },
+  {
+    id: 'EX16',
+    name: 'Dumbbell Shoulder Press - Ngồi ghế đẩy tạ đơn qua vai',
+    title: 'Ngồi Đẩy Tạ Đơn Qua Vai',
+    vnSub: 'Ngồi ghế dốc 75–85° · Dàn Tạ đơn gương Tầng 1 (+2.5kg/tay)',
+    floor: 1,
+    slotE7: 'T1-6',
+    slot2F: 'T1-6',
+    slotA: 'A-5',
+    slotB: null,
+    muscle: 'Cơ vai trước & giữa (Deltoids), Tay sau',
+    equip: 'Ghế tựa dốc 75–85° + Cặp Tạ đơn tại dàn gương Tầng 1 (Ghi số kg 1 bên tay · Tăng +2.5kg/tay khi đủ 12/12)',
+    sets: 2,
+    setsA: 3,
+    repMin: 8,
+    repMax: 12,
+    wUnit: 'kg/tay',
+    rir: '1–2 RIR',
+    restSec: 90,
+    inc: 2.5,
+    video: 'https://www.youtube.com/watch?v=qEwKCR5JCog',
+    image: 'https://www.muscleandstrength.com/exercises/seated-dumbbell-press.html',
+    cues: 'Thay cho máy đẩy vai nặng gãy chốt: Dựng lưng ghế dốc khoảng 75–85° trước gương Tầng 1, chọn cặp tạ đơn vừa tay (10–12.5kg/tay). Hơi khép cùi chỏ về trước 20–30° (tránh mở ngang 90° cấn khớp vai), siết bụng không ưỡn lưng dưới, đẩy thẳng qua đầu gần chạm nhẹ đỉnh và hạ chậm về ngang tai.',
+    mistakes: 'Mở cùi chỏ ngang 90° gây đau vai; ngả võng thắt lưng; va mạnh 2 quả tạ trên đỉnh.',
+    alt: 'Đứng đẩy tạ đòn (OHP) / Máy Vai Vàng-Đen Tầng 1'
   }
 ];
 
@@ -496,7 +522,16 @@ const INITIAL_LOGS = [
   { date: '28/11/2026', week: 7, workout: '9 Bài Chuẩn (22 Hiệp)', exercise: 'Farmer Hold - Xách tạ đơn giữ tĩnh', weight: 22.5, reps: 90, volume: 2025, rir: 'Siết chặt', nextWeight: 25, note: 'Hiệp: 45/45 · 56s · 13 kcal' },
   { date: '28/11/2026', week: 7, workout: '9 Bài Chuẩn (22 Hiệp)', exercise: 'Wrist Curl - Cuộn cổ tay', weight: 35, reps: 16, volume: 560, rir: '0–1 RIR', nextWeight: 35, note: 'Hiệp: 8/8 · 58s · 7 kcal' },
   { date: '28/11/2026', week: 7, workout: '9 Bài Chuẩn (22 Hiệp)', exercise: 'Lat Pulldown - Kéo xô máy', weight: 45, reps: 20, volume: 900, rir: '1–2 RIR', nextWeight: 45, note: 'Hiệp: 10/10 · 4p06s · 32 kcal' },
-  { date: '28/11/2026', week: 7, workout: '9 Bài Chuẩn (22 Hiệp)', exercise: 'Leg Press - Đạp đùi', weight: 170, reps: 24, volume: 4080, rir: '1–2 RIR', nextWeight: 170, note: 'Hiệp: 8/8/8 · 3p59s · 50 kcal' }
+  { date: '28/11/2026', week: 7, workout: '9 Bài Chuẩn (22 Hiệp)', exercise: 'Leg Press - Đạp đùi', weight: 170, reps: 24, volume: 4080, rir: '1–2 RIR', nextWeight: 170, note: 'Hiệp: 8/8/8 · 3p59s · 50 kcal' },
+  { date: '01/12/2026', week: 10, workout: '10 Bài Chuẩn (25 Hiệp)', exercise: 'Incline Chest Press - Ghế nghiêng đẩy ngực trên máy', weight: 65, reps: 24, volume: 1560, rir: '1–2 RIR', nextWeight: 65, note: 'Hiệp: 10/8/6 · 5p49s · 46 kcal' },
+  { date: '01/12/2026', week: 10, workout: '10 Bài Chuẩn (25 Hiệp)', exercise: 'Hammer Curl - Cuộn tay trước búa', weight: 25, reps: 24, volume: 600, rir: '0–1 RIR', nextWeight: 25, note: 'Hiệp: 12/12 · 2p39s · 16 kcal' },
+  { date: '01/12/2026', week: 10, workout: '10 Bài Chuẩn (25 Hiệp)', exercise: 'Ab Crunch Machine - Gập bụng với máy', weight: 45, reps: 24, volume: 1080, rir: '1–2 RIR', nextWeight: 45, note: 'Hiệp: 12/12 · 2p30s · 18 kcal' },
+  { date: '01/12/2026', week: 10, workout: '10 Bài Chuẩn (25 Hiệp)', exercise: 'Barbell Squat - Gánh tạ đòn có giá đỡ', weight: 50, reps: 18, volume: 900, rir: '1–2 RIR', nextWeight: 50, note: 'Hiệp: 6/6/6 · 6p12s · 54 kcal' },
+  { date: '01/12/2026', week: 10, workout: '10 Bài Chuẩn (25 Hiệp)', exercise: 'Machine Shoulder Press - Đẩy vai máy', weight: 10, reps: 24, volume: 240, rir: '1–2 RIR', nextWeight: 15, note: 'Hiệp: 12/12 · 46s · 6 kcal' },
+  { date: '01/12/2026', week: 10, workout: '10 Bài Chuẩn (25 Hiệp)', exercise: 'Wrist Curl - Cuộn cổ tay', weight: 10, reps: 20, volume: 200, rir: '0–1 RIR', nextWeight: 10, note: 'Hiệp: 10/10 · 46s · 5 kcal' },
+  { date: '01/12/2026', week: 10, workout: '10 Bài Chuẩn (25 Hiệp)', exercise: 'Farmer Hold - Xách tạ đơn giữ tĩnh', weight: 22.5, reps: 60, volume: 1350, rir: 'Siết chặt', nextWeight: 22.5, note: 'Hiệp: 30/30 · 41s · 9 kcal' },
+  { date: '01/12/2026', week: 10, workout: '10 Bài Chuẩn (25 Hiệp)', exercise: 'Lateral Raise - Nâng vai ngang', weight: 5, reps: 21, volume: 105, rir: '1–2 RIR', nextWeight: 5, note: 'Hiệp: 12/9 · 7p30s · 38 kcal' },
+  { date: '01/12/2026', week: 10, workout: '10 Bài Chuẩn (25 Hiệp)', exercise: 'Seated Row Machine - Kéo lưng ngồi máy', weight: 60, reps: 20, volume: 1200, rir: '1–2 RIR', nextWeight: 60, note: 'Hiệp: 10/10 · 3p28s · 29 kcal' }
 ];
 
 const INITIAL_BODY = [
@@ -539,7 +574,8 @@ const DEFAULT_EX_TARGETS_3M = {
   EX12: 70,    // Ab Crunch Machine: 50kg -> 70kg
   EX13: 20,    // Reverse Wrist Curl: 10kg -> 20kg
   EX14: 30,    // Farmer Hold (mỗi tay): 20kg -> 30kg × 45s
-  EX15: 100    // Barbell Squat (có giá đỡ): 50kg -> 100kg × 6-8
+  EX15: 100,   // Barbell Squat (có giá đỡ): 50kg -> 100kg × 6-8
+  EX16: 17.5   // Ngồi ghế đẩy tạ đơn qua vai (kg/tay): 10kg -> 17.5kg/tay
 };
 
 const GOLDEN_40_TARGETS = {
@@ -649,6 +685,7 @@ let state = {
   warmupDone: false,
   todaySessionDate: '',
   todaySession: {},
+  sessionTimer: { date: '', startedAt: null, elapsedSec: 0, running: false },
   dailyActivity: {},
   logs: [...INITIAL_LOGS],
   body: [...INITIAL_BODY],
@@ -676,7 +713,7 @@ function getLastSessionInfo() {
       todaySavedCount: todayLogs.length,
       totalVol: 0,
       nextMode: 'ESSENTIAL_7',
-      nextLabel: '10 Bài Chuẩn · 25 Hiệp (Tầng 2 → Tầng 1)'
+      nextLabel: '8 Bài Chuẩn · 18 Hiệp (Tầng 2 → Tầng 1)'
     };
   }
   const lastEntry = sourceLogs[sourceLogs.length - 1];
@@ -732,7 +769,7 @@ function getLastSessionInfo() {
     todaySavedCount: todayLogs.length,
     totalVol,
     nextMode: 'ESSENTIAL_7',
-    nextLabel: '10 Bài Chuẩn · 25 Hiệp (Tầng 2 → Tầng 1)'
+    nextLabel: '8 Bài Chuẩn · 18 Hiệp (Tầng 2 → Tầng 1)'
   };
 }
 
@@ -750,6 +787,7 @@ function loadState() {
         cardioLogs: parsed.cardioLogs && parsed.cardioLogs.length ? parsed.cardioLogs : [...INITIAL_CARDIO_LOGS],
         exTargets3M: { ...DEFAULT_EX_TARGETS_3M, ...(parsed.exTargets3M || {}) },
         bodyTargets3M: { ...DEFAULT_BODY_TARGETS_3M, ...(parsed.bodyTargets3M || {}) },
+        sessionTimer: parsed.sessionTimer || { date: '', startedAt: null, elapsedSec: 0, running: false },
         dailyActivity: parsed.dailyActivity || {}
       };
       if (state.exTargets3M && state.exTargets3M.EX01 === 200) {
@@ -763,12 +801,15 @@ function loadState() {
       }
     }
   } catch (e) {}
-  // Default to the unified Essential 7 routine so all 7 core lifts progress every week
+  // Default to the unified Essential routine so all core lifts progress smoothly
   if (!state.userManuallySelectedMode || state.workoutMode === '2FLOOR') {
     state.workoutMode = 'ESSENTIAL_7';
   }
 
   const todayKey = getTodayDateKey();
+  if (!state.sessionTimer || normalizeDateVN(state.sessionTimer.date) !== todayKey) {
+    state.sessionTimer = { date: todayKey, startedAt: null, elapsedSec: 0, running: false };
+  }
   const prevDateKey = normalizeDateVN(state.todaySessionDate);
   if (!prevDateKey) {
     state.todaySessionDate = todayKey;
@@ -1607,7 +1648,7 @@ function hydrateTodayFromLogs(targetDate) {
 function syncTodaySessionToLogs(dateOverride = null) {
   const targetDate = normalizeDateVN(dateOverride || state.todaySessionDate || getTodayDateKey());
   const workoutLabel = state.workoutMode === 'ESSENTIAL_7'
-    ? '10 Bài Chuẩn (25 Hiệp)'
+    ? '8 Bài Chuẩn (18 Hiệp)'
     : state.workoutMode === 'WORKOUT_A'
       ? 'Workout A'
       : 'Workout B';
@@ -1725,15 +1766,15 @@ function scheduleCloudSync() {
 }
 
 function getTodayExercises() {
-  // Default: Tinh Nhuệ 10 Bài Chuẩn + Squat Có Giá Đỡ + Kẹp Cổ Tay (25 hiệp · Tầng 2 -> Tầng 1)
+  // Default: Tinh Nhuệ 8 Bài Chuẩn (18 hiệp · Tầng 2 -> Tầng 1 · ~38 phút)
   if (state.workoutMode === 'ESSENTIAL_7') {
-    // Chặng 1 Tầng 2 (4 trạm · 9 hiệp): EX08 Ngực trên (3h) -> EX11 Hammer/Reverse Curl (2h) -> EX12 Gập bụng (2h) -> EX04 Đẩy vai MULTI PRESS Tầng 2 (2h)
-    // Chặng 2 Tầng 1 (6 bài + kẹp cổ tay · 16 hiệp): EX15 Barbell Squat Rack/Smith (3h) -> EX01 Đạp đùi (3h) -> EX03 Kéo xô (2h) -> EX09 Kéo lưng/Vai sau (2h) -> EX10 Nâng vai ngang (2h) + EX06 Cuộn cổ tay (2h) -> EX14 Farmer Hold 45s (2h)
-    const order = ['EX08', 'EX11', 'EX12', 'EX04', 'EX15', 'EX01', 'EX03', 'EX09', 'EX10', 'EX06', 'EX14'];
+    // Chặng 1 Tầng 2 (3 bài · 7 hiệp · ~14p): EX08 Ngồi/Nằm Đẩy Ngực Ghế Vàng (3h) -> EX11 Hammer/Reverse Curl (2h) -> EX12 Gập bụng (2h)
+    // Chặng 2 Tầng 1 (5 bài · 11 hiệp · ~24p): EX15 Barbell Squat Có Giá Đỡ (3h) -> EX09 Kéo lưng/Vai sau (2h) -> EX16 Ngồi Đẩy Tạ Đơn Qua Vai (2h) -> EX10 Nâng vai ngang (2h) -> EX14 Farmer Hold/Walk 45s (2h)
+    const order = ['EX08', 'EX11', 'EX12', 'EX15', 'EX09', 'EX16', 'EX10', 'EX14'];
     return order.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
   }
   if (state.workoutMode === 'WORKOUT_A') {
-    const order = ['EX02', 'EX12', 'EX04', 'EX15', 'EX01', 'EX03', 'EX05', 'EX06', 'EX14'];
+    const order = ['EX02', 'EX12', 'EX15', 'EX01', 'EX03', 'EX16', 'EX05', 'EX06', 'EX14'];
     return order.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
   }
   if (state.workoutMode === 'WORKOUT_B') {
@@ -1773,7 +1814,7 @@ function getTodayActivity() {
 
 // Estimate & calculate burned kcal for a single exercise based on REAL measured duration (MET) + mechanical volume
 function getExerciseCalorieInfo(ex, weight, setsArr, numSets, bodyW, sessionObj = null) {
-  const compoundIds = ['EX01', 'EX02', 'EX03', 'EX04', 'EX07', 'EX08', 'EX09', 'EX15'];
+  const compoundIds = ['EX01', 'EX02', 'EX03', 'EX04', 'EX07', 'EX08', 'EX09', 'EX15', 'EX16'];
   const isCompound = compoundIds.includes(ex.id);
   const met = ex.id === 'EX15' ? 6.3 : (ex.id === 'EX01' || ex.id === 'EX14') ? 6.0 : isCompound ? 5.3 : 4.2;
   const estMinPerSet = ex.id === 'EX15' ? 2.4 : ex.id === 'EX01' ? 2.2 : isCompound ? 1.9 : 1.5;
@@ -1864,7 +1905,7 @@ function calculateEnergyStats() {
       } else {
         const ex = EXERCISES.find(e => e.name === l.exercise);
         const numSets = ex ? getTargetSetsCount(ex) : 3;
-        const compoundIds = ['EX01', 'EX02', 'EX03', 'EX04', 'EX07', 'EX08', 'EX09', 'EX15'];
+        const compoundIds = ['EX01', 'EX02', 'EX03', 'EX04', 'EX07', 'EX08', 'EX09', 'EX15', 'EX16'];
         const isCompound = ex ? compoundIds.includes(ex.id) : true;
         const met = isCompound ? 5.3 : 4.2;
         const minPerSet = isCompound ? 1.9 : 1.5;
@@ -2202,7 +2243,7 @@ const REAL_GYM_PHOTOS = {
     { label: 'Máy Nằm Sấp Móc Đùi Sau MBH · Tầng 2 (+5kg/nấc)', src: './img/gym/t2_lying_leg_curl.jpg' }
   ],
   EX08: [
-    { label: 'Máy Ngực Trên Vàng-Đen · Tầng 2 (Lắp đĩa 2.5kg/bên)', src: './img/gym/t2_incline_press.jpg' }
+    { label: 'Ghế Vàng Tầng 2 · Ngồi/Nằm đẩy ngực trên (+2.5kg/bên)', src: './img/gym/t2_incline_press.jpg' }
   ],
   EX09: [
     { label: 'Chính: Máy Row Vàng-Đen Tầng 1 (+2.5kg/bên)', src: './img/gym/t1_seated_row.jpg' },
@@ -2227,6 +2268,9 @@ const REAL_GYM_PHOTOS = {
   ],
   EX15: [
     { label: 'Khu Chân Tầng 1 · Khung Squat / V-Squat (Cài chốt đỡ ngang hông)', src: './img/gym/t1_vsquat_leg.jpg' }
+  ],
+  EX16: [
+    { label: 'Dàn Tạ Đơn Gương · Tầng 1 (Kéo ghế dốc 75–85° đẩy vai)', src: './img/gym/t1_dumbbell_zone.jpg' }
   ]
 };
 
@@ -2253,7 +2297,8 @@ const EX_PHOTOS = {
   EX12: [{ label: '1. Cố định hông', url: 'Ab_Crunch_Machine/0.jpg' }, { label: '2. Cuộn đốt sống ngực ép bụng', url: 'Ab_Crunch_Machine/1.jpg' }],
   EX13: [{ label: '1. Úp sấp lòng bàn tay', url: 'Seated_Dumbbell_Palms-Down_Wrist_Curl/0.jpg' }, { label: '2. Vểnh mu bàn tay lên', url: 'Seated_Dumbbell_Palms-Down_Wrist_Curl/1.jpg' }],
   EX14: [{ label: '1. Nhấc cặp tạ mở ngực', url: 'Farmers_Walk/0.jpg' }, { label: '2. Giữ thẳng 45s siết cẳng tay', url: 'Farmers_Walk/1.jpg' }],
-  EX15: [{ label: '1. Cài chốt đỡ ngang hông & gồng core', url: 'Barbell_Squat/0.jpg' }, { label: '2. Ngồi xuống ngang đùi song song', url: 'Barbell_Squat/1.jpg' }]
+  EX15: [{ label: '1. Cài chốt đỡ ngang hông & gồng core', url: 'Barbell_Squat/0.jpg' }, { label: '2. Ngồi xuống ngang đùi song song', url: 'Barbell_Squat/1.jpg' }],
+  EX16: [{ label: '1. Ngồi dốc 75° mở vai ngang tai', url: 'Dumbbell_Shoulder_Press/0.jpg' }, { label: '2. Đẩy thẳng qua đầu siết vai', url: 'Dumbbell_Shoulder_Press/1.jpg' }]
 };
 
 function openDetailSheet(exId) {
@@ -2838,17 +2883,77 @@ function updateSetReps(exId, setIdx, val) {
 
 let liveExTimerInterval = null;
 
+function ensureSessionTimerState() {
+  const todayKey = getTodayDateKey();
+  if (!state.sessionTimer || normalizeDateVN(state.sessionTimer.date) !== todayKey) {
+    state.sessionTimer = { date: todayKey, startedAt: null, elapsedSec: 0, running: false };
+  }
+  return state.sessionTimer;
+}
+
+function getSessionTimerSec() {
+  const st = ensureSessionTimerState();
+  const base = Math.max(0, Number(st.elapsedSec) || 0);
+  if (st.running && st.startedAt) {
+    return base + Math.max(0, Math.round((Date.now() - st.startedAt) / 1000));
+  }
+  return base;
+}
+
+function autoStartSessionTimerIfIdle() {
+  const st = ensureSessionTimerState();
+  if (!st.running && !st.startedAt && (Number(st.elapsedSec) || 0) === 0) {
+    st.running = true;
+    st.startedAt = Date.now();
+  }
+}
+
+function toggleSessionTimer() {
+  hapticTap(12);
+  const st = ensureSessionTimerState();
+  if (st.running) {
+    st.elapsedSec = getSessionTimerSec();
+    st.startedAt = null;
+    st.running = false;
+    showToast(`⏸ Tạm dừng đồng hồ buổi tập (${formatClockMMSS(st.elapsedSec)})`);
+  } else {
+    st.running = true;
+    st.startedAt = Date.now();
+    showToast('▶ Bắt đầu tính giờ tổng buổi tập!');
+  }
+  ensureLiveExTimerLoop();
+  saveState();
+  render();
+}
+
+function resetSessionTimer() {
+  hapticTap(10);
+  const todayKey = getTodayDateKey();
+  state.sessionTimer = { date: todayKey, startedAt: null, elapsedSec: 0, running: false };
+  ensureLiveExTimerLoop();
+  saveState();
+  render();
+  showToast('↺ Đã đặt lại đồng hồ tổng buổi tập');
+}
+
 function updateLiveExerciseTimers() {
   const exList = getTodayExercises();
   const latestBody = state.body[state.body.length - 1] || { weight: 74.0 };
   const bodyW = Number(latestBody.weight) || 74.0;
-  let anyRunning = false;
+  const st = ensureSessionTimerState();
+  const sessionRunning = Boolean(st.running && st.startedAt);
+  let anyRunning = sessionRunning;
+
+  if (sessionRunning && state.activeTab === 'today') {
+    const sessClockEl = document.getElementById('liveSessionClockVal');
+    if (sessClockEl) sessClockEl.textContent = formatClockMMSS(getSessionTimerSec());
+  }
 
   exList.forEach(ex => {
     const s = state.todaySession && state.todaySession[ex.id];
     if (!s || !s.startedAt || s.endedAt) return;
     const numSets = getTargetSetsCount(ex);
-    const doneCount = s.sets.slice(0, numSets).filter(st => st.done).length;
+    const doneCount = s.sets.slice(0, numSets).filter(stSet => stSet.done).length;
     if (doneCount >= numSets) return;
 
     anyRunning = true;
@@ -2886,13 +2991,16 @@ function updateLiveExerciseTimers() {
 }
 
 function ensureLiveExTimerLoop() {
-  const hasActive = Object.entries(state.todaySession || {}).some(([id, s]) => {
+  const st = ensureSessionTimerState();
+  const hasSessionRunning = Boolean(st.running && st.startedAt);
+  const hasActiveEx = Object.entries(state.todaySession || {}).some(([id, s]) => {
     if (!s || !s.startedAt || s.endedAt) return false;
     const ex = EXERCISES.find(e => e.id === id);
     const numSets = ex ? getTargetSetsCount(ex) : 3;
-    const doneCount = Array.isArray(s.sets) ? s.sets.slice(0, numSets).filter(st => st.done).length : 0;
+    const doneCount = Array.isArray(s.sets) ? s.sets.slice(0, numSets).filter(stSet => stSet.done).length : 0;
     return doneCount < numSets;
   });
+  const hasActive = hasSessionRunning || hasActiveEx;
   if (hasActive && !liveExTimerInterval) {
     liveExTimerInterval = setInterval(updateLiveExerciseTimers, 1000);
   } else if (!hasActive && liveExTimerInterval) {
@@ -2957,6 +3065,7 @@ function startExerciseTimer(exId) {
   s.endedAt = null;
   s.durationSec = 0;
   s.autoStarted = false;
+  autoStartSessionTimerIfIdle();
   ensureLiveExTimerLoop();
   saveState();
   render();
@@ -2983,6 +3092,7 @@ function toggleSetDone(exId, setIdx) {
   const doneCount = s.sets.slice(0, numSets).filter(st => st.done).length;
 
   if (targetSet.done) {
+    autoStartSessionTimerIfIdle();
     // Anti-forget fallback: backdate start if user jumped straight into Set 1 without pressing Start
     if (!s.startedAt && !s.durationSec) {
       const fallbackSec = ex.unit === 'giây' ? (Number(targetSet.reps) || 45) + 10 : 45;
@@ -3056,14 +3166,23 @@ async function saveTodayWorkout() {
   }
 
   playBell();
+  const sessSt = ensureSessionTimerState();
+  const sessTotalSec = getSessionTimerSec();
+  if (sessSt.running) {
+    sessSt.elapsedSec = sessTotalSec;
+    sessSt.startedAt = null;
+    sessSt.running = false;
+    ensureLiveExTimerLoop();
+  }
   saveState();
   render();
+  const sessTag = sessTotalSec > 0 ? ` · ${formatDurationCompact(sessTotalSec)}` : '';
 
   if (state.webhookUrl) {
     const ok = await syncLocalLogsToCloud(true);
     if (ok) {
       render();
-      showToast(`✓ Đã lưu ${todayRows.length} bài & đồng bộ lên Google Sheet`);
+      showToast(`✓ Đã lưu ${todayRows.length} bài${sessTag} & đồng bộ lên Sheet`);
       return;
     }
   }
@@ -3250,8 +3369,8 @@ function renderTodayTab() {
         ? 'Chặng 1 · Tầng 2 (Khởi động & Tập máy Tầng 2 trước)'
         : 'Chặng 2 · Đi xuống Tầng 1 (Tập xong về luôn)';
       const floorMeta = currentFloor === 2
-        ? (state.workoutMode === 'ESSENTIAL_7' ? '4 trạm · 9 hiệp · ~18p' : state.workoutMode === 'WORKOUT_A' ? '3 bài · ~16 phút' : '4 bài · ~21 phút')
-        : (state.workoutMode === 'ESSENTIAL_7' ? '6 bài + Cổ tay · 16 hiệp · ~30p' : state.workoutMode === 'WORKOUT_A' ? '6 bài · ~29 phút' : '5 bài · ~26 phút');
+        ? (state.workoutMode === 'ESSENTIAL_7' ? '3 bài · 7 hiệp · ~14p' : state.workoutMode === 'WORKOUT_A' ? '2 bài · ~10 phút' : '4 bài · ~21 phút')
+        : (state.workoutMode === 'ESSENTIAL_7' ? '5 bài · 11 hiệp · ~24p' : state.workoutMode === 'WORKOUT_A' ? '7 bài · ~34 phút' : '5 bài · ~26 phút');
       listHtml += `
         <div class="section-header">
           <span class="section-title">${floorTitle}</span>
@@ -3317,10 +3436,12 @@ function renderTodayTab() {
     const metaCalText = isCompleted && settledSec > 0
       ? `✓ ${exCal.burnedKcal} KCAL`
       : `${exCal.burnedKcal}/${exCal.estKcal} KCAL`;
+    const cardThumbSrc = (REAL_GYM_PHOTOS[ex.id] && REAL_GYM_PHOTOS[ex.id][0]?.src) || '';
 
     listHtml += `
       <div class="apple-card ${isCompleted ? 'completed' : ''}">
         <div class="card-top">
+          ${cardThumbSrc ? `<img src="${cardThumbSrc}" alt="${ex.title}" class="ex-card-thumb" loading="lazy" onclick="openDetailSheet('${ex.id}')">` : ''}
           <div onclick="openDetailSheet('${ex.id}')" style="cursor:pointer;flex:1;min-width:0;">
             <div id="exMetaTag-${ex.id}" class="ex-slot-tag tabular">${slotLabel} · TẦNG ${ex.floor} · ${metaCalText}</div>
             <div class="ex-name">${ex.title}</div>
@@ -3367,18 +3488,37 @@ function renderTodayTab() {
   const r1 = 29, c1 = 2 * Math.PI * r1, off1 = c1 - (Math.min(100, energy.workoutPct) / 100) * c1;
   const r2 = 21.5, c2 = 2 * Math.PI * r2, off2 = c2 - (Math.min(100, pct) / 100) * c2;
   const r3 = 14, c3 = 2 * Math.PI * r3, off3 = c3 - (Math.min(100, energy.stepPct) / 100) * c3;
+  const sessSt = ensureSessionTimerState();
+  const sessTotalSec = getSessionTimerSec();
+  const sessClockStr = formatClockMMSS(sessTotalSec);
 
   return `
     <!-- 1-Line Subtle Session Context -->
     <div class="session-caption tabular" onclick="setWorkoutMode('ESSENTIAL_7')" style="cursor:pointer;">
       <span>${lastSession.todaySavedCount > 0 ? `<strong style="color:var(--green);">Hôm nay: Đã lưu ${lastSession.todaySavedCount} bài ✓</strong> · Trước: ${lastSession.lastDate}` : `Trước: ${lastSession.lastLabel} (${lastSession.lastDate})`}</span>
-      <span>Chế độ: <strong>10 Bài Chuẩn · 25 Hiệp</strong> ${state.workoutMode === 'ESSENTIAL_7' ? '✓' : '→'}</span>
+      <span>Chế độ: <strong>8 Bài Chuẩn · 18 Hiệp</strong> ${state.workoutMode === 'ESSENTIAL_7' ? '✓' : '→'}</span>
     </div>
 
-    <!-- Sliding Segmented Control (10 Bài Chuẩn | Buổi A | Buổi B) -->
+    <!-- Total Session Stopwatch Bar -->
+    <div class="session-timer-bar ${sessSt.running ? 'running' : ''} tabular">
+      <div>
+        <div class="st-clock-lbl" style="color:${sessSt.running ? 'var(--green)' : 'var(--label-secondary)'};">
+          ${sessSt.running ? '● ĐANG TÍNH GIỜ BUỔI TẬP (55P)' : sessTotalSec > 0 ? '⏸ ĐÃ TẠM DỪNG BUỔI TẬP' : 'ĐỒNG HỒ TỔNG BUỔI TẬP (55P)'}
+        </div>
+        <div id="liveSessionClockVal" class="st-clock-val" style="color:${sessSt.running ? 'var(--green)' : 'var(--label-primary)'};">${sessClockStr}</div>
+      </div>
+      <div class="st-btn-group">
+        ${sessTotalSec > 0 ? `<button class="st-btn-reset" onclick="resetSessionTimer()" aria-label="Đặt lại giờ buổi tập">↺</button>` : ''}
+        <button id="sessionTimerBtn" class="st-btn-main ${sessSt.running ? 'running' : ''}" onclick="toggleSessionTimer()">
+          ${sessSt.running ? '⏸ Tạm dừng' : sessTotalSec > 0 ? '▶ Tiếp tục' : '▶ Bắt đầu buổi'}
+        </button>
+      </div>
+    </div>
+
+    <!-- Sliding Segmented Control (8 Bài Chuẩn | Buổi A | Buổi B) -->
     <div class="segmented-control">
       <div id="segPill" class="segmented-pill" style="transform:translateX(${modeIdx * 100}%);"></div>
-      <button class="seg-btn ${state.workoutMode === 'ESSENTIAL_7' ? 'active' : ''}" onclick="setWorkoutMode('ESSENTIAL_7')">10 Bài Chuẩn</button>
+      <button class="seg-btn ${state.workoutMode === 'ESSENTIAL_7' ? 'active' : ''}" onclick="setWorkoutMode('ESSENTIAL_7')">8 Bài Chuẩn</button>
       <button class="seg-btn ${state.workoutMode === 'WORKOUT_A' ? 'active' : ''}" onclick="setWorkoutMode('WORKOUT_A')">Buổi A</button>
       <button class="seg-btn ${state.workoutMode === 'WORKOUT_B' ? 'active' : ''}" onclick="setWorkoutMode('WORKOUT_B')">Buổi B</button>
     </div>
@@ -3728,7 +3868,7 @@ function renderCardioBodyTab() {
       tag: badgeTag(curProfile.measured.shoulder),
       curStr: `${curProfile.measured.shoulder ? '' : '~'}${curProfile.shoulder.toFixed(1)} cm`,
       targetStr: `${GOLDEN_40_TARGETS.shoulder.toFixed(1)} cm`,
-      sub: `Vai/Eo 1.57× (Chữ V Adonis) · EX10 Bay vai + EX04 Multi Press`,
+      sub: `Vai/Eo 1.57× (Chữ V Adonis) · EX10 Bay vai + EX16 Đẩy tạ đơn`,
       action: `openDetailSheet('EX10')`
     },
     {
@@ -4156,10 +4296,10 @@ async function saveWebhookUrl() {
 
 async function copyAppsScriptCode() {
   try {
-    const res = await fetch('./google-apps-script.gs?v=31', { cache: 'no-store' });
+    const res = await fetch('./google-apps-script.gs?v=32', { cache: 'no-store' });
     const code = await res.text();
     await navigator.clipboard.writeText(code);
-    showToast('Đã sao chép mã Google Apps Script v31');
+    showToast('Đã sao chép mã Google Apps Script v32');
   } catch (e) {
     showToast('Mở file google-apps-script.gs để chép mã');
   }
@@ -4171,6 +4311,8 @@ function resetLocalData() {
   state.body = [...INITIAL_BODY];
   state.cardioLogs = [...INITIAL_CARDIO_LOGS];
   state.todaySession = {};
+  state.sessionTimer = { date: getTodayDateKey(), startedAt: null, elapsedSec: 0, running: false };
+  ensureLiveExTimerLoop();
   initTodayDefaults();
   syncFromGoogleSheet(false);
 }
@@ -4252,7 +4394,7 @@ window.addEventListener('DOMContentLoaded', () => {
       refreshing = true;
       window.location.reload();
     });
-    navigator.serviceWorker.register('./sw.js?v=31', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('./sw.js?v=32', { updateViaCache: 'none' })
       .then((reg) => {
         reg.update();
       })
