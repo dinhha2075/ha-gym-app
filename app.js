@@ -74,7 +74,7 @@ function rubberband(overshoot, dimension, constant = 0.55) {
 }
 
 // ============================================================================
-// 2. CANONICAL EXERCISE DATA (16 Exercises — Paired with Live Google Sheet)
+// 2. CANONICAL EXERCISE DATA (17 Exercises — Paired with Live Google Sheet)
 // ============================================================================
 const EXERCISES = [
   {
@@ -470,6 +470,31 @@ const EXERCISES = [
     cues: 'Thay cho máy đẩy vai nặng gãy chốt: Dựng lưng ghế dốc khoảng 75–85° trước gương Tầng 1, chọn cặp tạ đơn vừa tay (10–12.5kg/tay). Hơi khép cùi chỏ về trước 20–30° (tránh mở ngang 90° cấn khớp vai), siết bụng không ưỡn lưng dưới, đẩy thẳng qua đầu gần chạm nhẹ đỉnh và hạ chậm về ngang tai.',
     mistakes: 'Mở cùi chỏ ngang 90° gây đau vai; ngả võng thắt lưng; va mạnh 2 quả tạ trên đỉnh.',
     alt: 'Đứng đẩy tạ đòn (OHP) / Máy Vai Vàng-Đen Tầng 1'
+  },
+  {
+    id: 'EX17',
+    name: 'Barbell Bench Press - Nằm ghế phẳng đẩy tạ đòn',
+    title: 'Barbell Bench Press (Tạ đòn)',
+    vnSub: 'Ghế nằm Tầng 2 (sau Ghế Vàng) · Không kẹp khóa khi tập 1 mình',
+    floor: 2,
+    slotE7: null,
+    slot2F: null,
+    slotA: 'A-1',
+    slotB: null,
+    muscle: 'Ngực giữa, Tay sau, Cơ ổn định vai',
+    equip: 'Ghế nằm phẳng + Thanh tạ đòn Olympic 20kg ngay sau lưng Ghế Vàng Tầng 2 (Ghi tổng tạ gồm đòn 20kg + bánh 2 bên · +2.5kg/bên = +5kg)',
+    sets: 3,
+    setsA: 3,
+    repMin: 6,
+    repMax: 8,
+    rir: '1–2 RIR',
+    restSec: 120,
+    inc: 5,
+    video: 'https://www.youtube.com/watch?v=rT7DgCr-3pg',
+    image: 'https://www.muscleandstrength.com/exercises/barbell-bench-press---medium-grip.html',
+    cues: 'Bộ ghế nằm tạ đòn đặt ngay sau lưng Ghế Vàng ở Tầng 2 vắng người: Ép chặt 2 bả vai xuống đệm, hai bàn chân cắm chắc xuống thảm, khép cùi chỏ 45–60° (cấm banh ngang 90° tránh viêm gân vai trước), hạ thanh đòn chạm nhẹ ngang ngực dưới (xương ức) rồi đẩy lên. QUY TẮC AN TOÀN TẬP 1 MÌNH: Luôn dừng ở 1–2 RIR (chắc chắn lên nổi mới hạ nhịp tiếp) và KHÔNG gắn kẹp khóa 2 đầu thanh đòn để lỡ kẹt tạ còn nghiêng đổ bánh tạ xuống thảm cao su.',
+    mistakes: 'Cố ráng cái cuối khi không có người đỡ; gắn kẹp khóa tạ khi đi tập 1 mình; banh cùi chỏ 90° ngang cổ.',
+    alt: 'EX08 Ngồi/Nằm Đẩy Ngực Ghế Vàng Tầng 2 / Máy Ngực 90° Xám'
   }
 ];
 
@@ -575,7 +600,8 @@ const DEFAULT_EX_TARGETS_3M = {
   EX13: 20,    // Reverse Wrist Curl: 10kg -> 20kg
   EX14: 30,    // Farmer Hold (mỗi tay): 20kg -> 30kg × 45s
   EX15: 100,   // Barbell Squat (có giá đỡ): 50kg -> 100kg × 6-8
-  EX16: 17.5   // Ngồi ghế đẩy tạ đơn qua vai (kg/tay): 10kg -> 17.5kg/tay
+  EX16: 17.5,  // Ngồi ghế đẩy tạ đơn qua vai (kg/tay): 10kg -> 17.5kg/tay
+  EX17: 75     // Barbell Bench Press (gồm đòn 20kg): 40kg -> 75kg × 5-8
 };
 
 const GOLDEN_40_TARGETS = {
@@ -1474,7 +1500,7 @@ function getExerciseStats(ex, options = {}) {
     (!options.excludeToday || normalizeDateVN(l.date) !== todayKey)
   );
   if (matches.length === 0) {
-    const defaultStart = ex.id === 'EX15' ? 50 : (ex.id === 'EX05' || ex.id === 'EX14') ? 20 : ex.id === 'EX07' ? 35 : 10;
+    const defaultStart = ex.id === 'EX15' ? 50 : ex.id === 'EX17' ? 40 : (ex.id === 'EX05' || ex.id === 'EX14') ? 20 : ex.id === 'EX07' ? 35 : 10;
     return {
       firstWeight: 0,
       lastWeight: 0,
@@ -1556,7 +1582,7 @@ function getExerciseStats(ex, options = {}) {
 
 function getTargetSetsCount(ex) {
   if (state.workoutMode === 'STRONGLIFTS') {
-    return ['EX08', 'EX15', 'EX09', 'EX16'].includes(ex.id) ? 3 : 2;
+    return ['EX08', 'EX15', 'EX09', 'EX16', 'EX17'].includes(ex.id) ? 3 : 2;
   }
   if (state.workoutMode === 'WORKOUT_A' && ex.setsA) return ex.setsA;
   if (state.workoutMode === 'WORKOUT_B' && ex.setsB) return ex.setsB;
@@ -1564,14 +1590,14 @@ function getTargetSetsCount(ex) {
 }
 
 function getTargetRepRange(ex) {
-  if (state.workoutMode === 'STRONGLIFTS' && ['EX08', 'EX15', 'EX09', 'EX16'].includes(ex.id)) {
+  if (state.workoutMode === 'STRONGLIFTS' && ['EX08', 'EX15', 'EX09', 'EX16', 'EX17'].includes(ex.id)) {
     return { repMin: 5, repMax: 5 };
   }
   return { repMin: ex.repMin, repMax: ex.repMax };
 }
 
 function getTargetRestSec(ex) {
-  if (state.workoutMode === 'STRONGLIFTS' && ['EX08', 'EX15', 'EX09', 'EX16'].includes(ex.id)) {
+  if (state.workoutMode === 'STRONGLIFTS' && ['EX08', 'EX15', 'EX09', 'EX16', 'EX17'].includes(ex.id)) {
     return Math.max(ex.restSec, 120);
   }
   return ex.restSec;
@@ -1797,7 +1823,7 @@ function getTodayExercises() {
     return order.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
   }
   if (state.workoutMode === 'WORKOUT_A') {
-    const order = ['EX02', 'EX12', 'EX15', 'EX01', 'EX03', 'EX16', 'EX05', 'EX06', 'EX14'];
+    const order = ['EX17', 'EX12', 'EX15', 'EX01', 'EX03', 'EX16', 'EX05', 'EX06', 'EX14'];
     return order.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
   }
   if (state.workoutMode === 'WORKOUT_B') {
@@ -1805,8 +1831,8 @@ function getTodayExercises() {
     return order.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
   }
   if (state.workoutMode === 'STRONGLIFTS') {
-    // StrongLifts 3x5 (5 bài nặng · 14 hiệp · Tầng 2 -> Tầng 1 · Nghỉ 120s)
-    const order = ['EX08', 'EX12', 'EX15', 'EX09', 'EX16'];
+    // StrongLifts 3x5 (5 bài nặng · 14 hiệp · Tầng 2 Bench + Bụng -> Tầng 1 Squat + Row + Vai · Nghỉ 120s)
+    const order = ['EX17', 'EX12', 'EX15', 'EX09', 'EX16'];
     return order.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
   }
   return EXERCISES;
@@ -1816,7 +1842,7 @@ function getSlotLabel(ex) {
   if (state.workoutMode === 'ESSENTIAL_7') return ex.slotE7 || ex.slot2F || ex.id;
   if (state.workoutMode === 'WORKOUT_A') return ex.slotA || 'Tùy chọn';
   if (state.workoutMode === 'WORKOUT_B') return ex.slotB || 'Tùy chọn';
-  if (state.workoutMode === 'STRONGLIFTS') return ['EX08', 'EX15', 'EX09', 'EX16'].includes(ex.id) ? 'SL 3×5' : 'SL Core';
+  if (state.workoutMode === 'STRONGLIFTS') return ['EX08', 'EX15', 'EX09', 'EX16', 'EX17'].includes(ex.id) ? 'SL 3×5' : 'SL Core';
   return ex.id;
 }
 
@@ -1843,9 +1869,9 @@ function getTodayActivity() {
 
 // Estimate & calculate burned kcal for a single exercise based on REAL measured duration (MET) + mechanical volume
 function getExerciseCalorieInfo(ex, weight, setsArr, numSets, bodyW, sessionObj = null) {
-  const compoundIds = ['EX01', 'EX02', 'EX03', 'EX04', 'EX07', 'EX08', 'EX09', 'EX15', 'EX16'];
+  const compoundIds = ['EX01', 'EX02', 'EX03', 'EX04', 'EX07', 'EX08', 'EX09', 'EX15', 'EX16', 'EX17'];
   const isCompound = compoundIds.includes(ex.id);
-  const met = ex.id === 'EX15' ? 6.3 : (ex.id === 'EX01' || ex.id === 'EX14') ? 6.0 : isCompound ? 5.3 : 4.2;
+  const met = ex.id === 'EX15' ? 6.3 : (ex.id === 'EX01' || ex.id === 'EX14') ? 6.0 : ex.id === 'EX17' ? 5.5 : isCompound ? 5.3 : 4.2;
   const estMinPerSet = ex.id === 'EX15' ? 2.4 : ex.id === 'EX01' ? 2.2 : isCompound ? 1.9 : 1.5;
   const volFactor = isCompound ? 0.0048 : 0.004;
 
@@ -1934,7 +1960,7 @@ function calculateEnergyStats() {
       } else {
         const ex = EXERCISES.find(e => e.name === l.exercise);
         const numSets = ex ? getTargetSetsCount(ex) : 3;
-        const compoundIds = ['EX01', 'EX02', 'EX03', 'EX04', 'EX07', 'EX08', 'EX09', 'EX15', 'EX16'];
+        const compoundIds = ['EX01', 'EX02', 'EX03', 'EX04', 'EX07', 'EX08', 'EX09', 'EX15', 'EX16', 'EX17'];
         const isCompound = ex ? compoundIds.includes(ex.id) : true;
         const met = isCompound ? 5.3 : 4.2;
         const minPerSet = isCompound ? 1.9 : 1.5;
@@ -2300,6 +2326,9 @@ const REAL_GYM_PHOTOS = {
   ],
   EX16: [
     { label: 'Dàn Tạ Đơn Gương · Tầng 1 (Kéo ghế dốc 75–85° đẩy vai)', src: './img/gym/t1_dumbbell_zone.jpg' }
+  ],
+  EX17: [
+    { label: 'Ghế Nằm Tạ Đòn · Ngay sau lưng Ghế Vàng Tầng 2', src: './img/gym/t2_incline_press.jpg' }
   ]
 };
 
@@ -2327,7 +2356,8 @@ const EX_PHOTOS = {
   EX13: [{ label: '1. Úp sấp lòng bàn tay', url: 'Seated_Dumbbell_Palms-Down_Wrist_Curl/0.jpg' }, { label: '2. Vểnh mu bàn tay lên', url: 'Seated_Dumbbell_Palms-Down_Wrist_Curl/1.jpg' }],
   EX14: [{ label: '1. Nhấc cặp tạ mở ngực', url: 'Farmers_Walk/0.jpg' }, { label: '2. Giữ thẳng 45s siết cẳng tay', url: 'Farmers_Walk/1.jpg' }],
   EX15: [{ label: '1. Cài chốt đỡ ngang hông & gồng core', url: 'Barbell_Squat/0.jpg' }, { label: '2. Ngồi xuống ngang đùi song song', url: 'Barbell_Squat/1.jpg' }],
-  EX16: [{ label: '1. Ngồi dốc 75° mở vai ngang tai', url: 'Dumbbell_Shoulder_Press/0.jpg' }, { label: '2. Đẩy thẳng qua đầu siết vai', url: 'Dumbbell_Shoulder_Press/1.jpg' }]
+  EX16: [{ label: '1. Ngồi dốc 75° mở vai ngang tai', url: 'Dumbbell_Shoulder_Press/0.jpg' }, { label: '2. Đẩy thẳng qua đầu siết vai', url: 'Dumbbell_Shoulder_Press/1.jpg' }],
+  EX17: [{ label: '1. Ép bả vai, khép cùi chỏ 45° hạ chạm ức', url: 'Barbell_Bench_Press_-_Medium_Grip/0.jpg' }, { label: '2. Đẩy thẳng lên (dừng ở 1–2 RIR)', url: 'Barbell_Bench_Press_-_Medium_Grip/1.jpg' }]
 };
 
 function openDetailSheet(exId) {
@@ -4335,10 +4365,10 @@ async function saveWebhookUrl() {
 
 async function copyAppsScriptCode() {
   try {
-    const res = await fetch('./google-apps-script.gs?v=33', { cache: 'no-store' });
+    const res = await fetch('./google-apps-script.gs?v=34', { cache: 'no-store' });
     const code = await res.text();
     await navigator.clipboard.writeText(code);
-    showToast('Đã sao chép mã Google Apps Script v33');
+    showToast('Đã sao chép mã Google Apps Script v34');
   } catch (e) {
     showToast('Mở file google-apps-script.gs để chép mã');
   }
@@ -4433,7 +4463,7 @@ window.addEventListener('DOMContentLoaded', () => {
       refreshing = true;
       window.location.reload();
     });
-    navigator.serviceWorker.register('./sw.js?v=33', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('./sw.js?v=34', { updateViaCache: 'none' })
       .then((reg) => {
         reg.update();
       })
