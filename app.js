@@ -74,7 +74,7 @@ function rubberband(overshoot, dimension, constant = 0.55) {
 }
 
 // ============================================================================
-// 2. CANONICAL EXERCISE DATA (18 Exercises — Paired with Live Google Sheet)
+// 2. CANONICAL EXERCISE DATA (21 Exercises — Paired with Live Google Sheet)
 // ============================================================================
 const EXERCISES = [
   {
@@ -521,8 +521,84 @@ const EXERCISES = [
     cues: 'Bài chốt hạ kép vừa nổ cẳng tay vừa kéo giãn cột sống thắt lưng sau khi Squat/ngồi máy tính: Nắm chặt 2 tay xà đơn trên đỉnh khung Máy Đen Tầng 1, bấm nút [60s] trên thẻ bài, co nhẹ mũi chân rời sàn, hơi ghì nhẹ bả vai (Active Hang) để bảo vệ khớp vai và thả lỏng thắt lưng dưới kéo giãn tự nhiên.',
     mistakes: 'Nhảy buông rơi đột ngột gây giật khớp vai; nín thở gồng cứng cổ.',
     alt: 'EX14 Farmer Hold Xách tạ đơn kệ gương Tầng 1'
+  },
+  {
+    id: 'EX19',
+    name: 'Barbell Row - Cúi gập người kéo tạ đòn',
+    title: 'Barbell Row (Kéo tạ đòn)',
+    vnSub: 'Gập hông lưng phẳng kéo đòn chạm bụng · Tầng 1 (+5kg)',
+    floor: 1,
+    slotE7: null,
+    slot2F: null,
+    slotA: null,
+    slotB: null,
+    muscle: 'Lưng giữa, Cơ xô (Lats), Vai sau & Dựng sống lưng',
+    equip: 'Thanh tạ đòn Olympic 20kg + Bánh tạ trên thảm cao su Tầng 1 (Ghi tổng tạ gồm đòn 20kg · +2.5kg/bên = +5kg)',
+    sets: 5,
+    repMin: 5,
+    repMax: 5,
+    rir: '1–2 RIR',
+    restSec: 180,
+    inc: 5,
+    video: 'https://www.youtube.com/watch?v=G8l_8chR5BE',
+    image: 'https://www.muscleandstrength.com/exercises/bent-over-barbell-row.html',
+    cues: 'Bài kéo lưng nguyên bản Mehdi StrongLifts 5×5 (Buổi A): Đứng chân rộng bằng vai trên thảm cao su Tầng 1, đẩy hông ra sau gập người giữ lưng phẳng cố định (góc thân ~15–30° so với sàn), gồng cứng cơ bụng, nắm thanh đòn rộng hơn vai một chút và kéo dứt khoát chạm bụng dưới / ức dưới, ép chặt hai bả vai rồi hạ tạ có kiểm soát. Đạt đủ 5/5/5/5/5 lần buổi A kế tiếp lắp thêm 2.5kg mỗi bên (+5kg).',
+    mistakes: 'Gù tròn thắt lưng dưới; đứng quá thẳng biến thành nhún cầu vai; giật thân người lấy đà.',
+    alt: 'EX09 Máy Ngồi Kéo Lưng Vàng-Đen Tầng 1'
+  },
+  {
+    id: 'EX20',
+    name: 'Overhead Press - Đứng đẩy tạ đòn qua đầu',
+    title: 'Overhead Press (Đứng đẩy vai)',
+    vnSub: 'Đứng tại Khung Rack Tầng 1 · Siết mông bụng đẩy đòn (+2.5kg)',
+    floor: 1,
+    slotE7: null,
+    slot2F: null,
+    slotA: null,
+    slotB: null,
+    muscle: 'Cơ vai toàn diện (Deltoids), Tay sau & Core đứng',
+    equip: 'Thanh tạ đòn 20kg đặt trên móc đỡ ngang ngực tại Khung Rack Tầng 1 (Ghi tổng tạ gồm đòn 20kg · +2.5kg)',
+    sets: 5,
+    repMin: 5,
+    repMax: 5,
+    rir: '1–2 RIR',
+    restSec: 180,
+    inc: 2.5,
+    video: 'https://www.youtube.com/watch?v=2yjwXTZQDDI',
+    image: 'https://www.muscleandstrength.com/exercises/military-press.html',
+    cues: 'Bài đẩy vai đứng nguyên bản Mehdi StrongLifts 5×5 (Buổi B): Đặt thanh đòn ngang xương đòn trên móc đỡ Khung Rack Tầng 1, nắm hẹp ngay ngoài vai sao cho cẳng tay thẳng đứng vuông góc sàn. Siết chặt cơ mông và gồng cứng bụng để khóa thắt lưng, hơi thu cằm đẩy thẳng thanh đòn qua đỉnh đầu khóa khớp vai rồi hạ có kiểm soát về xương đòn. Khởi điểm nhẹ từ 20–25kg làm quen trục thẳng; đủ 5/5/5/5/5 lần tăng +2.5kg.',
+    mistakes: 'Ưỡn võng thắt lưng dưới quá mức; chùng gối nhún chân lấy đà (Push Press); cùi chỏ choãi ngang.',
+    alt: 'EX16 Ngồi Ghế Đẩy Tạ Đơn Qua Vai Tầng 1'
+  },
+  {
+    id: 'EX21',
+    name: 'Barbell Deadlift - Kéo tạ đòn từ sàn',
+    title: 'Barbell Deadlift (Kéo sàn 1×5)',
+    vnSub: 'Thảm cao su Tầng 1 · Nguyên bản StrongLifts 1 hiệp × 5 lần (+5kg)',
+    floor: 1,
+    slotE7: null,
+    slot2F: null,
+    slotA: null,
+    slotB: null,
+    muscle: 'Chuỗi cơ sau toàn thân (Mông, Đùi sau, Lưng dưới, Cầu vai, Cẳng tay)',
+    equip: 'Thanh đòn 20kg + Bánh lớn trên thảm cao su Tầng 1 (Nguyên bản chỉ 1 hiệp chính × 5 lần · +2.5kg/bên = +5kg)',
+    sets: 1,
+    repMin: 5,
+    repMax: 5,
+    rir: '1–2 RIR',
+    restSec: 180,
+    inc: 5,
+    video: 'https://www.youtube.com/watch?v=op9kVnSso6Q',
+    image: 'https://www.muscleandstrength.com/exercises/deadlifts.html',
+    cues: 'Bài kéo tạ từ sàn đốt năng lượng & xây sức mạnh toàn thân mạnh nhất (Buổi B): 5 bước chuẩn Mehdi — (1) Đứng chân rộng bằng hông sao cho thanh đòn cắt ngang giữa bàn chân; (2) Cúi nắm thanh đòn ngay ngoài cẳng chân mà không làm lăn tạ; (3) Khuỵu gối cho ống đồng chạm nhẹ đòn; (4) Ưỡn ngực khóa chặt xô (ép nách) giữ lưng phẳng tuyệt đối; (5) Hít sâu gồng bụng, ĐẠP SÀN kéo thanh đòn trượt sát chân đứng thẳng khóa hông, hạ trả hẳn xuống sàn dừng 1s mỗi nhịp. NGUYÊN BẢN STRONGLIFTS CHỈ TẬP ĐÚNG 1 HIỆP CHÍNH × 5 LẦN (sau 2 hiệp khởi động nhẹ) để bảo vệ lưng dưới sau 5 hiệp Squat!',
+    mistakes: 'Cong tròn lưng dưới; để thanh đòn trôi xa ống đồng; ưỡn ngửa thắt lưng quá mức trên đỉnh; tập 5 hiệp chính gây quá tải hệ thần kinh.',
+    alt: 'EX07 Máy Đùi Sau MBH / Romanian Deadlift tạ đơn'
   }
 ];
+
+const SL_WORKOUT_A_IDS = ['EX17', 'EX15', 'EX19']; // Bench 5×5 (T2) -> Squat 5×5 (T1) -> Barbell Row 5×5 (T1)
+const SL_WORKOUT_B_IDS = ['EX15', 'EX20', 'EX21']; // Squat 5×5 (T1) -> Overhead Press 5×5 (T1) -> Deadlift 1×5 (T1)
+const SL_ALL_IDS = ['EX15', 'EX17', 'EX19', 'EX20', 'EX21'];
 
 const FOREARM_EX_IDS = ['EX11', 'EX06', 'EX13', 'EX14', 'EX18'];
 const FOREARM_SLOT_TAGS = {
@@ -637,7 +713,10 @@ const DEFAULT_EX_TARGETS_3M = {
   EX15: 100,   // Barbell Squat (có giá đỡ): 50kg -> 100kg × 6-8
   EX16: 17.5,  // Ngồi ghế đẩy tạ đơn qua vai (kg/tay): 10kg -> 17.5kg/tay
   EX17: 75,    // Barbell Bench Press (gồm đòn 20kg): 40kg -> 75kg × 5-8
-  EX18: 75     // Dead Hang (trọng lượng cơ thể + tạ): 71kg -> 75kg × 60s
+  EX18: 75,    // Dead Hang (trọng lượng cơ thể + tạ): 71kg -> 75kg × 60s
+  EX19: 70,    // Barbell Row (gồm đòn 20kg): 40kg -> 70kg × 5×5
+  EX20: 45,    // Overhead Press (gồm đòn 20kg): 25kg -> 45kg × 5×5
+  EX21: 110    // Barbell Deadlift (gồm đòn 20kg): 60kg -> 110kg × 1×5
 };
 
 const GOLDEN_40_TARGETS = {
@@ -742,8 +821,10 @@ function getExerciseElapsedSec(s) {
 
 let state = {
   activeTab: 'today',
-  workoutMode: 'ESSENTIAL_7', // 'ESSENTIAL_7' | 'WORKOUT_A' | 'WORKOUT_B'
+  workoutMode: 'ESSENTIAL_7', // 'ESSENTIAL_7' | 'WORKOUT_A' | 'WORKOUT_B' | 'STRONGLIFTS'
+  slVariant: 'A', // 'A' | 'B' (Authentic Mehdi StrongLifts 5×5 Workout A vs Workout B)
   userManuallySelectedMode: false,
+  userManuallySelectedSlVariant: false,
   warmupDone: false,
   todaySessionDate: '',
   todaySession: {},
@@ -759,7 +840,25 @@ let state = {
   libFilter: 'ALL'
 };
 
-// Analyze last completed workout session from logs & recommend Unified 9 Bài Chuẩn routine
+function getRecommendedSlVariant() {
+  const todayKey = getTodayDateKey();
+  const pastLogs = (state.logs || []).filter(l => normalizeDateVN(l.date) !== todayKey);
+  for (let i = pastLogs.length - 1; i >= 0; i--) {
+    const wStr = String(pastLogs[i].workout || '').toUpperCase();
+    const exStr = String(pastLogs[i].exercise || '');
+    if (wStr.includes('STRONGLIFT') || wStr.includes('5×5') || wStr.includes('5X5')) {
+      if (wStr.includes('5×5 B') || wStr.includes('5X5 B') || wStr.includes('SL-B') || exStr.includes('Overhead Press') || exStr.includes('Barbell Deadlift')) {
+        return 'A';
+      }
+      if (wStr.includes('5×5 A') || wStr.includes('5X5 A') || wStr.includes('SL-A') || exStr.includes('Barbell Row') || exStr.includes('Barbell Bench Press')) {
+        return 'B';
+      }
+    }
+  }
+  return 'A';
+}
+
+// Analyze last completed workout session from logs & recommend Unified 8 Bài Chuẩn routine
 function getLastSessionInfo() {
   const todayKey = getTodayDateKey();
   const todayLogs = (state.logs || []).filter(l => normalizeDateVN(l.date) === todayKey);
@@ -785,13 +884,17 @@ function getLastSessionInfo() {
 
   let countA = 0;
   let countB = 0;
+  let slTag = '';
   let isEssential10 = false;
   let isEssential9 = false;
   let isEssential8 = false;
   let isEssential7 = false;
   sameDayLogs.forEach(l => {
     const wStr = String(l.workout || '').toUpperCase();
-    if (wStr.includes('10 BÀI')) isEssential10 = true;
+    if (wStr.includes('5×5 B') || wStr.includes('5X5 B')) slTag = 'StrongLifts 5×5 B';
+    else if (wStr.includes('5×5 A') || wStr.includes('5X5 A')) slTag = 'StrongLifts 5×5 A';
+    else if (wStr.includes('STRONGLIFT') || wStr.includes('5×5') || wStr.includes('5X5') || wStr.includes('3×5') || wStr.includes('3X5')) slTag = slTag || 'StrongLifts 5×5';
+    else if (wStr.includes('10 BÀI')) isEssential10 = true;
     else if (wStr.includes('9 BÀI')) isEssential9 = true;
     else if (wStr.includes('8 BÀI')) isEssential8 = true;
     else if (wStr.includes('7 BÀI') || wStr.includes('2 TẦNG') || wStr.includes('FULL')) isEssential7 = true;
@@ -803,7 +906,10 @@ function getLastSessionInfo() {
   let lastCode = 'ESSENTIAL_7';
   let lastLabel = '10 Bài Chuẩn';
 
-  if (isEssential10) {
+  if (slTag) {
+    lastCode = 'STRONGLIFTS';
+    lastLabel = slTag;
+  } else if (isEssential10) {
     lastCode = 'ESSENTIAL_7';
     lastLabel = '10 Bài Chuẩn';
   } else if (isEssential9) {
@@ -867,8 +973,20 @@ function loadState() {
   if (!state.userManuallySelectedMode || state.workoutMode === '2FLOOR') {
     state.workoutMode = 'ESSENTIAL_7';
   }
+  if (state.slVariant !== 'A' && state.slVariant !== 'B') {
+    state.slVariant = 'A';
+  }
 
   const todayKey = getTodayDateKey();
+  const todaySavedSlB = (state.logs || []).some(l => normalizeDateVN(l.date) === todayKey && /5[×X]5\s*B/i.test(String(l.workout || '')));
+  const todaySavedSlA = (state.logs || []).some(l => normalizeDateVN(l.date) === todayKey && /5[×X]5\s*A/i.test(String(l.workout || '')));
+  if (todaySavedSlB) {
+    state.slVariant = 'B';
+  } else if (todaySavedSlA) {
+    state.slVariant = 'A';
+  } else if (!state.userManuallySelectedSlVariant) {
+    state.slVariant = getRecommendedSlVariant();
+  }
   if (!state.sessionTimer || normalizeDateVN(state.sessionTimer.date) !== todayKey) {
     state.sessionTimer = { date: todayKey, startedAt: null, elapsedSec: 0, running: false };
   }
@@ -1537,15 +1655,33 @@ function getExerciseStats(ex, options = {}) {
   );
   if (matches.length === 0) {
     const latestW = Number((state.body && state.body[state.body.length - 1]?.weight) || 71);
-    const defaultStart = ex.id === 'EX18' ? latestW : ex.id === 'EX15' ? 50 : ex.id === 'EX17' ? 40 : (ex.id === 'EX05' || ex.id === 'EX14') ? 20 : ex.id === 'EX07' ? 35 : 10;
+    const defaultStart = ex.id === 'EX18'
+      ? latestW
+      : ex.id === 'EX21'
+        ? 60
+        : ex.id === 'EX15'
+          ? 50
+          : (ex.id === 'EX17' || ex.id === 'EX19')
+            ? 40
+            : ex.id === 'EX20'
+              ? 25
+              : (ex.id === 'EX05' || ex.id === 'EX14')
+                ? 20
+                : ex.id === 'EX07'
+                  ? 35
+                  : 10;
+    const isSlCard = state.workoutMode === 'STRONGLIFTS' && SL_ALL_IDS.includes(ex.id);
+    const repSpan = isSlCard
+      ? (ex.id === 'EX21' ? '1 hiệp × 5' : '5 hiệp × 5')
+      : (ex.repMin === ex.repMax ? `${ex.repMax}` : `${ex.repMin}–${ex.repMax}`);
     return {
       firstWeight: 0,
       lastWeight: 0,
       prWeight: 0,
       lastReps: 0,
       recWeight: defaultStart,
-      recReps: ex.unit === 'giây' ? ex.repMax : ex.repMin,
-      recHint: `Đề xuất: ${defaultStart} ${wUnit} × ${ex.repMin}–${ex.repMax} ${unitLbl}`,
+      recReps: isSlCard ? 5 : (ex.unit === 'giây' ? ex.repMax : ex.repMin),
+      recHint: `Đề xuất: ${defaultStart} ${wUnit} × ${repSpan} ${unitLbl}`,
       sessions: 0,
       lastDate: '—',
       status: 'Mới'
@@ -1557,42 +1693,66 @@ function getExerciseStats(ex, options = {}) {
   const firstW = Number(first.weight) || 0;
   const lastW = Number(last.weight) || 0;
   const lastTotalReps = Number(last.reps) || 0;
+  const isSlMode = state.workoutMode === 'STRONGLIFTS' && SL_ALL_IDS.includes(ex.id);
+  const lastWasSl = /STRONGLIFT|5[×X]5|3[×X]5/i.test(String(last.workout || ''));
 
-  // Determine average reps/seconds per set accurately (supports both 2-set and 3-set logs)
+  // Determine average reps/seconds per set accurately (supports 1×5, 5×5, 2-set, and 3-set logs)
   let lastAvgReps = ex.repMin;
   const noteStr = String(last.note || '');
-  if (noteStr.includes('Hiệp:')) {
-    const parts = parseNoteSetReps(noteStr);
-    if (parts.length > 0) {
-      lastAvgReps = Math.round(parts.reduce((a, b) => a + b, 0) / parts.length);
-    }
+  const noteParts = noteStr.includes('Hiệp:') ? parseNoteSetReps(noteStr) : [];
+  if (noteParts.length > 0) {
+    lastAvgReps = Math.round(noteParts.reduce((a, b) => a + b, 0) / noteParts.length);
   } else if (lastTotalReps <= (ex.repMax || 15)) {
     lastAvgReps = lastTotalReps;
   } else {
-    // Historical sheet logs had 3 sets for compound lifts (24 reps = 3x8) and 2 sets for isolation (20 or 30 reps)
-    const histSets = (ex.setsA || ex.setsB || ex.sets || 3);
+    const histSets = lastWasSl ? (ex.id === 'EX21' ? 1 : 5) : (ex.setsA || ex.setsB || ex.sets || 3);
     lastAvgReps = Math.round(lastTotalReps / histSets);
   }
 
   let recWeight = lastW;
-  let recReps = ex.repMax;
+  let recReps = isSlMode ? 5 : ex.repMax;
   let recHint = '';
 
-  // Double Progression: Step up weight (+10kg leg press / +5kg machine / +2.5kg DB) when hitting repMax!
+  const slTargetSets = ex.id === 'EX21' ? 1 : 5;
+  const clearedSl = lastWasSl && (
+    Number(last.nextWeight) > lastW ||
+    (noteParts.length >= slTargetSets && noteParts.every(r => r >= 5)) ||
+    (noteParts.length === 0 && lastTotalReps >= slTargetSets * 5)
+  );
+
+  // Double Progression (Standard) + Linear Progression (Authentic Mehdi StrongLifts 5×5)
   if (ex.minRecWeight && lastW < ex.minRecWeight) {
     recWeight = ex.minRecWeight;
-    recReps = ex.repMin;
+    recReps = isSlMode ? 5 : ex.repMin;
     recHint = `Đã vượt ${lastW}kg×16 → Lên ${recWeight} ${wUnit} × ${ex.repMin}–${ex.repMax} ${unitLbl}`;
+  } else if (lastWasSl) {
+    if (clearedSl) {
+      recWeight = lastW + ex.inc;
+      recReps = isSlMode ? 5 : ex.repMin;
+      recHint = isSlMode
+        ? `Đủ ${ex.id === 'EX21' ? '1×5' : '5×5'} → Lên ${recWeight} ${wUnit} × 5 ${unitLbl}`
+        : `Đủ SL 5×5 → Lên ${recWeight} ${wUnit} × ${ex.repMin} ${unitLbl}`;
+    } else {
+      recWeight = lastW;
+      recReps = isSlMode ? 5 : ex.repMin;
+      recHint = isSlMode
+        ? `Chưa đủ ${ex.id === 'EX21' ? '1×5' : '5×5'} → Giữ ${lastW} ${wUnit} phục thù`
+        : `Giữ ${lastW} ${wUnit} · Đẩy lên ${recReps} ${unitLbl}`;
+    }
   } else if (lastAvgReps >= ex.repMax) {
     const jumpSteps = (ex.unit !== 'giây' && lastAvgReps >= ex.repMax + 5) ? 2 : 1;
     recWeight = lastW + ex.inc * jumpSteps;
-    recReps = ex.repMin;
-    recHint = `Đủ ${ex.repMax} ${unitLbl} → Lên ${recWeight} ${wUnit} × ${ex.repMin} ${unitLbl}`;
+    recReps = isSlMode ? 5 : ex.repMin;
+    recHint = isSlMode
+      ? `Đủ ${ex.repMax} ${unitLbl} → Lên ${recWeight} ${wUnit} × 5 ${unitLbl}`
+      : `Đủ ${ex.repMax} ${unitLbl} → Lên ${recWeight} ${wUnit} × ${ex.repMin} ${unitLbl}`;
   } else {
     recWeight = lastW;
     const stepRep = ex.unit === 'giây' ? 5 : ((ex.repMax - ex.repMin >= 5 && lastAvgReps >= 12) ? 3 : 2);
-    recReps = Math.min(ex.repMax, Math.max(ex.repMin, lastAvgReps + stepRep));
-    recHint = `Giữ ${lastW} ${wUnit} · Đẩy lên ${recReps} ${unitLbl}`;
+    recReps = isSlMode ? 5 : Math.min(ex.repMax, Math.max(ex.repMin, lastAvgReps + stepRep));
+    recHint = isSlMode
+      ? `Chuẩn SL: ${lastW} ${wUnit} × ${ex.id === 'EX21' ? '1 hiệp × 5' : '5 hiệp × 5'} ${unitLbl}`
+      : `Giữ ${lastW} ${wUnit} · Đẩy lên ${recReps} ${unitLbl}`;
   }
 
   let status = `Ép lên ${ex.repMax} ${unitLbl}`;
@@ -1619,7 +1779,8 @@ function getExerciseStats(ex, options = {}) {
 
 function getTargetSetsCount(ex) {
   if (state.workoutMode === 'STRONGLIFTS') {
-    return ['EX08', 'EX15', 'EX09', 'EX16', 'EX17'].includes(ex.id) ? 3 : 2;
+    if (ex.id === 'EX21') return 1; // Nguyên bản Mehdi StrongLifts: Deadlift 1×5
+    if (SL_ALL_IDS.includes(ex.id)) return 5; // Squat, Bench, Row, OHP: 5×5
   }
   if (state.workoutMode === 'WORKOUT_A' && ex.setsA) return ex.setsA;
   if (state.workoutMode === 'WORKOUT_B' && ex.setsB) return ex.setsB;
@@ -1627,15 +1788,15 @@ function getTargetSetsCount(ex) {
 }
 
 function getTargetRepRange(ex) {
-  if (state.workoutMode === 'STRONGLIFTS' && ['EX08', 'EX15', 'EX09', 'EX16', 'EX17'].includes(ex.id)) {
+  if (state.workoutMode === 'STRONGLIFTS' && SL_ALL_IDS.includes(ex.id)) {
     return { repMin: 5, repMax: 5 };
   }
   return { repMin: ex.repMin, repMax: ex.repMax };
 }
 
 function getTargetRestSec(ex) {
-  if (state.workoutMode === 'STRONGLIFTS' && ['EX08', 'EX15', 'EX09', 'EX16', 'EX17'].includes(ex.id)) {
-    return Math.max(ex.restSec, 120);
+  if (state.workoutMode === 'STRONGLIFTS' && SL_ALL_IDS.includes(ex.id)) {
+    return 180; // Nguyên bản StrongLifts 5×5: Nghỉ 180s (3 phút) giữa các hiệp nặng
   }
   return ex.restSec;
 }
@@ -1648,10 +1809,11 @@ function initTodayDefaults() {
     const defaultRep = state.workoutMode === 'STRONGLIFTS' && repMax === 5
       ? 5
       : Math.min(repMax, Math.max(repMin, stats.recReps || repMax));
+    const minSlots = Math.max(3, numSets);
     if (!state.todaySession[ex.id]) {
       state.todaySession[ex.id] = {
         weight: stats.recWeight,
-        sets: Array.from({ length: 3 }, () => ({ reps: defaultRep, done: false })),
+        sets: Array.from({ length: minSlots }, () => ({ reps: defaultRep, done: false })),
         rir: ex.rir,
         startedAt: null,
         endedAt: null,
@@ -1664,7 +1826,7 @@ function initTodayDefaults() {
       if (!anyDone) {
         s.weight = stats.recWeight;
       }
-      while (s.sets.length < numSets) {
+      while (s.sets.length < minSlots) {
         s.sets.push({ reps: defaultRep, done: false });
       }
       s.sets.forEach(st => {
@@ -1695,23 +1857,26 @@ function hydrateTodayFromLogs(targetDate) {
     const noteStr = String(l.note || '');
     let repParts = parseNoteSetReps(noteStr);
     const hydratedDurSec = Number(l.durationSec) || parseNoteDurationSec(noteStr);
+    const isSlRow = /STRONGLIFT|5[×X]5/i.test(String(l.workout || ''));
+    const effectiveSets = isSlRow ? (ex.id === 'EX21' ? 1 : 5) : numSets;
     if (repParts.length === 0) {
       const total = Number(l.reps) || ex.repMax;
       if (total <= ex.repMax + 2) {
         repParts = [total];
       } else {
-        const perSet = Math.max(1, Math.round(total / numSets));
-        repParts = Array.from({ length: numSets }, () => perSet);
+        const perSet = Math.max(1, Math.round(total / effectiveSets));
+        repParts = Array.from({ length: effectiveSets }, () => perSet);
       }
     }
 
     const setsArr = [];
-    const totalSlots = Math.max(3, numSets, repParts.length);
+    const fallbackRep = getTargetRepRange(ex).repMax;
+    const totalSlots = Math.max(3, numSets, effectiveSets, repParts.length);
     for (let i = 0; i < totalSlots; i++) {
       if (i < repParts.length) {
         setsArr.push({ reps: repParts[i], done: true });
       } else {
-        setsArr.push({ reps: ex.repMax, done: false });
+        setsArr.push({ reps: fallbackRep, done: false });
       }
     }
 
@@ -1733,7 +1898,7 @@ function syncTodaySessionToLogs(dateOverride = null) {
   const workoutLabel = state.workoutMode === 'ESSENTIAL_7'
     ? '8 Bài Chuẩn (18 Hiệp)'
     : state.workoutMode === 'STRONGLIFTS'
-      ? 'StrongLifts 3×5 (14 Hiệp)'
+      ? (state.slVariant === 'B' ? 'StrongLifts 5×5 B (11 Hiệp)' : 'StrongLifts 5×5 A (15 Hiệp)')
       : state.workoutMode === 'WORKOUT_A'
         ? 'Workout A'
         : 'Workout B';
@@ -1868,8 +2033,10 @@ function getTodayExercises() {
     return order.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
   }
   if (state.workoutMode === 'STRONGLIFTS') {
-    // StrongLifts 3x5 (5 bài nặng · 14 hiệp · Tầng 2 Bench + Bụng -> Tầng 1 Squat + Row + Vai · Nghỉ 120s)
-    const order = ['EX17', 'EX12', 'EX15', 'EX09', 'EX16'];
+    // Nguyên bản Mehdi StrongLifts 5×5:
+    // Buổi A (3 bài · 15 hiệp): EX17 Bench Press 5×5 (Tầng 2) -> EX15 Squat 5×5 (Tầng 1) -> EX19 Barbell Row 5×5 (Tầng 1)
+    // Buổi B (3 bài · 11 hiệp): EX15 Squat 5×5 (Tầng 1) -> EX20 Overhead Press 5×5 (Tầng 1) -> EX21 Deadlift 1×5 (Tầng 1)
+    const order = state.slVariant === 'B' ? SL_WORKOUT_B_IDS : SL_WORKOUT_A_IDS;
     return order.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
   }
   return EXERCISES;
@@ -1879,7 +2046,11 @@ function getSlotLabel(ex) {
   if (state.workoutMode === 'ESSENTIAL_7') return ex.slotE7 || ex.slot2F || ex.id;
   if (state.workoutMode === 'WORKOUT_A') return ex.slotA || 'Tùy chọn';
   if (state.workoutMode === 'WORKOUT_B') return ex.slotB || 'Tùy chọn';
-  if (state.workoutMode === 'STRONGLIFTS') return ['EX08', 'EX15', 'EX09', 'EX16', 'EX17'].includes(ex.id) ? 'SL 3×5' : 'SL Core';
+  if (state.workoutMode === 'STRONGLIFTS') {
+    if (ex.id === 'EX21') return 'SL 1×5';
+    if (SL_ALL_IDS.includes(ex.id)) return 'SL 5×5';
+    return ex.id;
+  }
   return ex.id;
 }
 
@@ -1906,10 +2077,34 @@ function getTodayActivity() {
 
 // Estimate & calculate burned kcal for a single exercise based on REAL measured duration (MET) + mechanical volume
 function getExerciseCalorieInfo(ex, weight, setsArr, numSets, bodyW, sessionObj = null) {
-  const compoundIds = ['EX01', 'EX02', 'EX03', 'EX04', 'EX07', 'EX08', 'EX09', 'EX15', 'EX16', 'EX17'];
+  const compoundIds = ['EX01', 'EX02', 'EX03', 'EX04', 'EX07', 'EX08', 'EX09', 'EX15', 'EX16', 'EX17', 'EX19', 'EX20', 'EX21'];
   const isCompound = compoundIds.includes(ex.id);
-  const met = ex.id === 'EX15' ? 6.3 : (ex.id === 'EX01' || ex.id === 'EX14') ? 6.0 : ex.id === 'EX17' ? 5.5 : ex.id === 'EX18' ? 5.0 : isCompound ? 5.3 : 4.2;
-  const estMinPerSet = ex.id === 'EX15' ? 2.4 : ex.id === 'EX01' ? 2.2 : isCompound ? 1.9 : 1.5;
+  const met = ex.id === 'EX21'
+    ? 6.4
+    : ex.id === 'EX15'
+      ? 6.3
+      : (ex.id === 'EX01' || ex.id === 'EX14')
+        ? 6.0
+        : ex.id === 'EX19'
+          ? 5.8
+          : (ex.id === 'EX17' || ex.id === 'EX20')
+            ? 5.5
+            : ex.id === 'EX18'
+              ? 5.0
+              : isCompound
+                ? 5.3
+                : 4.2;
+  const estMinPerSet = ex.id === 'EX21'
+    ? 4.0
+    : (state.workoutMode === 'STRONGLIFTS' && SL_ALL_IDS.includes(ex.id))
+      ? 3.0
+      : ex.id === 'EX15'
+        ? 2.4
+        : ex.id === 'EX01'
+          ? 2.2
+          : isCompound
+            ? 1.9
+            : 1.5;
   const volFactor = isCompound ? 0.0048 : 0.004;
 
   const w = Number(weight) || 0;
@@ -1944,9 +2139,10 @@ function getExerciseCalorieInfo(ex, weight, setsArr, numSets, bodyW, sessionObj 
     const effectiveSec = rawElapsedSec > 0
       ? rawElapsedSec
       : Math.round(doneCount * estMinPerSet * 60);
-    // Physiological anti-inflation cap: max 210s (3.5 min) active MET credit per performed/active set
+    // Physiological anti-inflation cap: max 210s (3.5 min) active MET credit per set (300s for 1×5 Deadlift w/ warmups)
     const activeSlots = Math.min(numSets, doneCount + (isRunning ? 1 : 0));
-    const cappedActiveSec = Math.min(effectiveSec, Math.max(45, activeSlots * 210));
+    const slotCapSec = ex.id === 'EX21' ? 300 : 210;
+    const cappedActiveSec = Math.min(effectiveSec, Math.max(45, activeSlots * slotCapSec));
     const actualMetKcal = met * 3.5 * (bodyW / 200) * (cappedActiveSec / 60);
     burnedKcal = Math.max(doneCount > 0 ? 3 : 0, Math.round(actualMetKcal + actualMechKcal));
   }
@@ -2012,7 +2208,7 @@ function calculateEnergyStats() {
       } else {
         const ex = EXERCISES.find(e => e.name === l.exercise);
         const numSets = ex ? getTargetSetsCount(ex) : 3;
-        const compoundIds = ['EX01', 'EX02', 'EX03', 'EX04', 'EX07', 'EX08', 'EX09', 'EX15', 'EX16', 'EX17'];
+        const compoundIds = ['EX01', 'EX02', 'EX03', 'EX04', 'EX07', 'EX08', 'EX09', 'EX15', 'EX16', 'EX17', 'EX19', 'EX20', 'EX21'];
         const isCompound = ex ? compoundIds.includes(ex.id) : true;
         const met = isCompound ? 5.3 : 4.2;
         const minPerSet = isCompound ? 1.9 : 1.5;
@@ -2384,6 +2580,15 @@ const REAL_GYM_PHOTOS = {
   ],
   EX18: [
     { label: 'Tay Xà Đơn Trên Đỉnh Khung Máy Đen · Tầng 1', src: './img/gym/t1_iso_chest_lat.jpg' }
+  ],
+  EX19: [
+    { label: 'Thảm Cao Su & Thanh Đòn Olympic · Tầng 1 (+2.5kg/bên)', src: './img/gym/t1_vsquat_leg.jpg' }
+  ],
+  EX20: [
+    { label: 'Khung Rack Có Móc Đỡ Ngang Ngực · Tầng 1 (+2.5kg)', src: './img/gym/t1_vsquat_leg.jpg' }
+  ],
+  EX21: [
+    { label: 'Thảm Cao Su Khu Chân · Tầng 1 (Đòn 20kg + Bánh lớn · 1×5)', src: './img/gym/t1_vsquat_leg.jpg' }
   ]
 };
 
@@ -2413,7 +2618,10 @@ const EX_PHOTOS = {
   EX15: [{ label: '1. Cài chốt đỡ ngang hông & gồng core', url: 'Barbell_Squat/0.jpg' }, { label: '2. Ngồi xuống ngang đùi song song', url: 'Barbell_Squat/1.jpg' }],
   EX16: [{ label: '1. Ngồi dốc 75° mở vai ngang tai', url: 'Dumbbell_Shoulder_Press/0.jpg' }, { label: '2. Đẩy thẳng qua đầu siết vai', url: 'Dumbbell_Shoulder_Press/1.jpg' }],
   EX17: [{ label: '1. Ép bả vai, khép cùi chỏ 45° hạ chạm ức', url: 'Barbell_Bench_Press_-_Medium_Grip/0.jpg' }, { label: '2. Đẩy thẳng lên (dừng ở 1–2 RIR)', url: 'Barbell_Bench_Press_-_Medium_Grip/1.jpg' }],
-  EX18: [{ label: '1. Nắm chặt thanh xà, ghì nhẹ bả vai', url: 'Pullups/0.jpg' }, { label: '2. Treo tĩnh 30–60s giãn thắt lưng', url: 'Hanging_Leg_Raise/0.jpg' }]
+  EX18: [{ label: '1. Nắm chặt thanh xà, ghì nhẹ bả vai', url: 'Pullups/0.jpg' }, { label: '2. Treo tĩnh 30–60s giãn thắt lưng', url: 'Hanging_Leg_Raise/0.jpg' }],
+  EX19: [{ label: '1. Gập hông lưng phẳng nắm đòn', url: 'Bent_Over_Barbell_Row/0.jpg' }, { label: '2. Kéo dứt khoát chạm bụng dưới', url: 'Bent_Over_Barbell_Row/1.jpg' }],
+  EX20: [{ label: '1. Đỡ thanh ngang xương đòn, siết mông', url: 'Standing_Military_Press/0.jpg' }, { label: '2. Đẩy thẳng khóa qua đỉnh đầu', url: 'Standing_Military_Press/1.jpg' }],
+  EX21: [{ label: '1. Ống đồng sát đòn, ưỡn ngực khóa xô', url: 'Barbell_Deadlift/0.jpg' }, { label: '2. Đạp sàn đứng thẳng khóa hông', url: 'Barbell_Deadlift/1.jpg' }]
 };
 
 function openDetailSheet(exId) {
@@ -2473,7 +2681,7 @@ function openDetailSheet(exId) {
     <div class="ios-list" style="background:var(--bg-tertiary);margin-bottom:14px;">
       <div class="ios-row">
         <span style="color:var(--label-secondary);font-size:14px;">Cấu trúc chuẩn</span>
-        <span style="font-weight:600;font-size:14px;" class="tabular">${ex.sets} hiệp × ${ex.repMin}–${ex.repMax} ${ex.unit || 'lần'} (${ex.rir})</span>
+        <span style="font-weight:600;font-size:14px;" class="tabular">${state.workoutMode === 'STRONGLIFTS' && SL_ALL_IDS.includes(ex.id) ? `${getTargetSetsCount(ex)} hiệp × 5 lần (SL 5×5 · Nghỉ 180s)` : `${ex.sets} hiệp × ${ex.repMin === ex.repMax ? ex.repMax : `${ex.repMin}–${ex.repMax}`} ${ex.unit || 'lần'} (${ex.rir})`}</span>
       </div>
       <div class="ios-row">
         <span style="color:var(--label-secondary);font-size:14px;">Kỷ lục cá nhân (PR)</span>
@@ -2936,6 +3144,9 @@ function setWorkoutMode(mode) {
   const prevIdx = getModeIndex(state.workoutMode);
   state.workoutMode = mode;
   state.userManuallySelectedMode = true;
+  if (mode === 'STRONGLIFTS' && !state.userManuallySelectedSlVariant) {
+    state.slVariant = getRecommendedSlVariant();
+  }
   initTodayDefaults();
   saveState();
   render();
@@ -2953,6 +3164,20 @@ function setWorkoutMode(mode) {
       }
     });
   }
+}
+
+function setStrongLiftsVariant(variant) {
+  if (variant !== 'A' && variant !== 'B') return;
+  hapticTap(10);
+  state.slVariant = variant;
+  state.userManuallySelectedSlVariant = true;
+  if (state.workoutMode !== 'STRONGLIFTS') {
+    state.workoutMode = 'STRONGLIFTS';
+    state.userManuallySelectedMode = true;
+  }
+  initTodayDefaults();
+  saveState();
+  render();
 }
 
 function stepWeight(exId, delta) {
@@ -2990,8 +3215,13 @@ function applyRecWeight(exId, recVal) {
 }
 
 function updateSetReps(exId, setIdx, val) {
+  const ex = EXERCISES.find(e => e.id === exId);
   const s = state.todaySession[exId];
-  if (!s || !s.sets[setIdx]) return;
+  if (!s) return;
+  const fallbackRep = ex ? getTargetRepRange(ex).repMax : 5;
+  while (s.sets.length <= setIdx) {
+    s.sets.push({ reps: fallbackRep, done: false });
+  }
   s.sets[setIdx].reps = Math.max(0, parseInt(val, 10) || 0);
   syncTodaySessionToLogs();
   saveState();
@@ -3191,7 +3421,11 @@ function startExerciseTimer(exId) {
 function toggleSetDone(exId, setIdx) {
   const ex = EXERCISES.find(e => e.id === exId);
   const s = state.todaySession[exId];
-  if (!ex || !s || !s.sets[setIdx]) return;
+  if (!ex || !s) return;
+  const { repMax: fallbackRepMax } = getTargetRepRange(ex);
+  while (s.sets.length <= setIdx) {
+    s.sets.push({ reps: fallbackRepMax, done: false });
+  }
 
   const now = Date.now();
   const numSets = getTargetSetsCount(ex);
@@ -3586,12 +3820,26 @@ function renderTodayTab() {
   exList.forEach(ex => {
     if (ex.floor !== currentFloor) {
       currentFloor = ex.floor;
-      const floorTitle = currentFloor === 2
+      let floorTitle = currentFloor === 2
         ? 'Chặng 1 · Tầng 2 (Khởi động & Tập máy Tầng 2 trước)'
         : 'Chặng 2 · Đi xuống Tầng 1 (Tập xong về luôn)';
-      const floorMeta = currentFloor === 2
-        ? (state.workoutMode === 'ESSENTIAL_7' ? '3 bài · 7 hiệp · ~14p' : state.workoutMode === 'STRONGLIFTS' ? '2 bài · 5 hiệp · ~12p' : state.workoutMode === 'WORKOUT_A' ? '2 bài · ~10 phút' : '4 bài · ~21 phút')
-        : (state.workoutMode === 'ESSENTIAL_7' ? '5 bài · 11 hiệp · ~24p' : state.workoutMode === 'STRONGLIFTS' ? '3 bài nặng · 9 hiệp · ~26p' : state.workoutMode === 'WORKOUT_A' ? '7 bài · ~34 phút' : '5 bài · ~26 phút');
+      let floorMeta = currentFloor === 2
+        ? (state.workoutMode === 'ESSENTIAL_7' ? '3 bài · 7 hiệp · ~14p' : state.workoutMode === 'WORKOUT_A' ? '2 bài · ~10 phút' : '4 bài · ~21 phút')
+        : (state.workoutMode === 'ESSENTIAL_7' ? '5 bài · 11 hiệp · ~24p' : state.workoutMode === 'WORKOUT_A' ? '7 bài · ~34 phút' : '5 bài · ~26 phút');
+
+      if (state.workoutMode === 'STRONGLIFTS') {
+        if (state.slVariant === 'B') {
+          floorTitle = 'Trọn buổi Tầng 1 · Khung Rack & Thảm Cao Su';
+          floorMeta = '3 bài nguyên bản · 11 hiệp · ~38p';
+        } else if (currentFloor === 2) {
+          floorTitle = 'Chặng 1 · Tầng 2 (Đẩy Bench Press 5×5 trước)';
+          floorMeta = '1 bài · 5 hiệp · ~15p';
+        } else {
+          floorTitle = 'Chặng 2 · Xuống Tầng 1 (Squat 5×5 & Barbell Row 5×5)';
+          floorMeta = '2 bài · 10 hiệp · ~30p';
+        }
+      }
+
       listHtml += `
         <div class="section-header">
           <span class="section-title">${floorTitle}</span>
@@ -3601,6 +3849,37 @@ function renderTodayTab() {
     }
     listHtml += buildExerciseCardMarkup(ex, bodyW);
   });
+
+  const recSl = getRecommendedSlVariant();
+  const slSwitcherHtml = state.workoutMode === 'STRONGLIFTS' ? `
+    <div class="sl-switcher-card tabular">
+      <div class="sl-head-row">
+        <span class="sl-eyebrow">Nguyên bản Mehdi StrongLifts 5×5 · Nghỉ 180s</span>
+        <span class="sl-rec-pill">Đề xuất: Buổi ${recSl}</span>
+      </div>
+      <div class="sl-variant-grid">
+        <button class="sl-variant-btn ${state.slVariant !== 'B' ? 'active' : ''}" onclick="setStrongLiftsVariant('A')">
+          <div class="sl-v-top">
+            <span>Buổi A (5×5)</span>
+            <span style="color:${state.slVariant !== 'B' ? 'var(--red)' : 'var(--label-tertiary)'};">15 hiệp</span>
+          </div>
+          <div class="sl-v-sub">Bench · Squat · Barbell Row</div>
+        </button>
+        <button class="sl-variant-btn ${state.slVariant === 'B' ? 'active' : ''}" onclick="setStrongLiftsVariant('B')">
+          <div class="sl-v-top">
+            <span>Buổi B (5×5)</span>
+            <span style="color:${state.slVariant === 'B' ? 'var(--red)' : 'var(--label-tertiary)'};">11 hiệp</span>
+          </div>
+          <div class="sl-v-sub">Squat · OHP · Deadlift 1×5</div>
+        </button>
+      </div>
+      <div class="sl-note-line">
+        ${state.slVariant === 'B'
+          ? '<strong>Buổi B chuẩn gốc (Tầng 1):</strong> Squat 5×5 → Đứng đẩy vai OHP 5×5 (+2.5kg) → Kéo sàn Deadlift <strong>đúng 1 hiệp chính × 5 lần</strong> (+5kg, sau 2 hiệp khởi động nhẹ) để tránh quá tải lưng dưới.'
+          : '<strong>Buổi A chuẩn gốc (1 chiều T2 → T1):</strong> Đẩy Bench 5×5 ở Tầng 2 trước → đi xuống Tầng 1 gánh Squat 5×5 & kéo Barbell Row 5×5. Luôn vào 2 hiệp tạ nhẹ làm nóng khớp trước 5 hiệp chính (+5kg khi đủ 5/5/5/5/5).'}
+      </div>
+    </div>
+  ` : '';
 
   // Concentric 3-ring geometry (Outer: Workout Calo, Middle: Sets, Inner: Steps)
   const r1 = 29, c1 = 2 * Math.PI * r1, off1 = c1 - (Math.min(100, energy.workoutPct) / 100) * c1;
@@ -3633,14 +3912,16 @@ function renderTodayTab() {
       </div>
     </div>
 
-    <!-- Sliding Segmented Control (8 Bài Chuẩn | Buổi A | Buổi B | SL 3×5) -->
+    <!-- Sliding Segmented Control (8 Bài Chuẩn | Buổi A | Buổi B | SL 5×5) -->
     <div class="segmented-control">
       <div id="segPill" class="segmented-pill" style="transform:translateX(${modeIdx * 100}%);"></div>
       <button class="seg-btn ${state.workoutMode === 'ESSENTIAL_7' ? 'active' : ''}" onclick="setWorkoutMode('ESSENTIAL_7')">8 Bài Chuẩn</button>
       <button class="seg-btn ${state.workoutMode === 'WORKOUT_A' ? 'active' : ''}" onclick="setWorkoutMode('WORKOUT_A')">Buổi A</button>
       <button class="seg-btn ${state.workoutMode === 'WORKOUT_B' ? 'active' : ''}" onclick="setWorkoutMode('WORKOUT_B')">Buổi B</button>
-      <button class="seg-btn ${state.workoutMode === 'STRONGLIFTS' ? 'active' : ''}" onclick="setWorkoutMode('STRONGLIFTS')">SL 3×5</button>
+      <button class="seg-btn ${state.workoutMode === 'STRONGLIFTS' ? 'active' : ''}" onclick="setWorkoutMode('STRONGLIFTS')">SL 5×5</button>
     </div>
+
+    ${slSwitcherHtml}
 
     <!-- Weekly Discipline Streak Banner (Min 3 Sessions/Week × Min 3 Exercises/Session) -->
     ${buildTodayStreakBannerMarkup(streak)}
@@ -3936,7 +4217,7 @@ function renderProgressTab() {
     let dKey = normalizeDateVN(l.date);
     if (dKey === '10/01/2026' && String(l.week) === '2') dKey = '01/10/2026';
     if (!sessionMap.has(dKey)) {
-      sessionMap.set(dKey, { date: dKey, countA: 0, countB: 0, sl: false, e10: false, e9: false, e8: false, e7: false, full: false, exSet: new Set(), vol: 0, lastTag: l.workout });
+      sessionMap.set(dKey, { date: dKey, countA: 0, countB: 0, sl: '', e10: false, e9: false, e8: false, e7: false, full: false, exSet: new Set(), vol: 0, lastTag: l.workout });
     }
     const item = sessionMap.get(dKey);
     const exName = String(l.exercise || '').trim();
@@ -3944,7 +4225,10 @@ function renderProgressTab() {
     item.vol += Number(l.volume) || 0;
     item.lastTag = l.workout;
     const wStr = String(l.workout || '').toUpperCase();
-    if (wStr.includes('STRONGLIFT') || wStr.includes('3×5') || wStr.includes('3X5')) item.sl = true;
+    if (wStr.includes('5×5 B') || wStr.includes('5X5 B')) item.sl = 'StrongLifts 5×5 B';
+    else if (wStr.includes('5×5 A') || wStr.includes('5X5 A')) item.sl = 'StrongLifts 5×5 A';
+    else if (wStr.includes('5×5') || wStr.includes('5X5')) item.sl = item.sl || 'StrongLifts 5×5';
+    else if (wStr.includes('STRONGLIFT') || wStr.includes('3×5') || wStr.includes('3X5')) item.sl = item.sl || 'StrongLifts 3×5';
     else if (wStr.includes('10 BÀI')) item.e10 = true;
     else if (wStr.includes('9 BÀI')) item.e9 = true;
     else if (wStr.includes('8 BÀI')) item.e8 = true;
@@ -3959,7 +4243,7 @@ function renderProgressTab() {
     let label = 'Buổi A';
     let color = 'var(--green)';
     if (s.sl) {
-      label = 'StrongLifts 3×5';
+      label = s.sl;
       color = 'var(--red)';
     } else if (s.e10) {
       label = '10 Bài Chuẩn';
@@ -4573,10 +4857,10 @@ async function saveWebhookUrl() {
 
 async function copyAppsScriptCode() {
   try {
-    const res = await fetch('./google-apps-script.gs?v=35', { cache: 'no-store' });
+    const res = await fetch('./google-apps-script.gs?v=36', { cache: 'no-store' });
     const code = await res.text();
     await navigator.clipboard.writeText(code);
-    showToast('Đã sao chép mã Google Apps Script v35');
+    showToast('Đã sao chép mã Google Apps Script v36');
   } catch (e) {
     showToast('Mở file google-apps-script.gs để chép mã');
   }
@@ -4673,7 +4957,7 @@ window.addEventListener('DOMContentLoaded', () => {
       refreshing = true;
       window.location.reload();
     });
-    navigator.serviceWorker.register('./sw.js?v=35', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('./sw.js?v=36', { updateViaCache: 'none' })
       .then((reg) => {
         reg.update();
       })
