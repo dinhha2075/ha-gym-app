@@ -507,7 +507,7 @@ const EXERCISES = [
     slotA: null,
     slotB: null,
     muscle: 'Sức bóp tĩnh (Support Grip), Cẳng tay & Giải nén cột sống',
-    equip: '2 Tay xà đơn cong trên đỉnh khung Máy Đen Tầng 1 (Dùng trọng lượng cơ thể ~71kg · Giữ 30–60 giây)',
+    equip: '2 Tay xà đơn cong trên đỉnh khung Máy Đen Tầng 1 (Dùng trọng lượng cơ thể ~70kg · Giữ 30–60 giây)',
     sets: 2,
     repMin: 30,
     repMax: 60,
@@ -702,7 +702,9 @@ const INITIAL_BODY = [
   { date: '01/10/2026', weight: 73.0, waist: '', forearm: '', note: 'Tăng cơ nạc, eo gọn hơn' },
   { date: '14/10/2026', weight: 75.0, waist: '', forearm: '', note: 'Grip & cẳng tay khỏe rõ rệt' },
   { date: '22/10/2026', weight: 73.0, waist: '', forearm: '', note: '' },
-  { date: '06/11/2026', weight: 74.0, waist: '', forearm: '', note: 'Cập nhật từ Sheet' }
+  { date: '06/11/2026', weight: 74.0, waist: '', forearm: '', note: 'Cập nhật từ Sheet' },
+  { date: '28/11/2026', weight: 71.0, waist: '', forearm: '', note: 'Mốc 71.0 kg trên Sheet' },
+  { date: '06/12/2026', weight: 70.0, waist: '', forearm: '', note: 'Cán mốc 70.0 kg (−8kg từ đỉnh)' }
 ];
 
 const ZONE2_PLAN = [
@@ -740,7 +742,7 @@ const DEFAULT_EX_TARGETS_3M = {
   EX15: 100,   // Barbell Squat (có giá đỡ): 50kg -> 100kg × 6-8
   EX16: 17.5,  // Ngồi ghế đẩy tạ đơn qua vai (kg/tay): 10kg -> 17.5kg/tay
   EX17: 75,    // Barbell Bench Press (gồm đòn 20kg): 40kg -> 75kg × 5-8
-  EX18: 75,    // Dead Hang (trọng lượng cơ thể + tạ): 71kg -> 75kg × 60s
+  EX18: 75,    // Dead Hang (trọng lượng cơ thể + tạ): 70kg -> 75kg × 60s
   EX19: 70,    // Barbell Row (gồm đòn 20kg): 40kg -> 70kg × 5×5
   EX20: 45,    // Overhead Press (gồm đòn 20kg): 25kg -> 45kg × 5×5
   EX21: 110,   // Barbell Deadlift (gồm đòn 20kg): 60kg -> 110kg × 1×5
@@ -969,17 +971,70 @@ function getLastSessionInfo() {
   };
 }
 
+function mergeCanonicalBodyEntries(baseList, extraLocal = []) {
+  const merged = Array.isArray(baseList) ? baseList.map(b => ({ ...b })) : [];
+
+  // 1. Ensure canonical INITIAL_BODY milestones (especially 06/12/2026 · 70.0 kg) are never lost or reverted
+  INITIAL_BODY.forEach(canon => {
+    const cDate = normalizeDateVN(canon.date);
+    const idx = merged.findIndex(b => normalizeDateVN(b.date) === cDate);
+    if (idx === -1) {
+      merged.push({ ...canon });
+    } else if (cDate === '06/12/2026' && !merged[idx].userWeightEdited && Number(merged[idx].weight) > canon.weight) {
+      merged[idx].weight = canon.weight;
+      merged[idx].note = merged[idx].note || canon.note;
+    }
+  });
+
+  // 2. Overlay local measurements (waist, shoulder, forearm, or user-entered weight)
+  (extraLocal || []).forEach(loc => {
+    const normLocDate = normalizeDateVN(loc.date);
+    const idx = merged.findIndex(sb => normalizeDateVN(sb.date) === normLocDate);
+    if (idx === -1) {
+      merged.push({ ...loc });
+    } else {
+      const resolvedWeight = loc.userWeightEdited
+        ? loc.weight
+        : (normLocDate === '06/12/2026' ? Math.min(Number(loc.weight) || 70.0, Number(merged[idx].weight) || 70.0) : (loc.weight || merged[idx].weight));
+      merged[idx] = {
+        ...merged[idx],
+        weight: resolvedWeight,
+        waist: loc.waist || merged[idx].waist || '',
+        shoulder: loc.shoulder || merged[idx].shoulder || '',
+        chest: loc.chest || merged[idx].chest || '',
+        arm: loc.arm || merged[idx].arm || '',
+        forearm: loc.forearm || merged[idx].forearm || '',
+        thigh: loc.thigh || merged[idx].thigh || '',
+        bf: loc.bf || merged[idx].bf || '',
+        note: loc.note || merged[idx].note || '',
+        userWeightEdited: Boolean(loc.userWeightEdited || merged[idx].userWeightEdited),
+        isLocal: true
+      };
+    }
+  });
+
+  // 3. Sort chronologically so the latest date (06/12/2026 or newer) is always at the end
+  return merged
+    .map((item, idx) => {
+      const parsed = parseDateVN(item.date);
+      return { item, idx, ts: parsed ? parsed.getTime() : 0 };
+    })
+    .sort((a, b) => (a.ts !== b.ts ? a.ts - b.ts : a.idx - b.idx))
+    .map(x => x.item);
+}
+
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
+      const parsedBody = Array.isArray(parsed.body) && parsed.body.length > 0 ? parsed.body : [...INITIAL_BODY];
       state = {
         ...state,
         ...parsed,
         webhookUrl: (parsed.webhookUrl && String(parsed.webhookUrl).trim()) || DEFAULT_WEBHOOK_URL,
         logs: parsed.logs && parsed.logs.length >= INITIAL_LOGS.length ? parsed.logs : [...INITIAL_LOGS],
-        body: parsed.body && parsed.body.length >= INITIAL_BODY.length ? parsed.body : [...INITIAL_BODY],
+        body: mergeCanonicalBodyEntries(parsedBody, parsedBody.filter(b => b && b.isLocal)),
         cardioLogs: parsed.cardioLogs && parsed.cardioLogs.length ? parsed.cardioLogs : [...INITIAL_CARDIO_LOGS],
         exTargets3M: { ...DEFAULT_EX_TARGETS_3M, ...(parsed.exTargets3M || {}) },
         bodyTargets3M: { ...DEFAULT_BODY_TARGETS_3M, ...(parsed.bodyTargets3M || {}) },
@@ -1074,7 +1129,7 @@ function getCurrentBodyProfile() {
   };
 
   const mWeight = findLatest('weight');
-  const weight = mWeight || 74.0;
+  const weight = mWeight || 70.0;
   const dw = weight - 74.0; // Anthropometric scaling around 1m63 · 74.0kg reference
 
   const mWaist = findLatest('waist');
@@ -1682,7 +1737,7 @@ function getExerciseStats(ex, options = {}) {
     (!options.excludeToday || normalizeDateVN(l.date) !== todayKey)
   );
   if (matches.length === 0) {
-    const latestW = Number((state.body && state.body[state.body.length - 1]?.weight) || 71);
+    const latestW = Number((state.body && state.body[state.body.length - 1]?.weight) || 70);
     const defaultStart = ex.id === 'EX22'
       ? 5.0
       : ex.id === 'EX18'
@@ -1943,8 +1998,8 @@ function syncTodaySessionToLogs(dateOverride = null) {
 
   const baseLogCount = state.logs.filter(l => normalizeDateVN(l.date) !== targetDate).length;
   const weekNum = Math.max(6, Math.ceil((baseLogCount + 1) / 6));
-  const latestBody = state.body[state.body.length - 1] || { weight: 74.0 };
-  const bodyW = Number(latestBody.weight) || 74.0;
+  const latestBody = state.body[state.body.length - 1] || { weight: 70.0 };
+  const bodyW = Number(latestBody.weight) || 70.0;
 
   EXERCISES.forEach(ex => {
     const s = state.todaySession[ex.id];
@@ -2207,8 +2262,8 @@ function getExerciseCalorieInfo(ex, weight, setsArr, numSets, bodyW, sessionObj 
 }
 
 function calculateEnergyStats() {
-  const latestBody = state.body[state.body.length - 1] || { weight: 74.0 };
-  const bodyW = Number(latestBody.weight) || 74.0;
+  const latestBody = state.body[state.body.length - 1] || { weight: 70.0 };
+  const bodyW = Number(latestBody.weight) || 70.0;
   const act = getTodayActivity();
   const todayKey = getTodayDateKey();
   const exList = getTodayExercises();
@@ -3139,29 +3194,7 @@ async function syncFromGoogleSheet(silent = false) {
       }
       if (sheetBody.length > 0) {
         const localBodyExtra = state.body.filter(b => b.isLocal);
-        const mergedBody = [...sheetBody];
-        localBodyExtra.forEach(loc => {
-          const normLocDate = normalizeDateVN(loc.date);
-          const idx = mergedBody.findIndex(sb => normalizeDateVN(sb.date) === normLocDate);
-          if (idx === -1) {
-            mergedBody.push(loc);
-          } else {
-            mergedBody[idx] = {
-              ...mergedBody[idx],
-              weight: loc.weight || mergedBody[idx].weight,
-              waist: loc.waist || mergedBody[idx].waist,
-              shoulder: loc.shoulder || mergedBody[idx].shoulder,
-              chest: loc.chest || mergedBody[idx].chest,
-              arm: loc.arm || mergedBody[idx].arm,
-              forearm: loc.forearm || mergedBody[idx].forearm,
-              thigh: loc.thigh || mergedBody[idx].thigh,
-              bf: loc.bf || mergedBody[idx].bf,
-              note: loc.note || mergedBody[idx].note,
-              isLocal: true
-            };
-          }
-        });
-        state.body = mergedBody;
+        state.body = mergeCanonicalBodyEntries(sheetBody, localBodyExtra);
       }
     }
 
@@ -3338,8 +3371,8 @@ function resetSessionTimer() {
 }
 
 function updateLiveExerciseTimers() {
-  const latestBody = state.body[state.body.length - 1] || { weight: 74.0 };
-  const bodyW = Number(latestBody.weight) || 74.0;
+  const latestBody = state.body[state.body.length - 1] || { weight: 70.0 };
+  const bodyW = Number(latestBody.weight) || 70.0;
   const st = ensureSessionTimerState();
   const sessionRunning = Boolean(st.running && st.startedAt);
   let anyRunning = sessionRunning;
@@ -3418,8 +3451,8 @@ function startExerciseTimer(exId) {
 
   const numSets = getTargetSetsCount(ex);
   const doneCount = s.sets.slice(0, numSets).filter(st => st.done).length;
-  const latestBody = state.body[state.body.length - 1] || { weight: 74.0 };
-  const bodyW = Number(latestBody.weight) || 74.0;
+  const latestBody = state.body[state.body.length - 1] || { weight: 70.0 };
+  const bodyW = Number(latestBody.weight) || 70.0;
 
   // Already completed all sets -> display summary toast
   if (doneCount >= numSets && (s.endedAt || s.durationSec > 0)) {
@@ -3685,6 +3718,7 @@ async function submitBodyMeasurement() {
     thigh: thigh || prevToday.thigh || '',
     bf: bf || prevToday.bf || '',
     note: noteToSave || prevToday.note || '',
+    userWeightEdited: Boolean(rawWeightStr),
     isLocal: true
   };
 
@@ -3869,8 +3903,8 @@ function buildExerciseCardMarkup(ex, bodyW, slotOverride = null) {
 
 function renderTodayTab() {
   const exList = getTodayExercises();
-  const latestBody = state.body[state.body.length - 1] || { weight: 74.0 };
-  const bodyW = Number(latestBody.weight) || 74.0;
+  const latestBody = state.body[state.body.length - 1] || { weight: 70.0 };
+  const bodyW = Number(latestBody.weight) || 70.0;
   const lastSession = getLastSessionInfo();
   const energy = calculateEnergyStats();
   const streak = calculateStreakStats();
@@ -4142,8 +4176,8 @@ function saveQuickForearmCm() {
 
 function renderForearmTab() {
   const curProfile = getCurrentBodyProfile();
-  const latestBody = state.body[state.body.length - 1] || { weight: 71.0 };
-  const bodyW = Number(latestBody.weight) || 71.0;
+  const latestBody = state.body[state.body.length - 1] || { weight: 70.0 };
+  const bodyW = Number(latestBody.weight) || 70.0;
   const targetFa = GOLDEN_40_TARGETS.forearm;
   const curFa = curProfile.forearm;
   const startFa = 28.5;
@@ -4260,8 +4294,8 @@ function renderProgressTab() {
   const startWeight = 78.0;
   const targetWeight = GOLDEN_40_TARGETS.weight;
   const curProfile = getCurrentBodyProfile();
-  const latestBody = state.body[state.body.length - 1] || { weight: 74.0 };
-  const currentW = Number(latestBody.weight) || 74.0;
+  const latestBody = state.body[state.body.length - 1] || { weight: 70.0 };
+  const currentW = Number(latestBody.weight) || 70.0;
   const lost = Math.max(0, startWeight - currentW);
   const pct = Math.min(100, Math.max(5, Math.round((lost / (startWeight - targetWeight)) * 100)));
   const bmi = (currentW / (1.63 * 1.63)).toFixed(1);
@@ -4463,8 +4497,8 @@ function renderCardioBodyTab() {
   const streak = calculateStreakStats();
   const curProfile = getCurrentBodyProfile();
 
-  const latestBody = state.body[state.body.length - 1] || { weight: 74.0, waist: '', forearm: '' };
-  const currentW = Number(latestBody.weight) || 74.0;
+  const latestBody = state.body[state.body.length - 1] || { weight: 70.0, waist: '', forearm: '' };
+  const currentW = Number(latestBody.weight) || 70.0;
   const startW = bt.startWeight || 78.0;
   const target3MW = bt.month3Weight || 65.0;
   const finalW = bt.finalWeight || GOLDEN_40_TARGETS.weight;
@@ -4687,7 +4721,7 @@ function renderCardioBodyTab() {
           ${phaseBadge(1)}
         </div>
         <div style="font-size:12.5px;color:var(--label-secondary);line-height:1.42;" class="tabular">
-          6–8 tháng đầu: Đưa cân nặng <strong>74.0 → 64.5 kg</strong>, thu vòng eo xuống <strong>76 cm</strong>. Ăn ~${energy.recIntakeForCut.toLocaleString('vi-VN')} kcal (khóa <strong>135g Đạm/ngày</strong>), giữ 9 Bài Chuẩn + Chạy sáng Zone 2 + Ngủ 23:00–05:00.
+          6–8 tháng đầu: Đưa cân nặng <strong>78.0 → 64.5 kg</strong> (đã cán mốc <strong>70.0 kg ✓</strong>), thu vòng eo xuống <strong>76 cm</strong>. Ăn ~${energy.recIntakeForCut.toLocaleString('vi-VN')} kcal (khóa <strong>135g Đạm/ngày</strong>), giữ 10 Bài Chuẩn + Đi bộ máy 15p + Ngủ 23:00–05:00.
         </div>
       </div>
 
@@ -4942,10 +4976,10 @@ async function saveWebhookUrl() {
 
 async function copyAppsScriptCode() {
   try {
-    const res = await fetch('./google-apps-script.gs?v=37', { cache: 'no-store' });
+    const res = await fetch('./google-apps-script.gs?v=38', { cache: 'no-store' });
     const code = await res.text();
     await navigator.clipboard.writeText(code);
-    showToast('Đã sao chép mã Google Apps Script v37');
+    showToast('Đã sao chép mã Google Apps Script v38');
   } catch (e) {
     showToast('Mở file google-apps-script.gs để chép mã');
   }
@@ -5042,7 +5076,7 @@ window.addEventListener('DOMContentLoaded', () => {
       refreshing = true;
       window.location.reload();
     });
-    navigator.serviceWorker.register('./sw.js?v=37', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('./sw.js?v=38', { updateViaCache: 'none' })
       .then((reg) => {
         reg.update();
       })
