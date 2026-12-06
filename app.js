@@ -74,7 +74,7 @@ function rubberband(overshoot, dimension, constant = 0.55) {
 }
 
 // ============================================================================
-// 2. CANONICAL EXERCISE DATA (21 Exercises — Paired with Live Google Sheet)
+// 2. CANONICAL EXERCISE DATA (22 Exercises — Paired with Live Google Sheet)
 // ============================================================================
 const EXERCISES = [
   {
@@ -129,13 +129,13 @@ const EXERCISES = [
   {
     id: 'EX03',
     name: 'Lat Pulldown - Kéo xô máy',
-    title: 'Lat Pulldown',
-    vnSub: 'Kéo xô · Tháp Cáp Tầng 1 (Kẹt máy → Mặt sau Máy Đen 2m)',
+    title: 'Lat Pulldown (Kéo xô máy)',
+    vnSub: 'Kéo xô chữ V (Bắt buộc) · Tháp Cáp Tầng 1 (Kẹt máy → Máy Đen 2m)',
     floor: 1,
-    slotE7: 'T1-6',
+    slotE7: 'T1-5B',
     slot2F: 'T1-6',
     slotA: 'A-5',
-    slotB: null,
+    slotB: 'B-5A',
     muscle: 'Cơ xô (Lats), Tay trước',
     equip: 'Tháp Cáp 4 Trạm Tầng 1 (+5kg/nấc · Kẹt máy qua ngay Mặt sau Máy Đen lắp tạ rời cách 2m)',
     sets: 2,
@@ -593,11 +593,38 @@ const EXERCISES = [
     cues: 'Bài kéo tạ từ sàn đốt năng lượng & xây sức mạnh toàn thân mạnh nhất (Buổi B): 5 bước chuẩn Mehdi — (1) Đứng chân rộng bằng hông sao cho thanh đòn cắt ngang giữa bàn chân; (2) Cúi nắm thanh đòn ngay ngoài cẳng chân mà không làm lăn tạ; (3) Khuỵu gối cho ống đồng chạm nhẹ đòn; (4) Ưỡn ngực khóa chặt xô (ép nách) giữ lưng phẳng tuyệt đối; (5) Hít sâu gồng bụng, ĐẠP SÀN kéo thanh đòn trượt sát chân đứng thẳng khóa hông, hạ trả hẳn xuống sàn dừng 1s mỗi nhịp. NGUYÊN BẢN STRONGLIFTS CHỈ TẬP ĐÚNG 1 HIỆP CHÍNH × 5 LẦN (sau 2 hiệp khởi động nhẹ) để bảo vệ lưng dưới sau 5 hiệp Squat!',
     mistakes: 'Cong tròn lưng dưới; để thanh đòn trôi xa ống đồng; ưỡn ngửa thắt lưng quá mức trên đỉnh; tập 5 hiệp chính gây quá tải hệ thần kinh.',
     alt: 'EX07 Máy Đùi Sau MBH / Romanian Deadlift tạ đơn'
+  },
+  {
+    id: 'EX22',
+    name: 'Treadmill Walk - Đi bộ trên máy',
+    title: 'Đi Bộ Trên Máy (15 Phút)',
+    vnSub: 'Dàn Máy Chạy Bộ Tầng 1 · Dốc nhẹ 3–8% · Tốc độ 5.0–5.5 km/h',
+    floor: 1,
+    isCardio: true,
+    slotE7: 'T1-10',
+    slot2F: 'T1-10',
+    slotA: 'A-10',
+    slotB: 'B-10',
+    muscle: 'Đốt mỡ nội tạng Zone 2, Tim mạch & Bắp chân',
+    equip: 'Dàn Máy Chạy Bộ Tầng 1 (Ghi tốc độ km/h · Chỉnh độ dốc Incline 3–8% · Đi liên tục 15 phút chốt buổi)',
+    sets: 1,
+    repMin: 15,
+    repMax: 15,
+    unit: 'phút',
+    wUnit: 'km/h',
+    rir: 'Zone 2',
+    restSec: 0,
+    inc: 0.5,
+    video: 'https://www.youtube.com/watch?v=1pe3Q3j1Nuw',
+    image: 'https://www.muscleandstrength.com/articles/incline-walking-fat-loss',
+    cues: 'Chốt hạ vàng đốt mỡ bụng sau khi tập tạ đã rút cạn đường dự trữ (Glycogen): Bước lên dàn Máy Chạy Bộ ngay tại Tầng 1, chỉnh tốc độ 5.0–5.5 km/h và nâng độ dốc (Incline) 3–8%. Mở ngực nhìn thẳng, đánh tay tự nhiên (TUYỆT ĐỐI KHÔNG vịn đè hai tay lên thành máy để tránh thất thoát 25–30% calo). Bấm nút [15p] trên thẻ bài để đếm ngược 15 phút, hoàn thành bấm ✓ là xong trọn buổi về tắm khỏe khoắn!',
+    mistakes: 'Vịn bám hai tay lên thành máy chạy làm giảm mạnh nhịp tim & calo đốt mỡ; bước sải quá dài đập mạnh gót.',
+    alt: 'Đạp xe Tầng 2 (15 phút) / Đi bộ ngoài trời 2.000 bước'
   }
 ];
 
-const SL_WORKOUT_A_IDS = ['EX17', 'EX15', 'EX19']; // Bench 5×5 (T2) -> Squat 5×5 (T1) -> Barbell Row 5×5 (T1)
-const SL_WORKOUT_B_IDS = ['EX15', 'EX20', 'EX21']; // Squat 5×5 (T1) -> Overhead Press 5×5 (T1) -> Deadlift 1×5 (T1)
+const SL_WORKOUT_A_IDS = ['EX17', 'EX15', 'EX19', 'EX03', 'EX22']; // 3 bài 5×5 gốc + Lat Pulldown bắt buộc + Đi bộ máy 15p
+const SL_WORKOUT_B_IDS = ['EX15', 'EX20', 'EX21', 'EX03', 'EX22']; // 3 bài 5×5/1×5 gốc + Lat Pulldown bắt buộc + Đi bộ máy 15p
 const SL_ALL_IDS = ['EX15', 'EX17', 'EX19', 'EX20', 'EX21'];
 
 const FOREARM_EX_IDS = ['EX11', 'EX06', 'EX13', 'EX14', 'EX18'];
@@ -716,7 +743,8 @@ const DEFAULT_EX_TARGETS_3M = {
   EX18: 75,    // Dead Hang (trọng lượng cơ thể + tạ): 71kg -> 75kg × 60s
   EX19: 70,    // Barbell Row (gồm đòn 20kg): 40kg -> 70kg × 5×5
   EX20: 45,    // Overhead Press (gồm đòn 20kg): 25kg -> 45kg × 5×5
-  EX21: 110    // Barbell Deadlift (gồm đòn 20kg): 60kg -> 110kg × 1×5
+  EX21: 110,   // Barbell Deadlift (gồm đòn 20kg): 60kg -> 110kg × 1×5
+  EX22: 6.0    // Đi Bộ Trên Máy 15p (km/h · dốc 3-8%): 5.0 -> 6.0 km/h
 };
 
 const GOLDEN_40_TARGETS = {
@@ -874,7 +902,7 @@ function getLastSessionInfo() {
       todaySavedCount: todayLogs.length,
       totalVol: 0,
       nextMode: 'ESSENTIAL_7',
-      nextLabel: '8 Bài Chuẩn · 18 Hiệp (Tầng 2 → Tầng 1)'
+      nextLabel: '10 Bài Chuẩn · 21 Hiệp (Tầng 2 → Tầng 1)'
     };
   }
   const lastEntry = sourceLogs[sourceLogs.length - 1];
@@ -937,7 +965,7 @@ function getLastSessionInfo() {
     todaySavedCount: todayLogs.length,
     totalVol,
     nextMode: 'ESSENTIAL_7',
-    nextLabel: '8 Bài Chuẩn · 18 Hiệp (Tầng 2 → Tầng 1)'
+    nextLabel: '10 Bài Chuẩn · 21 Hiệp (Tầng 2 → Tầng 1)'
   };
 }
 
@@ -1655,33 +1683,39 @@ function getExerciseStats(ex, options = {}) {
   );
   if (matches.length === 0) {
     const latestW = Number((state.body && state.body[state.body.length - 1]?.weight) || 71);
-    const defaultStart = ex.id === 'EX18'
-      ? latestW
-      : ex.id === 'EX21'
-        ? 60
-        : ex.id === 'EX15'
-          ? 50
-          : (ex.id === 'EX17' || ex.id === 'EX19')
-            ? 40
-            : ex.id === 'EX20'
-              ? 25
-              : (ex.id === 'EX05' || ex.id === 'EX14')
-                ? 20
-                : ex.id === 'EX07'
-                  ? 35
-                  : 10;
+    const defaultStart = ex.id === 'EX22'
+      ? 5.0
+      : ex.id === 'EX18'
+        ? latestW
+        : ex.id === 'EX21'
+          ? 60
+          : ex.id === 'EX15'
+            ? 50
+            : (ex.id === 'EX17' || ex.id === 'EX19')
+              ? 40
+              : ex.id === 'EX20'
+                ? 25
+                : (ex.id === 'EX05' || ex.id === 'EX14')
+                  ? 20
+                  : ex.id === 'EX07'
+                    ? 35
+                    : 10;
     const isSlCard = state.workoutMode === 'STRONGLIFTS' && SL_ALL_IDS.includes(ex.id);
-    const repSpan = isSlCard
-      ? (ex.id === 'EX21' ? '1 hiệp × 5' : '5 hiệp × 5')
-      : (ex.repMin === ex.repMax ? `${ex.repMax}` : `${ex.repMin}–${ex.repMax}`);
+    const repSpan = ex.isCardio
+      ? `${ex.repMax}`
+      : isSlCard
+        ? (ex.id === 'EX21' ? '1 hiệp × 5' : '5 hiệp × 5')
+        : (ex.repMin === ex.repMax ? `${ex.repMax}` : `${ex.repMin}–${ex.repMax}`);
     return {
       firstWeight: 0,
       lastWeight: 0,
       prWeight: 0,
       lastReps: 0,
       recWeight: defaultStart,
-      recReps: isSlCard ? 5 : (ex.unit === 'giây' ? ex.repMax : ex.repMin),
-      recHint: `Đề xuất: ${defaultStart} ${wUnit} × ${repSpan} ${unitLbl}`,
+      recReps: ex.isCardio ? ex.repMax : (isSlCard ? 5 : (ex.unit === 'giây' ? ex.repMax : ex.repMin)),
+      recHint: ex.isCardio
+        ? `Đề xuất: ${defaultStart} ${wUnit} (dốc 3–8%) × ${ex.repMax} ${unitLbl}`
+        : `Đề xuất: ${defaultStart} ${wUnit} × ${repSpan} ${unitLbl}`,
       sessions: 0,
       lastDate: '—',
       status: 'Mới'
@@ -1720,8 +1754,12 @@ function getExerciseStats(ex, options = {}) {
     (noteParts.length === 0 && lastTotalReps >= slTargetSets * 5)
   );
 
-  // Double Progression (Standard) + Linear Progression (Authentic Mehdi StrongLifts 5×5)
-  if (ex.minRecWeight && lastW < ex.minRecWeight) {
+  // Double Progression (Standard) + Linear Progression (Authentic Mehdi StrongLifts 5×5) + Cardio Zone 2
+  if (ex.isCardio) {
+    recWeight = lastW || 5.0;
+    recReps = Math.max(ex.repMin, lastAvgReps || ex.repMax);
+    recHint = `Duy trì ${recWeight} ${wUnit} (dốc 3–8%) × ${recReps} ${unitLbl}`;
+  } else if (ex.minRecWeight && lastW < ex.minRecWeight) {
     recWeight = ex.minRecWeight;
     recReps = isSlMode ? 5 : ex.repMin;
     recHint = `Đã vượt ${lastW}kg×16 → Lên ${recWeight} ${wUnit} × ${ex.repMin}–${ex.repMax} ${unitLbl}`;
@@ -1755,10 +1793,10 @@ function getExerciseStats(ex, options = {}) {
       : `Giữ ${lastW} ${wUnit} · Đẩy lên ${recReps} ${unitLbl}`;
   }
 
-  let status = `Ép lên ${ex.repMax} ${unitLbl}`;
-  if (recWeight > lastW) {
+  let status = ex.isCardio ? 'Đốt mỡ Zone 2' : `Ép lên ${ex.repMax} ${unitLbl}`;
+  if (!ex.isCardio && recWeight > lastW) {
     status = `Lên tạ → ${recWeight} ${wUnit}`;
-  } else if (lastW > firstW || Number(last.volume) > Number(first.volume)) {
+  } else if (!ex.isCardio && (lastW > firstW || Number(last.volume) > Number(first.volume))) {
     status = 'Tăng tải';
   }
 
@@ -1896,9 +1934,9 @@ function hydrateTodayFromLogs(targetDate) {
 function syncTodaySessionToLogs(dateOverride = null) {
   const targetDate = normalizeDateVN(dateOverride || state.todaySessionDate || getTodayDateKey());
   const workoutLabel = state.workoutMode === 'ESSENTIAL_7'
-    ? '8 Bài Chuẩn (18 Hiệp)'
+    ? '10 Bài Chuẩn (21 Hiệp)'
     : state.workoutMode === 'STRONGLIFTS'
-      ? (state.slVariant === 'B' ? 'StrongLifts 5×5 B (11 Hiệp)' : 'StrongLifts 5×5 A (15 Hiệp)')
+      ? (state.slVariant === 'B' ? 'StrongLifts 5×5 B (14 Hiệp)' : 'StrongLifts 5×5 A (18 Hiệp)')
       : state.workoutMode === 'WORKOUT_A'
         ? 'Workout A'
         : 'Workout B';
@@ -1920,10 +1958,10 @@ function syncTodaySessionToLogs(dateOverride = null) {
     if (activeSets.length > 0) {
       const totalReps = activeSets.reduce((acc, st) => acc + Number(st.reps), 0);
       const w = Number(s.weight) || 0;
-      const vol = w * totalReps;
+      const vol = ex.isCardio ? 0 : w * totalReps;
       const { repMax } = getTargetRepRange(ex);
       const allHitMax = activeSets.length >= numSets && activeSets.every(st => Number(st.reps) >= repMax);
-      const nextW = allHitMax ? w + ex.inc : w;
+      const nextW = ex.isCardio ? w : (allHitMax ? w + ex.inc : w);
       const durSec = getExerciseElapsedSec(s);
       const exCal = getExerciseCalorieInfo(ex, w, s.sets, numSets, bodyW, s);
       const setTag = `Hiệp: ${activeSets.map(x => x.reps).join('/')}`;
@@ -2017,25 +2055,25 @@ function scheduleCloudSync() {
 }
 
 function getTodayExercises() {
-  // Default: Tinh Nhuệ 8 Bài Chuẩn (18 hiệp · Tầng 2 -> Tầng 1 · ~38 phút)
+  // Default: 10 Bài Chuẩn · 21 Hiệp · Tầng 2 -> Tầng 1 · ~55 phút (Gồm Kéo xô bắt buộc & Đi bộ máy 15p)
   if (state.workoutMode === 'ESSENTIAL_7') {
-    // Chặng 1 Tầng 2 (3 bài · 7 hiệp · ~14p): EX08 Ngồi/Nằm Đẩy Ngực Ghế Vàng (3h) -> EX11 Hammer/Reverse Curl (2h) -> EX12 Gập bụng (2h)
-    // Chặng 2 Tầng 1 (5 bài · 11 hiệp · ~24p): EX15 Barbell Squat Có Giá Đỡ (3h) -> EX09 Kéo lưng/Vai sau (2h) -> EX16 Ngồi Đẩy Tạ Đơn Qua Vai (2h) -> EX10 Nâng vai ngang (2h) -> EX14 Farmer Hold/Walk 45s (2h)
-    const order = ['EX08', 'EX11', 'EX12', 'EX15', 'EX09', 'EX16', 'EX10', 'EX14'];
+    // Chặng 1 Tầng 2 (3 bài · 7 hiệp · ~14p): EX08 Ghế Vàng (3h) -> EX11 Hammer/Reverse Curl (2h) -> EX12 Gập bụng (2h)
+    // Chặng 2 Tầng 1 (7 bài · 14 hiệp · ~41p): EX15 Squat (3h) -> EX03 Lat Pulldown BẮT BUỘC (2h) -> EX09 Kéo lưng (2h) -> EX16 Đẩy vai tạ đơn (2h) -> EX10 Nâng vai ngang (2h) -> EX14 Farmer Hold 45s (2h) -> EX22 Đi Bộ Trên Máy 15p (1h)
+    const order = ['EX08', 'EX11', 'EX12', 'EX15', 'EX03', 'EX09', 'EX16', 'EX10', 'EX14', 'EX22'];
     return order.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
   }
   if (state.workoutMode === 'WORKOUT_A') {
-    const order = ['EX17', 'EX12', 'EX15', 'EX01', 'EX03', 'EX16', 'EX05', 'EX06', 'EX14'];
+    const order = ['EX17', 'EX12', 'EX15', 'EX01', 'EX03', 'EX16', 'EX05', 'EX06', 'EX14', 'EX22'];
     return order.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
   }
   if (state.workoutMode === 'WORKOUT_B') {
-    const order = ['EX08', 'EX11', 'EX12', 'EX07', 'EX15', 'EX09', 'EX10', 'EX13', 'EX14'];
+    const order = ['EX08', 'EX11', 'EX12', 'EX07', 'EX15', 'EX03', 'EX09', 'EX10', 'EX13', 'EX14', 'EX22'];
     return order.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
   }
   if (state.workoutMode === 'STRONGLIFTS') {
-    // Nguyên bản Mehdi StrongLifts 5×5:
-    // Buổi A (3 bài · 15 hiệp): EX17 Bench Press 5×5 (Tầng 2) -> EX15 Squat 5×5 (Tầng 1) -> EX19 Barbell Row 5×5 (Tầng 1)
-    // Buổi B (3 bài · 11 hiệp): EX15 Squat 5×5 (Tầng 1) -> EX20 Overhead Press 5×5 (Tầng 1) -> EX21 Deadlift 1×5 (Tầng 1)
+    // Nguyên bản Mehdi StrongLifts 5×5 + Bổ trợ cố định (Kéo xô Lat Pulldown & Đi bộ máy 15p ở cuối Tầng 1):
+    // Buổi A (5 bài · 18 hiệp): EX17 Bench 5×5 (T2) -> EX15 Squat 5×5 (T1) -> EX19 Row 5×5 (T1) -> EX03 Lat Pulldown (T1) -> EX22 Đi bộ 15p (T1)
+    // Buổi B (5 bài · 14 hiệp): EX15 Squat 5×5 (T1) -> EX20 OHP 5×5 (T1) -> EX21 Deadlift 1×5 (T1) -> EX03 Lat Pulldown (T1) -> EX22 Đi bộ 15p (T1)
     const order = state.slVariant === 'B' ? SL_WORKOUT_B_IDS : SL_WORKOUT_A_IDS;
     return order.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
   }
@@ -2049,6 +2087,8 @@ function getSlotLabel(ex) {
   if (state.workoutMode === 'STRONGLIFTS') {
     if (ex.id === 'EX21') return 'SL 1×5';
     if (SL_ALL_IDS.includes(ex.id)) return 'SL 5×5';
+    if (ex.id === 'EX03') return 'BẮT BUỘC · XÔ';
+    if (ex.id === 'EX22') return 'CARDIO · 15P';
     return ex.id;
   }
   return ex.id;
@@ -2079,37 +2119,44 @@ function getTodayActivity() {
 function getExerciseCalorieInfo(ex, weight, setsArr, numSets, bodyW, sessionObj = null) {
   const compoundIds = ['EX01', 'EX02', 'EX03', 'EX04', 'EX07', 'EX08', 'EX09', 'EX15', 'EX16', 'EX17', 'EX19', 'EX20', 'EX21'];
   const isCompound = compoundIds.includes(ex.id);
-  const met = ex.id === 'EX21'
-    ? 6.4
-    : ex.id === 'EX15'
-      ? 6.3
-      : (ex.id === 'EX01' || ex.id === 'EX14')
-        ? 6.0
-        : ex.id === 'EX19'
-          ? 5.8
-          : (ex.id === 'EX17' || ex.id === 'EX20')
-            ? 5.5
-            : ex.id === 'EX18'
-              ? 5.0
-              : isCompound
-                ? 5.3
-                : 4.2;
-  const estMinPerSet = ex.id === 'EX21'
-    ? 4.0
-    : (state.workoutMode === 'STRONGLIFTS' && SL_ALL_IDS.includes(ex.id))
-      ? 3.0
+  const w = Number(weight) || (ex.isCardio ? 5.0 : 0);
+  const cardioTargetMin = ex.isCardio
+    ? Math.max(1, Number((setsArr && setsArr[0]?.reps) || ex.repMax || 15))
+    : 0;
+  const met = ex.isCardio
+    ? Math.min(8.2, Math.max(4.3, 5.8 + (w - 5.0) * 0.6))
+    : ex.id === 'EX21'
+      ? 6.4
       : ex.id === 'EX15'
-        ? 2.4
-        : ex.id === 'EX01'
-          ? 2.2
-          : isCompound
-            ? 1.9
-            : 1.5;
+        ? 6.3
+        : (ex.id === 'EX01' || ex.id === 'EX14')
+          ? 6.0
+          : ex.id === 'EX19'
+            ? 5.8
+            : (ex.id === 'EX17' || ex.id === 'EX20')
+              ? 5.5
+              : ex.id === 'EX18'
+                ? 5.0
+                : isCompound
+                  ? 5.3
+                  : 4.2;
+  const estMinPerSet = ex.isCardio
+    ? cardioTargetMin
+    : ex.id === 'EX21'
+      ? 4.0
+      : (state.workoutMode === 'STRONGLIFTS' && SL_ALL_IDS.includes(ex.id))
+        ? 3.0
+        : ex.id === 'EX15'
+          ? 2.4
+          : ex.id === 'EX01'
+            ? 2.2
+            : isCompound
+              ? 1.9
+              : 1.5;
   const volFactor = isCompound ? 0.0048 : 0.004;
 
-  const w = Number(weight) || 0;
-  // Bilateral dumbbell lifts (kg/tay) move TWO dumbbells simultaneously
-  const mechLoad = ex.wUnit === 'kg/tay' ? w * 2 : w;
+  // Bilateral dumbbell lifts (kg/tay) move TWO dumbbells simultaneously; cardio uses pure MET × minutes
+  const mechLoad = ex.isCardio ? 0 : (ex.wUnit === 'kg/tay' ? w * 2 : w);
 
   let estMechKcal = 0;
   let actualMechKcal = 0;
@@ -2139,9 +2186,13 @@ function getExerciseCalorieInfo(ex, weight, setsArr, numSets, bodyW, sessionObj 
     const effectiveSec = rawElapsedSec > 0
       ? rawElapsedSec
       : Math.round(doneCount * estMinPerSet * 60);
-    // Physiological anti-inflation cap: max 210s (3.5 min) active MET credit per set (300s for 1×5 Deadlift w/ warmups)
+    // Physiological anti-inflation cap: max 210s per strength set, 300s for 1×5 Deadlift, or full minutes + 300s buffer for Cardio
     const activeSlots = Math.min(numSets, doneCount + (isRunning ? 1 : 0));
-    const slotCapSec = ex.id === 'EX21' ? 300 : 210;
+    const slotCapSec = ex.isCardio
+      ? Math.max(900, cardioTargetMin * 60 + 300)
+      : ex.id === 'EX21'
+        ? 300
+        : 210;
     const cappedActiveSec = Math.min(effectiveSec, Math.max(45, activeSlots * slotCapSec));
     const actualMetKcal = met * 3.5 * (bodyW / 200) * (cappedActiveSec / 60);
     burnedKcal = Math.max(doneCount > 0 ? 3 : 0, Math.round(actualMetKcal + actualMechKcal));
@@ -2165,7 +2216,7 @@ function calculateEnergyStats() {
   // 1. Add-on activities kcal (MET formula: MET * 3.5 * bodyW / 200 * minutes)
   const bikeKcal = Math.round(5.5 * 3.5 * (bodyW / 200) * 3);       // ~21 kcal (3p bike)
   const farmerKcal = Math.round(6.5 * 3.5 * (bodyW / 200) * 1.2);   // ~10 kcal (45s hold)
-  const inclineKcal = Math.round(6.8 * 3.5 * (bodyW / 200) * 10);   // ~88 kcal (10p incline 10% @ 5.0km/h)
+  const inclineKcal = Math.round(5.8 * 3.5 * (bodyW / 200) * 15);   // ~108-113 kcal (15p treadmill walk)
   const bagKcal = Math.round(7.8 * 3.5 * (bodyW / 200) * 2);        // ~20 kcal (2p heavy bag)
 
   // 2. Strength sets estimated & burned kcal + total measured exercise duration
@@ -2226,14 +2277,15 @@ function calculateEnergyStats() {
 
   const effectiveSetsBurned = Math.max(setsBurnedKcal, savedLogKcal);
   const hasFarmerCard = exList.some(e => e.id === 'EX14');
+  const hasTreadmillCard = exList.some(e => e.id === 'EX22');
   const addonsBurnedKcal =
     (act.bikeDone ? bikeKcal : 0) +
     (!hasFarmerCard && act.farmerDone ? farmerKcal : 0) +
-    (act.inclineDone ? inclineKcal : 0) +
+    (!hasTreadmillCard && act.inclineDone ? inclineKcal : 0) +
     (act.bagDone ? bagKcal : 0);
 
-  // Standard session includes: 3p Bike + Strength Sets (incl. Farmer Hold card) + 10p Incline Walk
-  const workoutEstKcal = setsEstKcal + bikeKcal + (hasFarmerCard ? 0 : farmerKcal) + inclineKcal;
+  // Standard session includes: 3p Bike + Strength Sets + Farmer Hold + 15p Treadmill Walk (no double-counting when EX22 card is active)
+  const workoutEstKcal = setsEstKcal + bikeKcal + (hasFarmerCard ? 0 : farmerKcal) + (hasTreadmillCard ? 0 : inclineKcal);
   const workoutBurnedKcal = effectiveSetsBurned + addonsBurnedKcal;
   const workoutPct = workoutEstKcal > 0 ? Math.min(100, Math.round((workoutBurnedKcal / workoutEstKcal) * 100)) : 0;
 
@@ -2621,7 +2673,8 @@ const EX_PHOTOS = {
   EX18: [{ label: '1. Nắm chặt thanh xà, ghì nhẹ bả vai', url: 'Pullups/0.jpg' }, { label: '2. Treo tĩnh 30–60s giãn thắt lưng', url: 'Hanging_Leg_Raise/0.jpg' }],
   EX19: [{ label: '1. Gập hông lưng phẳng nắm đòn', url: 'Bent_Over_Barbell_Row/0.jpg' }, { label: '2. Kéo dứt khoát chạm bụng dưới', url: 'Bent_Over_Barbell_Row/1.jpg' }],
   EX20: [{ label: '1. Đỡ thanh ngang xương đòn, siết mông', url: 'Standing_Military_Press/0.jpg' }, { label: '2. Đẩy thẳng khóa qua đỉnh đầu', url: 'Standing_Military_Press/1.jpg' }],
-  EX21: [{ label: '1. Ống đồng sát đòn, ưỡn ngực khóa xô', url: 'Barbell_Deadlift/0.jpg' }, { label: '2. Đạp sàn đứng thẳng khóa hông', url: 'Barbell_Deadlift/1.jpg' }]
+  EX21: [{ label: '1. Ống đồng sát đòn, ưỡn ngực khóa xô', url: 'Barbell_Deadlift/0.jpg' }, { label: '2. Đạp sàn đứng thẳng khóa hông', url: 'Barbell_Deadlift/1.jpg' }],
+  EX22: [{ label: '1. Chỉnh dốc 3–8%, tốc độ 5.0–5.5 km/h', url: 'Walking_Treadmill/0.jpg' }, { label: '2. Đánh tay tự nhiên (không vịn máy) 15p', url: 'Walking_Treadmill/1.jpg' }]
 };
 
 function openDetailSheet(exId) {
@@ -3020,6 +3073,7 @@ async function syncFromGoogleSheet(silent = false) {
         if (w <= 0) continue;
         let rawLogDate = r[0] || '';
         if (rawLogDate === '2026-01-10' && String(r[1]) === '2') rawLogDate = '01/10/2026';
+        const rowExDef = EXERCISES.find(e => e.name === (r[3] || ''));
         sheetLogs.push({
           date: normalizeDateVN(rawLogDate),
           week: r[1] || '',
@@ -3027,9 +3081,9 @@ async function syncFromGoogleSheet(silent = false) {
           exercise: r[3] || '',
           weight: w,
           reps: reps,
-          volume: w * reps,
+          volume: rowExDef?.isCardio ? 0 : w * reps,
           rir: r[7] || '1 - 2 RIR',
-          nextWeight: parseFloat(String(r[8]).replace(/,/g, '')) || (w + 5),
+          nextWeight: parseFloat(String(r[8]).replace(/,/g, '')) || (rowExDef?.isCardio ? w : (w + 5)),
           note: r[9] || ''
         });
       }
@@ -3438,6 +3492,9 @@ function toggleSetDone(exId, setIdx) {
   if (exId === 'EX14' && targetSet.done) {
     getTodayActivity().farmerDone = true;
   }
+  if (exId === 'EX22' && targetSet.done) {
+    getTodayActivity().inclineDone = true;
+  }
 
   const doneCount = s.sets.slice(0, numSets).filter(st => st.done).length;
 
@@ -3445,7 +3502,11 @@ function toggleSetDone(exId, setIdx) {
     autoStartSessionTimerIfIdle();
     // Anti-forget fallback: backdate start if user jumped straight into Set 1 without pressing Start
     if (!s.startedAt && !s.durationSec) {
-      const fallbackSec = ex.unit === 'giây' ? (Number(targetSet.reps) || 45) + 10 : 45;
+      const fallbackSec = ex.unit === 'phút'
+        ? (Number(targetSet.reps) || 15) * 60
+        : ex.unit === 'giây'
+          ? (Number(targetSet.reps) || 45) + 10
+          : 45;
       s.startedAt = now - fallbackSec * 1000;
       s.endedAt = null;
       s.autoStarted = true;
@@ -3496,8 +3557,13 @@ function toggleSetDone(exId, setIdx) {
     const exCal = getExerciseCalorieInfo(ex, s.weight, s.sets, numSets, bodyW, s);
     const restSecTarget = getTargetRestSec(ex);
     if (doneCount >= numSets) {
-      startRestTimer(restSecTarget, `✓ Xong ${ex.title} · ${formatDurationCompact(s.durationSec)} · ${exCal.burnedKcal} kcal`);
-    } else {
+      if (restSecTarget > 0) {
+        startRestTimer(restSecTarget, `✓ Xong ${ex.title} · ${formatDurationCompact(s.durationSec)} · ${exCal.burnedKcal} kcal`);
+      } else {
+        playBell();
+        showToast(`✓ Hoàn thành ${ex.title} · ${formatDurationCompact(s.durationSec)} · ${exCal.burnedKcal} kcal`);
+      }
+    } else if (restSecTarget > 0) {
       startRestTimer(restSecTarget, `${ex.title} · Hiệp ${setIdx + 1}`);
     }
   } else {
@@ -3716,7 +3782,9 @@ function buildExerciseCardMarkup(ex, bodyW, slotOverride = null) {
 
   let setRowsHtml = '';
   const { repMin: tgtMin, repMax: tgtMax } = getTargetRepRange(ex);
-  const repRangeLabel = tgtMin === tgtMax ? `${tgtMax} ${unitLbl} (Nặng)` : `${tgtMin}–${tgtMax} ${unitLbl}`;
+  const repRangeLabel = ex.unit === 'phút'
+    ? `${tgtMax} phút liên tục`
+    : (tgtMin === tgtMax ? `${tgtMax} ${unitLbl} (Nặng)` : `${tgtMin}–${tgtMax} ${unitLbl}`);
   for (let i = 0; i < numSets; i++) {
     const st = s.sets[i] || { reps: tgtMax, done: false };
     setRowsHtml += `
@@ -3739,11 +3807,19 @@ function buildExerciseCardMarkup(ex, bodyW, slotOverride = null) {
     ? `✓ ${exCal.burnedKcal} KCAL`
     : `${exCal.burnedKcal}/${exCal.estKcal} KCAL`;
   const cardThumbSrc = (REAL_GYM_PHOTOS[ex.id] && REAL_GYM_PHOTOS[ex.id][0]?.src) || '';
+  const cardThumbHtml = cardThumbSrc
+    ? `<img src="${cardThumbSrc}" alt="${ex.title}" class="ex-card-thumb" loading="lazy" onclick="openDetailSheet('${ex.id}')">`
+    : ex.isCardio
+      ? `<div class="ex-card-thumb" onclick="openDetailSheet('${ex.id}')" style="display:flex;align-items:center;justify-content:center;background:var(--green-dim);color:var(--green);border-color:rgba(48,209,88,0.35);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4v16"/><path d="M17 4v16"/><path d="M19 4H9.5a4.5 4.5 0 0 0 0 9H13"/><circle cx="6" cy="19" r="2"/><path d="M9 19h11"/></svg>
+        </div>`
+      : '';
+  const activeDurMin = Number((s.sets && s.sets[0]?.reps) || ex.repMax || 15);
 
   return `
     <div class="apple-card ${isCompleted ? 'completed' : ''}">
       <div class="card-top">
-        ${cardThumbSrc ? `<img src="${cardThumbSrc}" alt="${ex.title}" class="ex-card-thumb" loading="lazy" onclick="openDetailSheet('${ex.id}')">` : ''}
+        ${cardThumbHtml}
         <div onclick="openDetailSheet('${ex.id}')" style="cursor:pointer;flex:1;min-width:0;">
           <div id="exMetaTag-${ex.id}" class="ex-slot-tag tabular">${slotLabel} · TẦNG ${ex.floor} · ${metaCalText}</div>
           <div class="ex-name">${ex.title}</div>
@@ -3756,6 +3832,11 @@ function buildExerciseCardMarkup(ex, bodyW, slotOverride = null) {
               onclick="startRestTimer(${ex.repMax + 3}, '${ex.title} · Giữ ${ex.repMax}s (+3s cầm tạ)')" aria-label="Bấm giờ giữ ${ex.repMax} giây">
               ${ex.repMax}s
             </button>
+          ` : ex.unit === 'phút' ? `
+            <button class="icon-pill-btn tabular" style="background:var(--green-dim);color:var(--green);height:32px;padding:0 9px;font-size:12px;"
+              onclick="if(!state.todaySession['${ex.id}']?.startedAt){startExerciseTimer('${ex.id}');}startRestTimer(${activeDurMin * 60}, '${ex.title} · ${activeDurMin} phút')" aria-label="Đếm ngược ${activeDurMin} phút">
+              ${activeDurMin}p
+            </button>
           ` : ''}
           <button class="icon-circle-btn" style="width:32px;height:32px;" onclick="openDetailSheet('${ex.id}')" aria-label="Chi tiết kỹ thuật & video">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
@@ -3765,17 +3846,17 @@ function buildExerciseCardMarkup(ex, bodyW, slotOverride = null) {
 
       <div class="weight-bar">
         <div class="weight-hint" onclick="applyRecWeight('${ex.id}', ${stats.recWeight})" style="cursor:pointer;">
-          <span class="weight-hint-top tabular">Trước: ${stats.lastWeight > 0 ? `${stats.lastWeight} ${wUnit}` : '—'}</span>
+          <span class="weight-hint-top tabular">${ex.isCardio ? 'Tốc độ trước' : 'Trước'}: ${stats.lastWeight > 0 ? `${stats.lastWeight} ${wUnit}` : '—'}</span>
           <span class="weight-hint-rec tabular">${stats.recHint || `Đề xuất: ${stats.recWeight} ${wUnit}`}</span>
         </div>
         <div class="weight-stepper">
-          <button class="stepper-circle" onclick="stepWeight('${ex.id}', -${ex.inc})" aria-label="Giảm tạ">−</button>
+          <button class="stepper-circle" onclick="stepWeight('${ex.id}', -${ex.inc})" aria-label="${ex.isCardio ? 'Giảm tốc độ' : 'Giảm tạ'}">−</button>
           <div class="weight-val-wrap">
-            <input type="text" inputmode="decimal" class="weight-val-input tabular" style="${wUnit === 'kg/tay' ? 'width:50px;' : ''}" value="${s.weight}"
-              onfocus="this.select()" onchange="updateWeightInput('${ex.id}', this.value)" aria-label="Mức tạ ${wUnit}">
+            <input type="text" inputmode="decimal" class="weight-val-input tabular" style="${(wUnit === 'kg/tay' || wUnit === 'km/h') ? 'width:50px;' : ''}" value="${s.weight}"
+              onfocus="this.select()" onchange="updateWeightInput('${ex.id}', this.value)" aria-label="Mức ${wUnit}">
             <span class="weight-unit">${wUnit}</span>
           </div>
-          <button class="stepper-circle" onclick="stepWeight('${ex.id}', ${ex.inc})" aria-label="Tăng tạ">+</button>
+          <button class="stepper-circle" onclick="stepWeight('${ex.id}', ${ex.inc})" aria-label="${ex.isCardio ? 'Tăng tốc độ' : 'Tăng tạ'}">+</button>
         </div>
       </div>
 
@@ -3805,7 +3886,9 @@ function renderTodayTab() {
       s.sets.slice(0, numSets).forEach(st => {
         if (st.done) {
           doneSets++;
-          todayVolume += (Number(s.weight) || 0) * (Number(st.reps) || 0);
+          if (!ex.isCardio) {
+            todayVolume += (Number(s.weight) || 0) * (Number(st.reps) || 0);
+          }
         }
       });
     }
@@ -3825,18 +3908,18 @@ function renderTodayTab() {
         : 'Chặng 2 · Đi xuống Tầng 1 (Tập xong về luôn)';
       let floorMeta = currentFloor === 2
         ? (state.workoutMode === 'ESSENTIAL_7' ? '3 bài · 7 hiệp · ~14p' : state.workoutMode === 'WORKOUT_A' ? '2 bài · ~10 phút' : '4 bài · ~21 phút')
-        : (state.workoutMode === 'ESSENTIAL_7' ? '5 bài · 11 hiệp · ~24p' : state.workoutMode === 'WORKOUT_A' ? '7 bài · ~34 phút' : '5 bài · ~26 phút');
+        : (state.workoutMode === 'ESSENTIAL_7' ? '7 bài · 14 hiệp · ~41p (Gồm Xô & Đi bộ 15p)' : state.workoutMode === 'WORKOUT_A' ? '8 bài · ~45 phút' : '7 bài · ~42 phút');
 
       if (state.workoutMode === 'STRONGLIFTS') {
         if (state.slVariant === 'B') {
-          floorTitle = 'Trọn buổi Tầng 1 · Khung Rack & Thảm Cao Su';
-          floorMeta = '3 bài nguyên bản · 11 hiệp · ~38p';
+          floorTitle = 'Trọn buổi Tầng 1 · 3 Bài 5×5 Gốc + Xô & Đi Bộ 15p';
+          floorMeta = '5 bài · 14 hiệp · ~55p';
         } else if (currentFloor === 2) {
           floorTitle = 'Chặng 1 · Tầng 2 (Đẩy Bench Press 5×5 trước)';
           floorMeta = '1 bài · 5 hiệp · ~15p';
         } else {
-          floorTitle = 'Chặng 2 · Xuống Tầng 1 (Squat 5×5 & Barbell Row 5×5)';
-          floorMeta = '2 bài · 10 hiệp · ~30p';
+          floorTitle = 'Chặng 2 · Xuống Tầng 1 (Squat · Row + Xô & Đi bộ 15p)';
+          floorMeta = '4 bài · 13 hiệp · ~45p';
         }
       }
 
@@ -3861,22 +3944,22 @@ function renderTodayTab() {
         <button class="sl-variant-btn ${state.slVariant !== 'B' ? 'active' : ''}" onclick="setStrongLiftsVariant('A')">
           <div class="sl-v-top">
             <span>Buổi A (5×5)</span>
-            <span style="color:${state.slVariant !== 'B' ? 'var(--red)' : 'var(--label-tertiary)'};">15 hiệp</span>
+            <span style="color:${state.slVariant !== 'B' ? 'var(--red)' : 'var(--label-tertiary)'};">18 hiệp</span>
           </div>
-          <div class="sl-v-sub">Bench · Squat · Barbell Row</div>
+          <div class="sl-v-sub">Bench · Squat · Row + Xô & 15p Bộ</div>
         </button>
         <button class="sl-variant-btn ${state.slVariant === 'B' ? 'active' : ''}" onclick="setStrongLiftsVariant('B')">
           <div class="sl-v-top">
             <span>Buổi B (5×5)</span>
-            <span style="color:${state.slVariant === 'B' ? 'var(--red)' : 'var(--label-tertiary)'};">11 hiệp</span>
+            <span style="color:${state.slVariant === 'B' ? 'var(--red)' : 'var(--label-tertiary)'};">14 hiệp</span>
           </div>
-          <div class="sl-v-sub">Squat · OHP · Deadlift 1×5</div>
+          <div class="sl-v-sub">Squat · OHP · DL 1×5 + Xô & 15p Bộ</div>
         </button>
       </div>
       <div class="sl-note-line">
         ${state.slVariant === 'B'
-          ? '<strong>Buổi B chuẩn gốc (Tầng 1):</strong> Squat 5×5 → Đứng đẩy vai OHP 5×5 (+2.5kg) → Kéo sàn Deadlift <strong>đúng 1 hiệp chính × 5 lần</strong> (+5kg, sau 2 hiệp khởi động nhẹ) để tránh quá tải lưng dưới.'
-          : '<strong>Buổi A chuẩn gốc (1 chiều T2 → T1):</strong> Đẩy Bench 5×5 ở Tầng 2 trước → đi xuống Tầng 1 gánh Squat 5×5 & kéo Barbell Row 5×5. Luôn vào 2 hiệp tạ nhẹ làm nóng khớp trước 5 hiệp chính (+5kg khi đủ 5/5/5/5/5).'}
+          ? '<strong>Buổi B chuẩn gốc + cố định (Tầng 1):</strong> Squat 5×5 → Đứng đẩy vai OHP 5×5 (+2.5kg) → Deadlift <strong>1 hiệp × 5 lần</strong> (+5kg) → Chốt bắt buộc <strong>Kéo xô 2 hiệp</strong> & <strong>Đi bộ máy 15p</strong>.'
+          : '<strong>Buổi A chuẩn gốc + cố định (T2 → T1):</strong> Đẩy Bench 5×5 ở Tầng 2 → xuống Tầng 1 gánh Squat 5×5 & Barbell Row 5×5 → Chốt bắt buộc <strong>Kéo xô 2 hiệp</strong> & <strong>Đi bộ máy 15p</strong>.'}
       </div>
     </div>
   ` : '';
@@ -3893,7 +3976,7 @@ function renderTodayTab() {
     <!-- 1-Line Subtle Session Context -->
     <div class="session-caption tabular" onclick="setWorkoutMode('ESSENTIAL_7')" style="cursor:pointer;">
       <span>${lastSession.todaySavedCount > 0 ? `<strong style="color:var(--green);">Hôm nay: Đã lưu ${lastSession.todaySavedCount} bài ✓</strong> · Trước: ${lastSession.lastDate}` : `Trước: ${lastSession.lastLabel} (${lastSession.lastDate})`}</span>
-      <span>Chế độ: <strong>8 Bài Chuẩn · 18 Hiệp</strong> ${state.workoutMode === 'ESSENTIAL_7' ? '✓' : '→'}</span>
+      <span>Chế độ: <strong>10 Bài Chuẩn · 21 Hiệp</strong> ${state.workoutMode === 'ESSENTIAL_7' ? '✓' : '→'}</span>
     </div>
 
     <!-- Total Session Stopwatch Bar -->
@@ -3912,10 +3995,10 @@ function renderTodayTab() {
       </div>
     </div>
 
-    <!-- Sliding Segmented Control (8 Bài Chuẩn | Buổi A | Buổi B | SL 5×5) -->
+    <!-- Sliding Segmented Control (10 Bài Chuẩn | Buổi A | Buổi B | SL 5×5) -->
     <div class="segmented-control">
       <div id="segPill" class="segmented-pill" style="transform:translateX(${modeIdx * 100}%);"></div>
-      <button class="seg-btn ${state.workoutMode === 'ESSENTIAL_7' ? 'active' : ''}" onclick="setWorkoutMode('ESSENTIAL_7')">8 Bài Chuẩn</button>
+      <button class="seg-btn ${state.workoutMode === 'ESSENTIAL_7' ? 'active' : ''}" onclick="setWorkoutMode('ESSENTIAL_7')">10 Bài Chuẩn</button>
       <button class="seg-btn ${state.workoutMode === 'WORKOUT_A' ? 'active' : ''}" onclick="setWorkoutMode('WORKOUT_A')">Buổi A</button>
       <button class="seg-btn ${state.workoutMode === 'WORKOUT_B' ? 'active' : ''}" onclick="setWorkoutMode('WORKOUT_B')">Buổi B</button>
       <button class="seg-btn ${state.workoutMode === 'STRONGLIFTS' ? 'active' : ''}" onclick="setWorkoutMode('STRONGLIFTS')">SL 5×5</button>
@@ -3991,10 +4074,12 @@ function renderTodayTab() {
         ${energy.act.farmerDone ? '✓ ' : ''}Xách tạ 45s
       </button>
       `}
+      ${exList.some(e => e.id === 'EX22') ? '' : `
       <button class="af-timer-pill ${energy.act.inclineDone ? 'done' : ''}"
-        onclick="triggerAddonActivity('inclineDone', 600, 'Đi bộ dốc 10%', ${energy.inclineKcal})">
-        ${energy.act.inclineDone ? '✓ ' : ''}Đi bộ dốc 10p
+        onclick="triggerAddonActivity('inclineDone', 900, 'Đi bộ trên máy 15p', ${energy.inclineKcal})">
+        ${energy.act.inclineDone ? '✓ ' : ''}Đi bộ máy 15p
       </button>
+      `}
       <button class="af-timer-pill ${energy.act.bagDone ? 'done' : ''}"
         onclick="triggerAddonActivity('bagDone', 120, 'Đấm bao cát', ${energy.bagKcal})">
         ${energy.act.bagDone ? '✓ ' : ''}Bao cát 2p
@@ -4296,8 +4381,8 @@ function renderProgressTab() {
         <div style="font-size:12px;color:var(--label-secondary);margin-top:2px;" class="tabular">${l.date} · ${l.workout}${noteExtra}</div>
       </div>
       <div style="text-align:right;" class="tabular">
-        <div style="font-size:15px;font-weight:600;color:var(--green);">${l.weight} ${wUnit} × ${l.reps}${exMatch?.unit === 'giây' ? 's' : ''}</div>
-        <div style="font-size:11px;color:var(--label-secondary);">${Number(l.volume).toLocaleString('vi-VN')} kg</div>
+        <div style="font-size:15px;font-weight:600;color:var(--green);">${l.weight} ${wUnit} × ${l.reps}${exMatch?.unit === 'giây' ? 's' : exMatch?.unit === 'phút' ? 'p' : ''}</div>
+        <div style="font-size:11px;color:var(--label-secondary);">${exMatch?.isCardio ? (l.kcal ? `${l.kcal} kcal` : 'Cardio Zone 2') : `${Number(l.volume).toLocaleString('vi-VN')} kg`}</div>
       </div>
     </div>
   `;
@@ -4857,10 +4942,10 @@ async function saveWebhookUrl() {
 
 async function copyAppsScriptCode() {
   try {
-    const res = await fetch('./google-apps-script.gs?v=36', { cache: 'no-store' });
+    const res = await fetch('./google-apps-script.gs?v=37', { cache: 'no-store' });
     const code = await res.text();
     await navigator.clipboard.writeText(code);
-    showToast('Đã sao chép mã Google Apps Script v36');
+    showToast('Đã sao chép mã Google Apps Script v37');
   } catch (e) {
     showToast('Mở file google-apps-script.gs để chép mã');
   }
@@ -4957,7 +5042,7 @@ window.addEventListener('DOMContentLoaded', () => {
       refreshing = true;
       window.location.reload();
     });
-    navigator.serviceWorker.register('./sw.js?v=36', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('./sw.js?v=37', { updateViaCache: 'none' })
       .then((reg) => {
         reg.update();
       })
