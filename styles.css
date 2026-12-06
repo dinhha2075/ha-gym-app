@@ -322,6 +322,7 @@ button:active, .tappable:active, .is-pressed {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  gap: 12px;
   padding: 6px 4px 8px 4px;
   margin-top: 10px;
 }
@@ -337,6 +338,8 @@ button:active, .tappable:active, .is-pressed {
 .section-meta {
   font-size: 12px;
   font-weight: 500;
+  flex-shrink: 0;
+  text-align: right;
   color: var(--label-tertiary);
 }
 

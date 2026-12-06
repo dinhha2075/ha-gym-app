@@ -1,9 +1,9 @@
-const CACHE_NAME = 'ha-gym-apple-v39';
+const CACHE_NAME = 'ha-gym-apple-v40';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=39',
-  './app.js?v=39',
+  './styles.css?v=40',
+  './app.js?v=40',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',

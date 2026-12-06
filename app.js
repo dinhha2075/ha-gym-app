@@ -81,24 +81,25 @@ const EXERCISES = [
     id: 'EX01',
     name: 'Leg Press - Đạp đùi',
     title: 'Leg Press / V-Squat',
-    vnSub: 'Đạp đùi (sau Squat nếu còn lực) · Máy Vàng-Đen Tầng 1 (+10kg)',
+    vnSub: 'Đạp đùi · Máy Vàng-Đen Tầng 1 · Tính tạ mỗi bên (+5kg/bên)',
     floor: 1,
     slotE7: 'T1-5B',
     slot2F: 'T1-5B',
     slotA: 'A-4B',
     slotB: null,
     muscle: 'Đùi trước, Mông',
-    equip: 'Máy Đạp đùi 45° / Máy V-Squat Vàng-Đen Tầng 1 (Lắp bánh 5kg/bên = +10kg/nấc)',
+    equip: 'Máy Đạp đùi 45° / V-Squat Vàng-Đen Tầng 1 (Ghi số kg bánh tạ lắp 1 bên · +5kg/bên)',
     sets: 3,
     repMin: 8,
     repMax: 10,
+    wUnit: 'kg/bên',
     rir: '1–2 RIR',
     restSec: 105,
-    inc: 10,
-    minRecWeight: 180,
+    inc: 5,
+    minRecWeight: 90,
     video: 'https://www.youtube.com/watch?v=IZxyjW7MPJQ',
     image: 'https://www.muscleandstrength.com/exercises/45-degree-leg-press.html',
-    cues: 'Góc trong Tầng 1 có cặp Máy Đạp đùi 45° & V-Squat Vàng-Đen sát cạnh nhau. Luôn đạp nháp 1 hiệp khởi động khớp ở 130–140kg × 6 lần trước khi vào mức chính (180kg+). Hạ sâu đủ biên độ, mông lưng dán chặt đệm, không khóa cứng gối. Đạt đủ 10/10/10 lần buổi sau lắp thêm bánh 5kg mỗi bên (+10kg tổng). Khi vượt mốc 200kg+ có thể hạ bước tăng về +5kg nếu sát ngưỡng.',
+    cues: 'Góc trong Tầng 1 có cặp Máy Đạp đùi 45° & V-Squat Vàng-Đen sát cạnh nhau (App tính số kg bánh lắp MỖI BÊN cọc tạ). Luôn đạp nháp 1 hiệp khởi động khớp ở 65–70 kg/bên × 6 lần trước khi vào mức chính (90 kg/bên+). Hạ sâu đủ biên độ, mông lưng dán chặt đệm, không khóa cứng gối. Đạt đủ 10/10/10 lần buổi sau lắp thêm bánh 5kg mỗi bên (+5 kg/bên).',
     mistakes: 'Khóa cứng đầu gối; nhấc mông/lưng khỏi đệm; bỏ hiệp nháp làm quen khớp.',
     alt: 'Máy V-Squat Vàng-Đen / Smith Squat (Tầng 1)'
   },
@@ -250,23 +251,24 @@ const EXERCISES = [
     id: 'EX08',
     name: 'Incline Chest Press - Ghế nghiêng đẩy ngực trên máy',
     title: 'Ngồi/Nằm Đẩy Ngực Ghế Vàng',
-    vnSub: 'Ghế Vàng Tầng 2 (t2_incline_press) · Ngả nghiêng (+2.5kg/bên)',
+    vnSub: 'Ghế Vàng Tầng 2 · Tính tạ lắp mỗi bên (+2.5kg/bên)',
     floor: 2,
     slotE7: 'T2-1',
     slot2F: 'T2-1',
     slotA: null,
     slotB: 'B-1',
     muscle: 'Cơ ngực trên (Upper Chest)',
-    equip: 'Máy Incline Vàng-Đen lắp bánh tạ rời 2 bên Tầng 2 (+2.5kg/bên = +5kg tổng)',
+    equip: 'Máy Incline Vàng-Đen lắp bánh tạ rời 2 bên Tầng 2 (Ghi số kg lắp MỖI BÊN · +2.5kg/bên)',
     sets: 3,
     repMin: 8,
     repMax: 10,
+    wUnit: 'kg/bên',
     rir: '1–2 RIR',
     restSec: 90,
-    inc: 5,
+    inc: 2.5,
     video: 'https://www.youtube.com/watch?v=8iPEnn-ltC8',
     image: 'https://www.muscleandstrength.com/exercises/incline-bench-press.html',
-    cues: 'Máy Vàng-Đen đặt ở phòng thảm đen Tầng 2, lắp bánh tạ rời 2 bên: Vì mỗi tay chỉ tăng nhẹ +2.5kg (+5kg tổng 2 bên) nên anh chỉ cần đẩy từ 8 lên 10 lần (đạt 10/10/10) là buổi sau gắn thêm đĩa 2.5kg mỗi bên!',
+    cues: 'Máy Vàng-Đen đặt ở phòng thảm đen Tầng 2 (App hiển thị sẵn số kg bánh lắp MỖI BÊN để không phải nhẩm chia đôi): Ví dụ 32.5 kg/bên = lắp 1 bánh 20 + 1 bánh 10 + 1 bánh 2.5 mỗi bên cọc. Đẩy đạt đủ 10/10/10 lần buổi sau gắn thêm đĩa 2.5kg mỗi bên!',
     mistakes: 'Nhấc vai khỏi ghế; đẩy bằng cơ vai trước thay vì ngực trên.',
     alt: 'Máy MULTI PRESS Đen Tầng 2 (chồng tạ)'
   },
@@ -281,17 +283,18 @@ const EXERCISES = [
     slotA: null,
     slotB: 'B-5',
     muscle: 'Cơ lưng giữa, Vai sau (Rear Delts)',
-    equip: 'Máy Ngồi Kéo Lưng Vàng-Đen đệm ngực tròn Tầng 1 (Lắp bánh tạ rời +2.5kg/bên = +5kg tổng)',
+    equip: 'Máy Ngồi Kéo Lưng Vàng-Đen đệm ngực tròn Tầng 1 (Ghi số kg lắp MỖI BÊN · +2.5kg/bên)',
     sets: 2,
     setsB: 3,
     repMin: 8,
     repMax: 12,
+    wUnit: 'kg/bên',
     rir: '1–2 RIR',
     restSec: 90,
-    inc: 5,
+    inc: 2.5,
     video: 'https://www.youtube.com/watch?v=3EP5HpKtJG0',
     image: 'https://www.muscleandstrength.com/exercises/middle-back',
-    cues: 'Máy Vàng-Đen Tầng 1 lắp bánh tạ rời 2 bên (+2.5kg/bên) & có sẵn đủ 2 tay cầm: Hiệp 1 nắm 2 tay cầm DỌC kéo sát sườn ăn dày Lưng giữa; Hiệp 2 nắm 2 tay cầm NGANG trên cao mở cùi chỏ 70° kéo về ngực trên ăn Vai sau. Đủ 12/12 lần gắn thêm 2.5kg/bên.',
+    cues: 'Máy Vàng-Đen Tầng 1 lắp bánh tạ rời (App hiển thị số kg lắp MỖI BÊN, ví dụ 30 kg/bên = bánh 20 + 10 mỗi cọc): Hiệp 1 nắm 2 tay cầm DỌC kéo sát sườn ăn dày Lưng giữa; Hiệp 2 nắm 2 tay cầm NGANG trên cao mở cùi chỏ 70° kéo về ngực trên ăn Vai sau. Đủ 12/12 lần gắn thêm 2.5kg mỗi bên.',
     mistakes: 'Dùng đà giật thân người rời khỏi đệm ngực tròn; nhún vai co cổ.',
     alt: 'Cáp ngồi thấp Tháp Cáp / Máy Rear Delt MBH Tầng 1'
   },
@@ -627,6 +630,60 @@ const SL_WORKOUT_A_IDS = ['EX17', 'EX15', 'EX19', 'EX03', 'EX22']; // 3 bài 5×
 const SL_WORKOUT_B_IDS = ['EX15', 'EX20', 'EX21', 'EX03', 'EX22']; // 3 bài 5×5/1×5 gốc + Lat Pulldown bắt buộc + Đi bộ máy 15p
 const SL_ALL_IDS = ['EX15', 'EX17', 'EX19', 'EX20', 'EX21'];
 const COMPOUND_EX_IDS = ['EX01', 'EX02', 'EX03', 'EX04', 'EX08', 'EX09', 'EX15', 'EX16', 'EX17', 'EX19', 'EX20', 'EX21'];
+const PLATE_PER_SIDE_IDS = ['EX01', 'EX08', 'EX09'];
+const BARBELL_20KG_IDS = ['EX15', 'EX17', 'EX19', 'EX20', 'EX21'];
+
+function normalizeLogRowPerSide(row) {
+  if (!row || !row.exercise) return row;
+  const ex = EXERCISES.find(e => e.name === row.exercise);
+  if (!ex || !PLATE_PER_SIDE_IDS.includes(ex.id)) return row;
+  const noteStr = String(row.note || '');
+  if (row.perSide === true || /mỗi bên|kg\/bên/i.test(noteStr)) {
+    return { ...row, perSide: true };
+  }
+  const halfW = Number((Number(row.weight || 0) / 2).toFixed(2));
+  const halfNext = Number((Number(row.nextWeight || row.weight || 0) / 2).toFixed(2));
+  return {
+    ...row,
+    weight: halfW,
+    nextWeight: halfNext,
+    volume: Number(row.volume) || Math.round(halfW * 2 * (Number(row.reps) || 0)),
+    perSide: true
+  };
+}
+
+function decomposePlatesStr(perSideKg) {
+  let rem = Math.max(0, Number(perSideKg) || 0);
+  if (rem <= 0) return 'Không lắp bánh';
+  const plates = [20, 15, 10, 5, 2.5, 1.25];
+  const parts = [];
+  for (const p of plates) {
+    let count = 0;
+    while (rem + 0.01 >= p) {
+      count++;
+      rem = Number((rem - p).toFixed(2));
+    }
+    if (count > 0) {
+      parts.push(count > 1 ? `${count}×${p}` : `${p}`);
+    }
+  }
+  if (rem >= 0.25) parts.push(`${rem}`);
+  return `bánh ${parts.join(' + ')}`;
+}
+
+function buildPlateLoadHint(ex, rawWeight) {
+  const w = Number(rawWeight) || 0;
+  if (PLATE_PER_SIDE_IDS.includes(ex.id) && w > 0) {
+    return `Lắp mỗi bên: ${decomposePlatesStr(w)} (Tổng 2 bên: ${Number((w * 2).toFixed(1))} kg)`;
+  }
+  if (BARBELL_20KG_IDS.includes(ex.id) && w >= 20) {
+    const perSide = Number(((w - 20) / 2).toFixed(2));
+    return perSide > 0
+      ? `Đòn 20kg + Lắp ${perSide} kg/bên (${decomposePlatesStr(perSide)})`
+      : 'Thanh đòn rỗng 20kg (0 kg/bên)';
+  }
+  return '';
+}
 
 function isCompoundExerciseName(rawName) {
   const name = String(rawName || '').trim();
@@ -645,7 +702,7 @@ const FOREARM_SLOT_TAGS = {
   EX18: 'CT-5 · ĐU XÀ & GIÃN LƯNG'
 };
 
-const INITIAL_LOGS = [
+const RAW_INITIAL_LOGS = [
   { date: '23/09/2026', week: 1, workout: 'Workout B', exercise: 'Incline Chest Press - Ghế nghiêng đẩy ngực trên máy', weight: 60, reps: 24, volume: 1440, rir: '1 - 2 RIR', nextWeight: 65, note: '' },
   { date: '23/09/2026', week: 1, workout: 'Workout A', exercise: 'Leg Press - Đạp đùi', weight: 100, reps: 24, volume: 2400, rir: '1 - 2 RIR', nextWeight: 105, note: '' },
   { date: '23/09/2026', week: 1, workout: 'Workout B', exercise: 'Machine Shoulder Press - Đẩy vai máy', weight: 10, reps: 24, volume: 240, rir: '1 - 2 RIR', nextWeight: 15, note: '' },
@@ -705,6 +762,7 @@ const INITIAL_LOGS = [
   { date: '01/12/2026', week: 10, workout: '10 Bài Chuẩn (25 Hiệp)', exercise: 'Lateral Raise - Nâng vai ngang', weight: 5, reps: 21, volume: 105, rir: '1–2 RIR', nextWeight: 5, note: 'Hiệp: 12/9 · 7p30s · 38 kcal' },
   { date: '01/12/2026', week: 10, workout: '10 Bài Chuẩn (25 Hiệp)', exercise: 'Seated Row Machine - Kéo lưng ngồi máy', weight: 60, reps: 20, volume: 1200, rir: '1–2 RIR', nextWeight: 60, note: 'Hiệp: 10/10 · 3p28s · 29 kcal' }
 ];
+const INITIAL_LOGS = RAW_INITIAL_LOGS.map(normalizeLogRowPerSide);
 
 const INITIAL_BODY = [
   { date: '23/09/2026', weight: 75.0, waist: '', forearm: '', note: 'Khởi đầu tuần 1' },
@@ -734,15 +792,15 @@ const INITIAL_CARDIO_LOGS = [
 
 // Default 3-Month (12-Week) Strength Targets (kg) for each exercise
 const DEFAULT_EX_TARGETS_3M = {
-  EX01: 240,   // Leg Press: 180kg -> 240kg (+10kg/nấc)
+  EX01: 120,   // Leg Press (kg/bên): 90 -> 120 kg/bên (+5kg/bên · tổng 240kg)
   EX02: 75,    // Seated Chest Press: 55kg -> 75kg
   EX03: 65,    // Lat Pulldown: 40kg -> 65kg
   EX04: 75,    // Machine Shoulder Press: 60kg -> 75kg
   EX05: 35,    // Triceps Pushdown: 20kg -> 35kg
   EX06: 45,    // Wrist Curl (Máy +5kg): 30kg -> 45kg
   EX07: 55,    // Seated Leg Curl: 35kg -> 55kg
-  EX08: 80,    // Incline Chest Press: 60kg -> 80kg
-  EX09: 80,    // Seated Row Machine: 60kg -> 80kg
+  EX08: 40,    // Ghế Vàng Incline (kg/bên): 32.5 -> 40 kg/bên (tổng 80kg)
+  EX09: 40,    // Seated Row Machine (kg/bên): 30 -> 40 kg/bên (tổng 80kg)
   EX10: 12.5,  // Lateral Raise: 5kg -> 12.5kg
   EX11: 25,    // Hammer & Reverse Curl (Máy +5kg): 15kg -> 25kg
   EX12: 70,    // Ab Crunch Machine: 50kg -> 70kg
@@ -827,7 +885,8 @@ function formatDurationCompact(totalSec) {
 function parseNoteSetReps(noteStr) {
   const raw = String(noteStr || '');
   if (!raw.includes('Hiệp:')) return [];
-  const head = raw.split('·')[0].replace('Hiệp:', '').trim();
+  const seg = raw.split('·').find(p => p.includes('Hiệp:')) || '';
+  const head = seg.replace('Hiệp:', '').trim();
   return head.split('/').map(n => parseInt(n, 10)).filter(n => !isNaN(n) && n > 0);
 }
 
@@ -1043,11 +1102,12 @@ function loadState() {
     if (raw) {
       const parsed = JSON.parse(raw);
       const parsedBody = Array.isArray(parsed.body) && parsed.body.length > 0 ? parsed.body : [...INITIAL_BODY];
+      const rawLogs = parsed.logs && parsed.logs.length >= INITIAL_LOGS.length ? parsed.logs : [...INITIAL_LOGS];
       state = {
         ...state,
         ...parsed,
         webhookUrl: (parsed.webhookUrl && String(parsed.webhookUrl).trim()) || DEFAULT_WEBHOOK_URL,
-        logs: parsed.logs && parsed.logs.length >= INITIAL_LOGS.length ? parsed.logs : [...INITIAL_LOGS],
+        logs: rawLogs.map(normalizeLogRowPerSide),
         body: mergeCanonicalBodyEntries(parsedBody, parsedBody.filter(b => b && b.isLocal)),
         cardioLogs: parsed.cardioLogs && parsed.cardioLogs.length ? parsed.cardioLogs : [...INITIAL_CARDIO_LOGS],
         exTargets3M: { ...DEFAULT_EX_TARGETS_3M, ...(parsed.exTargets3M || {}) },
@@ -1055,9 +1115,23 @@ function loadState() {
         sessionTimer: parsed.sessionTimer || { date: '', startedAt: null, elapsedSec: 0, running: false },
         dailyActivity: parsed.dailyActivity || {}
       };
-      if (state.exTargets3M && state.exTargets3M.EX01 === 200) {
-        state.exTargets3M.EX01 = 240;
+      if (state.exTargets3M) {
+        if (state.exTargets3M.EX01 >= 180) state.exTargets3M.EX01 = 120;
+        if (state.exTargets3M.EX08 >= 60) state.exTargets3M.EX08 = 40;
+        if (state.exTargets3M.EX09 >= 60) state.exTargets3M.EX09 = 40;
       }
+      if (!parsed.perSideMigrated && state.todaySession) {
+        if (state.todaySession.EX08 && Number(state.todaySession.EX08.weight) >= 45) {
+          state.todaySession.EX08.weight = Number((Number(state.todaySession.EX08.weight) / 2).toFixed(2));
+        }
+        if (state.todaySession.EX09 && Number(state.todaySession.EX09.weight) >= 45) {
+          state.todaySession.EX09.weight = Number((Number(state.todaySession.EX09.weight) / 2).toFixed(2));
+        }
+        if (state.todaySession.EX01 && Number(state.todaySession.EX01.weight) >= 120) {
+          state.todaySession.EX01.weight = Number((Number(state.todaySession.EX01.weight) / 2).toFixed(2));
+        }
+      }
+      state.perSideMigrated = true;
       if (state.bodyTargets3M && state.bodyTargets3M.finalWeight === 62) {
         state.bodyTargets3M.finalWeight = 63.0;
       }
@@ -1066,6 +1140,7 @@ function loadState() {
       }
     }
   } catch (e) {}
+  state.perSideMigrated = true;
   // Default to the unified Essential routine so all core lifts progress smoothly
   if (!state.userManuallySelectedMode || state.workoutMode === '2FLOOR') {
     state.workoutMode = 'ESSENTIAL_7';
@@ -2037,13 +2112,14 @@ function syncTodaySessionToLogs(dateOverride = null) {
     if (activeSets.length > 0) {
       const totalReps = activeSets.reduce((acc, st) => acc + Number(st.reps), 0);
       const w = Number(s.weight) || 0;
-      const vol = ex.isCardio ? 0 : w * totalReps;
+      const isPerSide = ex.wUnit === 'kg/bên';
+      const vol = ex.isCardio ? 0 : (isPerSide ? w * 2 : w) * totalReps;
       const { repMax } = getTargetRepRange(ex);
       const allHitMax = activeSets.length >= numSets && activeSets.every(st => Number(st.reps) >= repMax);
       const nextW = ex.isCardio ? w : (allHitMax ? w + ex.inc : w);
       const durSec = getExerciseElapsedSec(s);
       const exCal = getExerciseCalorieInfo(ex, w, s.sets, numSets, bodyW, s);
-      const setTag = `Hiệp: ${activeSets.map(x => x.reps).join('/')}`;
+      const setTag = `Hiệp: ${activeSets.map(x => x.reps).join('/')}${isPerSide ? ' · Mỗi bên' : ''}`;
       const noteFull = durSec > 0
         ? `${setTag} · ${formatDurationCompact(durSec)} · ${exCal.burnedKcal} kcal`
         : setTag;
@@ -2061,6 +2137,7 @@ function syncTodaySessionToLogs(dateOverride = null) {
         note: noteFull,
         durationSec: durSec,
         kcal: exCal.burnedKcal,
+        perSide: isPerSide,
         isLocal: true,
         autoSynced: true
       };
@@ -2234,8 +2311,8 @@ function getExerciseCalorieInfo(ex, weight, setsArr, numSets, bodyW, sessionObj 
               : 1.5;
   const volFactor = isCompound ? 0.0048 : 0.004;
 
-  // Bilateral dumbbell lifts (kg/tay) move TWO dumbbells simultaneously; cardio uses pure MET × minutes
-  const mechLoad = ex.isCardio ? 0 : (ex.wUnit === 'kg/tay' ? w * 2 : w);
+  // Bilateral dumbbell (kg/tay) and plate-loaded (kg/bên) lifts move TWO sides simultaneously; cardio uses pure MET × minutes
+  const mechLoad = ex.isCardio ? 0 : ((ex.wUnit === 'kg/tay' || ex.wUnit === 'kg/bên') ? w * 2 : w);
 
   let estMechKcal = 0;
   let actualMechKcal = 0;
@@ -3153,7 +3230,7 @@ async function syncFromGoogleSheet(silent = false) {
         let rawLogDate = r[0] || '';
         if (rawLogDate === '2026-01-10' && String(r[1]) === '2') rawLogDate = '01/10/2026';
         const rowExDef = EXERCISES.find(e => e.name === (r[3] || ''));
-        sheetLogs.push({
+        sheetLogs.push(normalizeLogRowPerSide({
           date: normalizeDateVN(rawLogDate),
           week: r[1] || '',
           workout: r[2] || '',
@@ -3164,7 +3241,7 @@ async function syncFromGoogleSheet(silent = false) {
           rir: r[7] || '1 - 2 RIR',
           nextWeight: parseFloat(String(r[8]).replace(/,/g, '')) || (rowExDef?.isCardio ? w : (w + 5)),
           note: r[9] || ''
-        });
+        }));
       }
       if (sheetLogs.length > 0) {
         const todayKey = getTodayDateKey();
@@ -3907,11 +3984,12 @@ function buildExerciseCardMarkup(ex, bodyW, slotOverride = null) {
         <div class="weight-hint" onclick="applyRecWeight('${ex.id}', ${stats.recWeight})" style="cursor:pointer;">
           <span class="weight-hint-top tabular">${ex.isCardio ? 'Tốc độ trước' : 'Trước'}: ${stats.lastWeight > 0 ? `${stats.lastWeight} ${wUnit}` : '—'}</span>
           <span class="weight-hint-rec tabular">${stats.recHint || `Đề xuất: ${stats.recWeight} ${wUnit}`}</span>
+          ${buildPlateLoadHint(ex, s.weight) ? `<span style="display:block;font-size:11px;color:var(--label-secondary);margin-top:2px;" class="tabular">${buildPlateLoadHint(ex, s.weight)}</span>` : ''}
         </div>
         <div class="weight-stepper">
           <button class="stepper-circle" onclick="stepWeight('${ex.id}', -${ex.inc})" aria-label="${ex.isCardio ? 'Giảm tốc độ' : 'Giảm tạ'}">−</button>
           <div class="weight-val-wrap">
-            <input type="text" inputmode="decimal" class="weight-val-input tabular" style="${(wUnit === 'kg/tay' || wUnit === 'km/h') ? 'width:50px;' : ''}" value="${s.weight}"
+            <input type="text" inputmode="decimal" class="weight-val-input tabular" style="${(wUnit === 'kg/tay' || wUnit === 'kg/bên' || wUnit === 'km/h') ? 'width:48px;' : ''}" value="${s.weight}"
               onfocus="this.select()" onchange="updateWeightInput('${ex.id}', this.value)" aria-label="Mức ${wUnit}">
             <span class="weight-unit">${wUnit}</span>
           </div>
@@ -3946,7 +4024,8 @@ function renderTodayTab() {
         if (st.done) {
           doneSets++;
           if (!ex.isCardio) {
-            todayVolume += (Number(s.weight) || 0) * (Number(st.reps) || 0);
+            const wFactor = ex.wUnit === 'kg/bên' ? 2 : 1;
+            todayVolume += ((Number(s.weight) || 0) * wFactor) * (Number(st.reps) || 0);
           }
         }
       });
@@ -3963,7 +4042,7 @@ function renderTodayTab() {
     if (ex.floor !== currentFloor) {
       currentFloor = ex.floor;
       let floorTitle = currentFloor === 2
-        ? 'Chặng 1 · Tầng 2 (Khởi động & Tập máy Tầng 2 trước)'
+        ? 'Chặng 1 · Tầng 2 (Tập trước)'
         : 'Chặng 2 · Đi xuống Tầng 1 (Tập xong về luôn)';
       let floorMeta = currentFloor === 2
         ? (state.workoutMode === 'ESSENTIAL_7' ? '1 bài Compound · 3 hiệp · ~8p' : state.workoutMode === 'WORKOUT_A' ? '2 bài · ~10 phút' : '4 bài · ~21 phút')
@@ -4605,7 +4684,7 @@ function renderCardioBodyTab() {
       tag: badgeTag(curProfile.measured.thigh),
       curStr: `${curProfile.measured.thigh ? '' : '~'}${curProfile.thigh.toFixed(1)} cm`,
       targetStr: `${GOLDEN_40_TARGETS.thigh.toFixed(1)} cm`,
-      sub: `Gọt mỡ đùi trong, cơ đặc quần Âu đẹp · EX15 Squat 100kg + EX01 240kg`,
+      sub: `Gọt mỡ đùi trong, cơ đặc quần Âu đẹp · EX15 Squat 100kg + EX01 120kg/bên`,
       action: `openDetailSheet('EX15')`
     }
   ];
@@ -5009,10 +5088,10 @@ async function saveWebhookUrl() {
 
 async function copyAppsScriptCode() {
   try {
-    const res = await fetch('./google-apps-script.gs?v=39', { cache: 'no-store' });
+    const res = await fetch('./google-apps-script.gs?v=40', { cache: 'no-store' });
     const code = await res.text();
     await navigator.clipboard.writeText(code);
-    showToast('Đã sao chép mã Google Apps Script v39');
+    showToast('Đã sao chép mã Google Apps Script v40');
   } catch (e) {
     showToast('Mở file google-apps-script.gs để chép mã');
   }
@@ -5109,7 +5188,7 @@ window.addEventListener('DOMContentLoaded', () => {
       refreshing = true;
       window.location.reload();
     });
-    navigator.serviceWorker.register('./sw.js?v=39', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('./sw.js?v=40', { updateViaCache: 'none' })
       .then((reg) => {
         reg.update();
       })
