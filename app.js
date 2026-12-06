@@ -626,6 +626,15 @@ const EXERCISES = [
 const SL_WORKOUT_A_IDS = ['EX17', 'EX15', 'EX19', 'EX03', 'EX22']; // 3 bài 5×5 gốc + Lat Pulldown bắt buộc + Đi bộ máy 15p
 const SL_WORKOUT_B_IDS = ['EX15', 'EX20', 'EX21', 'EX03', 'EX22']; // 3 bài 5×5/1×5 gốc + Lat Pulldown bắt buộc + Đi bộ máy 15p
 const SL_ALL_IDS = ['EX15', 'EX17', 'EX19', 'EX20', 'EX21'];
+const COMPOUND_EX_IDS = ['EX01', 'EX02', 'EX03', 'EX04', 'EX08', 'EX09', 'EX15', 'EX16', 'EX17', 'EX19', 'EX20', 'EX21'];
+
+function isCompoundExerciseName(rawName) {
+  const name = String(rawName || '').trim();
+  if (!name) return false;
+  const exact = EXERCISES.find(e => e.name === name);
+  if (exact) return COMPOUND_EX_IDS.includes(exact.id);
+  return /Leg Press|Squat|Deadlift|Chest Press|Bench Press|Lat Pulldown|Row|Shoulder Press|Overhead Press/i.test(name);
+}
 
 const FOREARM_EX_IDS = ['EX11', 'EX06', 'EX13', 'EX14', 'EX18'];
 const FOREARM_SLOT_TAGS = {
@@ -904,7 +913,7 @@ function getLastSessionInfo() {
       todaySavedCount: todayLogs.length,
       totalVol: 0,
       nextMode: 'ESSENTIAL_7',
-      nextLabel: '10 Bài Chuẩn · 21 Hiệp (Tầng 2 → Tầng 1)'
+      nextLabel: 'Nền Compound · 6 Bài (5 Compound + 15p Bộ)'
     };
   }
   const lastEntry = sourceLogs[sourceLogs.length - 1];
@@ -915,6 +924,7 @@ function getLastSessionInfo() {
   let countA = 0;
   let countB = 0;
   let slTag = '';
+  let isCompoundCore = false;
   let isEssential10 = false;
   let isEssential9 = false;
   let isEssential8 = false;
@@ -924,6 +934,7 @@ function getLastSessionInfo() {
     if (wStr.includes('5×5 B') || wStr.includes('5X5 B')) slTag = 'StrongLifts 5×5 B';
     else if (wStr.includes('5×5 A') || wStr.includes('5X5 A')) slTag = 'StrongLifts 5×5 A';
     else if (wStr.includes('STRONGLIFT') || wStr.includes('5×5') || wStr.includes('5X5') || wStr.includes('3×5') || wStr.includes('3X5')) slTag = slTag || 'StrongLifts 5×5';
+    else if (wStr.includes('NỀN COMPOUND') || wStr.includes('6 BÀI')) isCompoundCore = true;
     else if (wStr.includes('10 BÀI')) isEssential10 = true;
     else if (wStr.includes('9 BÀI')) isEssential9 = true;
     else if (wStr.includes('8 BÀI')) isEssential8 = true;
@@ -934,11 +945,14 @@ function getLastSessionInfo() {
 
   const lastWTag = String(lastEntry.workout || '').toUpperCase();
   let lastCode = 'ESSENTIAL_7';
-  let lastLabel = '10 Bài Chuẩn';
+  let lastLabel = 'Nền Compound';
 
   if (slTag) {
     lastCode = 'STRONGLIFTS';
     lastLabel = slTag;
+  } else if (isCompoundCore) {
+    lastCode = 'ESSENTIAL_7';
+    lastLabel = 'Nền Compound';
   } else if (isEssential10) {
     lastCode = 'ESSENTIAL_7';
     lastLabel = '10 Bài Chuẩn';
@@ -967,7 +981,7 @@ function getLastSessionInfo() {
     todaySavedCount: todayLogs.length,
     totalVol,
     nextMode: 'ESSENTIAL_7',
-    nextLabel: '10 Bài Chuẩn · 21 Hiệp (Tầng 2 → Tầng 1)'
+    nextLabel: 'Nền Compound · 6 Bài (5 Compound + 15p Bộ)'
   };
 }
 
@@ -1436,9 +1450,9 @@ function scrollToBodyForm() {
 }
 
 // ============================================================================
-// 2AA. WEEKLY STREAK ENGINE (MIN 3 SESSIONS/WEEK × MIN 3 EXERCISES/SESSION)
+// 2AA. WEEKLY STREAK ENGINE (MIN 3 SESSIONS/WEEK × MIN 3 COMPOUND LIFTS/SESSION)
 // ============================================================================
-const STREAK_MIN_EX_PER_SESSION = 3;
+const STREAK_MIN_COMPOUND_PER_SESSION = 3;
 const STREAK_MIN_SESSIONS_PER_WEEK = 3;
 
 function parseDateVN(raw) {
@@ -1468,8 +1482,9 @@ function calculateStreakStats(refDateOverride = null) {
   const todayNoon = new Date(nowRef.getFullYear(), nowRef.getMonth(), nowRef.getDate(), 12, 0, 0, 0);
   const todayKey = formatDateVN(todayNoon);
 
-  // Build map: DD/MM/YYYY -> Set of distinct completed exercise names
+  // Build maps: DD/MM/YYYY -> Set of distinct completed exercises AND distinct completed COMPOUND lifts
   const dayExMap = new Map();
+  const dayCompoundMap = new Map();
   let earliestDate = todayNoon;
 
   (state.logs || []).forEach(l => {
@@ -1484,6 +1499,11 @@ function calculateStreakStats(refDateOverride = null) {
     if (!exName) return;
     if (!dayExMap.has(dKey)) dayExMap.set(dKey, new Set());
     dayExMap.get(dKey).add(exName);
+
+    if (isCompoundExerciseName(exName)) {
+      if (!dayCompoundMap.has(dKey)) dayCompoundMap.set(dKey, new Set());
+      dayCompoundMap.get(dKey).add(exName);
+    }
   });
 
   const currentMonday = getMondayOfWeek(todayNoon);
@@ -1505,14 +1525,16 @@ function calculateStreakStats(refDateOverride = null) {
       const dObj = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() + i, 12, 0, 0, 0);
       const dStr = formatDateVN(dObj);
       const exCount = dayExMap.has(dStr) ? dayExMap.get(dStr).size : 0;
+      const compoundCount = dayCompoundMap.has(dStr) ? dayCompoundMap.get(dStr).size : 0;
       days.push({
         label: dayNames[i],
         dateStr: dStr,
         dd: dStr.slice(0, 2),
         ddmm: dStr.slice(0, 5),
         exCount,
-        isValid: exCount >= STREAK_MIN_EX_PER_SESSION,
-        isPartial: exCount > 0 && exCount < STREAK_MIN_EX_PER_SESSION,
+        compoundCount,
+        isValid: compoundCount >= STREAK_MIN_COMPOUND_PER_SESSION,
+        isPartial: exCount > 0 && compoundCount < STREAK_MIN_COMPOUND_PER_SESSION,
         isToday: dStr === todayKey,
         isFuture: dObj.getTime() > todayNoon.getTime()
       });
@@ -1541,8 +1563,8 @@ function calculateStreakStats(refDateOverride = null) {
   });
 
   let totalValidSessions = 0;
-  dayExMap.forEach(exSet => {
-    if (exSet.size >= STREAK_MIN_EX_PER_SESSION) totalValidSessions++;
+  dayCompoundMap.forEach(compSet => {
+    if (compSet.size >= STREAK_MIN_COMPOUND_PER_SESSION) totalValidSessions++;
   });
 
   const thisWeek = allWeeks[allWeeks.length - 1];
@@ -1554,7 +1576,8 @@ function calculateStreakStats(refDateOverride = null) {
 
   const todayIsoDay = todayNoon.getDay() === 0 ? 7 : todayNoon.getDay();
   const todayExCount = dayExMap.has(todayKey) ? dayExMap.get(todayKey).size : 0;
-  const todayIsValid = todayExCount >= STREAK_MIN_EX_PER_SESSION;
+  const todayCompoundCount = dayCompoundMap.has(todayKey) ? dayCompoundMap.get(todayKey).size : 0;
+  const todayIsValid = todayCompoundCount >= STREAK_MIN_COMPOUND_PER_SESSION;
   const neededSessions = Math.max(0, STREAK_MIN_SESSIONS_PER_WEEK - thisWeek.validSessions);
   const remainingDaysAfterToday = 7 - todayIsoDay;
   const maxPossibleAdditionalSessions = (todayIsValid ? 0 : 1) + remainingDaysAfterToday;
@@ -1567,39 +1590,39 @@ function calculateStreakStats(refDateOverride = null) {
   if (thisWeek.qualified) {
     currentStreakWeeks = priorConsecutive + 1;
     streakState = 'LOCKED';
-    shortHint = `✓ Đã khóa chuẩn tuần (${thisWeek.validSessions}/3 buổi hợp lệ)`;
+    shortHint = `✓ Đã khóa chuẩn tuần (${thisWeek.validSessions}/3 buổi · ≥3 Compound)`;
   } else if (priorConsecutive > 0 && canStillQualifyThisWeek) {
     currentStreakWeeks = priorConsecutive;
     if (neededSessions === maxPossibleAdditionalSessions) {
       streakState = 'URGENT';
       shortHint = neededSessions === 1 && todayIsoDay === 7
-        ? '⚠️ Hạn chót CN: Tập ≥3 bài hôm nay để giữ chuỗi!'
-        : `⚠️ Phải tập đủ ${neededSessions} ngày còn lại để giữ chuỗi!`;
+        ? '⚠️ Hạn chót CN: Tập ≥3 bài Compound hôm nay để giữ chuỗi!'
+        : `⚠️ Phải tập đủ ${neededSessions} buổi Compound còn lại để giữ chuỗi!`;
     } else {
       streakState = 'ACTIVE_PENDING';
-      shortHint = `Tuần này ${thisWeek.validSessions}/3 buổi · Còn ${neededSessions} buổi để nối chuỗi`;
+      shortHint = `Tuần này ${thisWeek.validSessions}/3 buổi · Còn ${neededSessions} buổi (≥3 Compound) để nối chuỗi`;
     }
   } else if (!canStillQualifyThisWeek) {
     currentStreakWeeks = 0;
     streakState = priorConsecutive > 0 ? 'BROKEN_THIS_WEEK' : 'MISSED_WEEK';
     shortHint = todayIsValid
-      ? `✓ Đã chốt buổi hôm nay (${todayExCount} bài) · Thứ 2 mở Chuỗi Tuần 1`
-      : `Hết quỹ ngày tuần này (${thisWeek.validSessions}/3) · Tập ≥3 bài lấy đà Thứ 2`;
+      ? `✓ Đã chốt buổi hôm nay (${todayCompoundCount} Compound) · Thứ 2 mở Chuỗi Tuần 1`
+      : `Hết quỹ ngày tuần này (${thisWeek.validSessions}/3) · Tập ≥3 Compound lấy đà Thứ 2`;
   } else {
     currentStreakWeeks = 0;
     streakState = 'BUILDING';
     shortHint = neededSessions === maxPossibleAdditionalSessions
-      ? `Tập đủ ${neededSessions} ngày còn lại để mở Chuỗi Tuần 1`
-      : `Tuần này ${thisWeek.validSessions}/3 buổi · Còn ${neededSessions} buổi mở Chuỗi Tuần 1`;
+      ? `Tập đủ ${neededSessions} buổi (≥3 Compound) còn lại để mở Chuỗi Tuần 1`
+      : `Tuần này ${thisWeek.validSessions}/3 buổi · Còn ${neededSessions} buổi (≥3 Compound) mở Chuỗi Tuần 1`;
   }
 
   if (currentStreakWeeks > bestStreakWeeks) {
     bestStreakWeeks = currentStreakWeeks;
   }
 
-  const remExToday = Math.max(0, STREAK_MIN_EX_PER_SESSION - todayExCount);
+  const remCompoundToday = Math.max(0, STREAK_MIN_COMPOUND_PER_SESSION - todayCompoundCount);
   const liveSubText = (todayExCount > 0 && !todayIsValid)
-    ? `Hôm nay ${todayExCount}/3 bài — thêm ${remExToday} bài nữa để tính 1 buổi!`
+    ? `Hôm nay ${todayCompoundCount}/3 bài Compound — thêm ${remCompoundToday} bài Compound để khóa buổi!`
     : shortHint;
 
   return {
@@ -1610,6 +1633,7 @@ function calculateStreakStats(refDateOverride = null) {
     shortHint,
     liveSubText,
     todayExCount,
+    todayCompoundCount,
     todayIsValid,
     neededSessions,
     canStillQualifyThisWeek,
@@ -1640,7 +1664,7 @@ function buildTodayStreakBannerMarkup(streak) {
       return `<span class="streak-slot done tabular">✓</span>`;
     }
     if (idx === streak.thisWeek.validSessions && streak.todayExCount > 0 && !streak.todayIsValid) {
-      return `<span class="streak-slot partial tabular">${streak.todayExCount}/3</span>`;
+      return `<span class="streak-slot partial tabular">${streak.todayCompoundCount}/3</span>`;
     }
     return `<span class="streak-slot empty tabular">B${idx + 1}</span>`;
   }).join('');
@@ -1670,8 +1694,8 @@ function buildTodayStreakBannerMarkup(streak) {
 function buildProgressStreakCardMarkup(streak) {
   const daysHtml = streak.thisWeek.days.map(d => {
     const dotCls = d.isValid ? 'done' : d.isPartial ? 'partial' : 'empty';
-    const dotTxt = d.isValid ? '✓' : d.isPartial ? `${d.exCount}/3` : '·';
-    const subTxt = d.exCount > 0 ? `${d.exCount} bài` : d.dd;
+    const dotTxt = d.isValid ? '✓' : d.isPartial ? `${d.compoundCount}/3` : '·';
+    const subTxt = d.exCount > 0 ? `${d.compoundCount}C/${d.exCount}` : d.dd;
     return `
       <div class="streak-day-col ${d.isToday ? 'today' : ''}">
         <span class="streak-day-lbl">${d.label}</span>
@@ -1696,7 +1720,7 @@ function buildProgressStreakCardMarkup(streak) {
     <div class="apple-card" onclick="openStreakSheet()" style="cursor:pointer;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
         <div class="ex-slot-tag" style="margin-bottom:0;color:${streak.streakState === 'LOCKED' ? 'var(--green)' : 'var(--orange)'};">
-          STREAK LIÊN TỤC · TỐI THIỂU 3 BUỔI × 3 BÀI/TUẦN
+          STREAK LIÊN TỤC · TỐI THIỂU 3 BUỔI × 3 COMPOUND/TUẦN
         </div>
         <span style="font-size:11.5px;font-weight:600;color:var(--label-secondary);" class="tabular">Kỷ lục: ${streak.bestStreakWeeks} tuần</span>
       </div>
@@ -1989,7 +2013,7 @@ function hydrateTodayFromLogs(targetDate) {
 function syncTodaySessionToLogs(dateOverride = null) {
   const targetDate = normalizeDateVN(dateOverride || state.todaySessionDate || getTodayDateKey());
   const workoutLabel = state.workoutMode === 'ESSENTIAL_7'
-    ? '10 Bài Chuẩn (21 Hiệp)'
+    ? '6 Bài Nền Compound (13 Hiệp)'
     : state.workoutMode === 'STRONGLIFTS'
       ? (state.slVariant === 'B' ? 'StrongLifts 5×5 B (14 Hiệp)' : 'StrongLifts 5×5 A (18 Hiệp)')
       : state.workoutMode === 'WORKOUT_A'
@@ -2110,11 +2134,11 @@ function scheduleCloudSync() {
 }
 
 function getTodayExercises() {
-  // Default: 10 Bài Chuẩn · 21 Hiệp · Tầng 2 -> Tầng 1 · ~55 phút (Gồm Kéo xô bắt buộc & Đi bộ máy 15p)
+  // Default (Giai đoạn 70kg -> 63kg): Tập trung 100% Nền Compound + Đi bộ máy 15p (6 bài · 13 hiệp · ~48 phút)
   if (state.workoutMode === 'ESSENTIAL_7') {
-    // Chặng 1 Tầng 2 (3 bài · 7 hiệp · ~14p): EX08 Ghế Vàng (3h) -> EX11 Hammer/Reverse Curl (2h) -> EX12 Gập bụng (2h)
-    // Chặng 2 Tầng 1 (7 bài · 14 hiệp · ~41p): EX15 Squat (3h) -> EX03 Lat Pulldown BẮT BUỘC (2h) -> EX09 Kéo lưng (2h) -> EX16 Đẩy vai tạ đơn (2h) -> EX10 Nâng vai ngang (2h) -> EX14 Farmer Hold 45s (2h) -> EX22 Đi Bộ Trên Máy 15p (1h)
-    const order = ['EX08', 'EX11', 'EX12', 'EX15', 'EX03', 'EX09', 'EX16', 'EX10', 'EX14', 'EX22'];
+    // Chặng 1 Tầng 2 (1 bài Compound · 3 hiệp · ~8p): EX08 Ngồi/Nằm Đẩy Ngực Ghế Vàng (3h)
+    // Chặng 2 Tầng 1 (4 bài Compound + Đi bộ máy 15p · 10 hiệp · ~40p): EX15 Squat (3h) -> EX03 Lat Pulldown BẮT BUỘC (2h) -> EX09 Seated Row (2h) -> EX16 Ngồi Đẩy Tạ Đơn Qua Vai (2h) -> EX22 Đi Bộ Trên Máy 15p (1h)
+    const order = ['EX08', 'EX15', 'EX03', 'EX09', 'EX16', 'EX22'];
     return order.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
   }
   if (state.workoutMode === 'WORKOUT_A') {
@@ -2925,9 +2949,9 @@ function openStreakSheet() {
 
   const daysDetailHtml = streak.thisWeek.days.map(d => {
     const statusTxt = d.isValid
-      ? `<span style="color:var(--green);font-weight:700;">✓ Đạt buổi (${d.exCount} bài)</span>`
+      ? `<span style="color:var(--green);font-weight:700;">✓ Đạt buổi (${d.compoundCount} Compound)</span>`
       : d.isPartial
-        ? `<span style="color:var(--orange);font-weight:600;">Đang dở (${d.exCount}/3 bài)</span>`
+        ? `<span style="color:var(--orange);font-weight:600;">Đang dở (${d.compoundCount}/3 Compound)</span>`
         : d.isFuture
           ? `<span style="color:var(--label-tertiary);">Sắp tới</span>`
           : `<span style="color:var(--label-secondary);">Nghỉ</span>`;
@@ -2943,7 +2967,7 @@ function openStreakSheet() {
 
   body.innerHTML = `
     <div style="margin-bottom:12px;">
-      <div class="ex-slot-tag" style="color:var(--orange);">KỶ LUẬT THÉP · 3 BUỔI/TUẦN × ≥3 BÀI/BUỔI</div>
+      <div class="ex-slot-tag" style="color:var(--orange);">KỶ LUẬT THÉP · 3 BUỔI/TUẦN × ≥3 COMPOUND/BUỔI</div>
       <div style="display:flex;align-items:baseline;justify-content:space-between;">
         <div style="font-size:22px;font-weight:700;letter-spacing:-0.02em;" class="tabular">🔥 Chuỗi ${streak.currentStreakWeeks} tuần</div>
         <div style="font-size:13px;font-weight:600;color:var(--green);" class="tabular">Kỷ lục: ${streak.bestStreakWeeks} tuần</div>
@@ -2956,8 +2980,8 @@ function openStreakSheet() {
     </div>
 
     <div style="background:var(--bg-tertiary);border-radius:13px;padding:12px 14px;font-size:12.5px;line-height:1.45;color:var(--label-secondary);margin-bottom:12px;">
-      <strong style="color:var(--label-primary);">Quy tắc khóa Streak:</strong><br>
-      • <strong>1 buổi hợp lệ:</strong> Hoàn thành tối thiểu <strong>3 bài tập khác nhau</strong> trong cùng 1 ngày.<br>
+      <strong style="color:var(--label-primary);">Quy tắc khóa Streak (Giai đoạn Giảm cân Xây nền 70 → 63kg):</strong><br>
+      • <strong>1 buổi hợp lệ:</strong> Bắt buộc hoàn thành tối thiểu <strong>3 bài Đa khớp (Compound) khác nhau</strong> trong cùng 1 ngày (Chân · Đẩy · Kéo; các bài cơ nhỏ và Đi bộ máy không tính thay thế).<br>
       • <strong>1 tuần giữ Streak:</strong> Tối thiểu <strong>3 buổi hợp lệ / tuần</strong> (tính từ Thứ 2 đến hết Chủ Nhật).
     </div>
 
@@ -3400,7 +3424,8 @@ function updateLiveExerciseTimers() {
       if (metaEl) {
         const exCal = getExerciseCalorieInfo(ex, s.weight, s.sets, numSets, bodyW, s);
         const slotLabel = state.activeTab === 'forearms' ? (FOREARM_SLOT_TAGS[ex.id] || ex.id) : getSlotLabel(ex);
-        metaEl.textContent = `${slotLabel} · TẦNG ${ex.floor} · ${exCal.burnedKcal}/${exCal.estKcal} KCAL`;
+        const compTag = COMPOUND_EX_IDS.includes(ex.id) ? ' · COMPOUND' : '';
+        metaEl.textContent = `${slotLabel}${compTag} · TẦNG ${ex.floor} · ${exCal.burnedKcal}/${exCal.estKcal} KCAL`;
       }
     }
   });
@@ -3580,9 +3605,9 @@ function toggleSetDone(exId, setIdx) {
   if (targetSet.done) {
     if (!prevStreak.todayIsValid && nextStreak.todayIsValid) {
       if (nextStreak.thisWeek.validSessions === STREAK_MIN_SESSIONS_PER_WEEK) {
-        showToast(`🔥 KHÓA STREAK TUẦN (${nextStreak.currentStreakWeeks} tuần liên tục · 3/3 buổi)!`);
+        showToast(`🔥 KHÓA STREAK TUẦN (${nextStreak.currentStreakWeeks} tuần · Đủ 3 buổi Compound)!`);
       } else {
-        showToast(`✓ Đủ 3 bài — Đã tính Buổi ${nextStreak.thisWeek.validSessions}/3 tuần này!`);
+        showToast(`✓ Đủ 3 bài Compound — Đã tính Buổi ${nextStreak.thisWeek.validSessions}/3 tuần này!`);
       }
     }
     const latestBody = state.body[state.body.length - 1] || { weight: 74.0 };
@@ -3855,7 +3880,7 @@ function buildExerciseCardMarkup(ex, bodyW, slotOverride = null) {
       <div class="card-top">
         ${cardThumbHtml}
         <div onclick="openDetailSheet('${ex.id}')" style="cursor:pointer;flex:1;min-width:0;">
-          <div id="exMetaTag-${ex.id}" class="ex-slot-tag tabular">${slotLabel} · TẦNG ${ex.floor} · ${metaCalText}</div>
+          <div id="exMetaTag-${ex.id}" class="ex-slot-tag tabular">${slotLabel}${COMPOUND_EX_IDS.includes(ex.id) ? ' · COMPOUND' : ''} · TẦNG ${ex.floor} · ${metaCalText}</div>
           <div class="ex-name">${ex.title}</div>
           <div class="ex-sub">${ex.vnSub}</div>
         </div>
@@ -3941,8 +3966,8 @@ function renderTodayTab() {
         ? 'Chặng 1 · Tầng 2 (Khởi động & Tập máy Tầng 2 trước)'
         : 'Chặng 2 · Đi xuống Tầng 1 (Tập xong về luôn)';
       let floorMeta = currentFloor === 2
-        ? (state.workoutMode === 'ESSENTIAL_7' ? '3 bài · 7 hiệp · ~14p' : state.workoutMode === 'WORKOUT_A' ? '2 bài · ~10 phút' : '4 bài · ~21 phút')
-        : (state.workoutMode === 'ESSENTIAL_7' ? '7 bài · 14 hiệp · ~41p (Gồm Xô & Đi bộ 15p)' : state.workoutMode === 'WORKOUT_A' ? '8 bài · ~45 phút' : '7 bài · ~42 phút');
+        ? (state.workoutMode === 'ESSENTIAL_7' ? '1 bài Compound · 3 hiệp · ~8p' : state.workoutMode === 'WORKOUT_A' ? '2 bài · ~10 phút' : '4 bài · ~21 phút')
+        : (state.workoutMode === 'ESSENTIAL_7' ? '4 bài Compound + Đi bộ 15p · 10 hiệp · ~40p' : state.workoutMode === 'WORKOUT_A' ? '8 bài · ~45 phút' : '7 bài · ~42 phút');
 
       if (state.workoutMode === 'STRONGLIFTS') {
         if (state.slVariant === 'B') {
@@ -4010,7 +4035,7 @@ function renderTodayTab() {
     <!-- 1-Line Subtle Session Context -->
     <div class="session-caption tabular" onclick="setWorkoutMode('ESSENTIAL_7')" style="cursor:pointer;">
       <span>${lastSession.todaySavedCount > 0 ? `<strong style="color:var(--green);">Hôm nay: Đã lưu ${lastSession.todaySavedCount} bài ✓</strong> · Trước: ${lastSession.lastDate}` : `Trước: ${lastSession.lastLabel} (${lastSession.lastDate})`}</span>
-      <span>Chế độ: <strong>10 Bài Chuẩn · 21 Hiệp</strong> ${state.workoutMode === 'ESSENTIAL_7' ? '✓' : '→'}</span>
+      <span>Chế độ: <strong>Nền Compound · 13 Hiệp</strong> ${state.workoutMode === 'ESSENTIAL_7' ? '✓' : '→'}</span>
     </div>
 
     <!-- Total Session Stopwatch Bar -->
@@ -4029,10 +4054,10 @@ function renderTodayTab() {
       </div>
     </div>
 
-    <!-- Sliding Segmented Control (10 Bài Chuẩn | Buổi A | Buổi B | SL 5×5) -->
+    <!-- Sliding Segmented Control (Nền Compound | Buổi A | Buổi B | SL 5×5) -->
     <div class="segmented-control">
       <div id="segPill" class="segmented-pill" style="transform:translateX(${modeIdx * 100}%);"></div>
-      <button class="seg-btn ${state.workoutMode === 'ESSENTIAL_7' ? 'active' : ''}" onclick="setWorkoutMode('ESSENTIAL_7')">10 Bài Chuẩn</button>
+      <button class="seg-btn ${state.workoutMode === 'ESSENTIAL_7' ? 'active' : ''}" onclick="setWorkoutMode('ESSENTIAL_7')">Nền Compound</button>
       <button class="seg-btn ${state.workoutMode === 'WORKOUT_A' ? 'active' : ''}" onclick="setWorkoutMode('WORKOUT_A')">Buổi A</button>
       <button class="seg-btn ${state.workoutMode === 'WORKOUT_B' ? 'active' : ''}" onclick="setWorkoutMode('WORKOUT_B')">Buổi B</button>
       <button class="seg-btn ${state.workoutMode === 'STRONGLIFTS' ? 'active' : ''}" onclick="setWorkoutMode('STRONGLIFTS')">SL 5×5</button>
@@ -4336,11 +4361,14 @@ function renderProgressTab() {
     let dKey = normalizeDateVN(l.date);
     if (dKey === '10/01/2026' && String(l.week) === '2') dKey = '01/10/2026';
     if (!sessionMap.has(dKey)) {
-      sessionMap.set(dKey, { date: dKey, countA: 0, countB: 0, sl: '', e10: false, e9: false, e8: false, e7: false, full: false, exSet: new Set(), vol: 0, lastTag: l.workout });
+      sessionMap.set(dKey, { date: dKey, countA: 0, countB: 0, sl: '', compCore: false, e10: false, e9: false, e8: false, e7: false, full: false, exSet: new Set(), compoundSet: new Set(), vol: 0, lastTag: l.workout });
     }
     const item = sessionMap.get(dKey);
     const exName = String(l.exercise || '').trim();
-    if (exName && (Number(l.weight) > 0 || Number(l.reps) > 0)) item.exSet.add(exName);
+    if (exName && (Number(l.weight) > 0 || Number(l.reps) > 0)) {
+      item.exSet.add(exName);
+      if (isCompoundExerciseName(exName)) item.compoundSet.add(exName);
+    }
     item.vol += Number(l.volume) || 0;
     item.lastTag = l.workout;
     const wStr = String(l.workout || '').toUpperCase();
@@ -4348,6 +4376,7 @@ function renderProgressTab() {
     else if (wStr.includes('5×5 A') || wStr.includes('5X5 A')) item.sl = 'StrongLifts 5×5 A';
     else if (wStr.includes('5×5') || wStr.includes('5X5')) item.sl = item.sl || 'StrongLifts 5×5';
     else if (wStr.includes('STRONGLIFT') || wStr.includes('3×5') || wStr.includes('3X5')) item.sl = item.sl || 'StrongLifts 3×5';
+    else if (wStr.includes('NỀN COMPOUND') || wStr.includes('6 BÀI NỀN')) item.compCore = true;
     else if (wStr.includes('10 BÀI')) item.e10 = true;
     else if (wStr.includes('9 BÀI')) item.e9 = true;
     else if (wStr.includes('8 BÀI')) item.e8 = true;
@@ -4359,11 +4388,15 @@ function renderProgressTab() {
 
   const sessionRows = Array.from(sessionMap.values()).reverse().map(s => {
     const exCount = s.exSet.size;
+    const compCount = s.compoundSet.size;
     let label = 'Buổi A';
     let color = 'var(--green)';
     if (s.sl) {
       label = s.sl;
       color = 'var(--red)';
+    } else if (s.compCore) {
+      label = 'Nền Compound';
+      color = 'var(--green)';
     } else if (s.e10) {
       label = '10 Bài Chuẩn';
       color = 'var(--blue)';
@@ -4383,9 +4416,9 @@ function renderProgressTab() {
       label = 'Buổi B';
       color = 'var(--orange)';
     }
-    const streakBadge = exCount >= STREAK_MIN_EX_PER_SESSION
-      ? `<span style="color:var(--green);font-weight:600;">✓ Tính Streak</span> · ${exCount} bài`
-      : `<span style="color:var(--orange);font-weight:600;">Chưa đủ 3 bài</span> · ${exCount}/3 bài`;
+    const streakBadge = compCount >= STREAK_MIN_COMPOUND_PER_SESSION
+      ? `<span style="color:var(--green);font-weight:600;">✓ Tính Streak</span> · ${compCount} Compound (${exCount} bài)`
+      : `<span style="color:var(--orange);font-weight:600;">Chưa đủ Compound</span> · ${compCount}/3 Compound`;
     return `
       <div class="ios-row">
         <div>
@@ -4721,7 +4754,7 @@ function renderCardioBodyTab() {
           ${phaseBadge(1)}
         </div>
         <div style="font-size:12.5px;color:var(--label-secondary);line-height:1.42;" class="tabular">
-          6–8 tháng đầu: Đưa cân nặng <strong>78.0 → 64.5 kg</strong> (đã cán mốc <strong>70.0 kg ✓</strong>), thu vòng eo xuống <strong>76 cm</strong>. Ăn ~${energy.recIntakeForCut.toLocaleString('vi-VN')} kcal (khóa <strong>135g Đạm/ngày</strong>), giữ 10 Bài Chuẩn + Đi bộ máy 15p + Ngủ 23:00–05:00.
+          6–8 tháng đầu: Đưa cân nặng <strong>78.0 → 64.5 kg</strong> (đã cán mốc <strong>70.0 kg ✓</strong>), thu vòng eo xuống <strong>76 cm</strong>. Ăn ~${energy.recIntakeForCut.toLocaleString('vi-VN')} kcal (khóa <strong>135g Đạm/ngày</strong>), ưu tiên <strong>Nền Compound (≥3 bài/buổi)</strong> + Đi bộ máy 15p + Ngủ 23:00–05:00.
         </div>
       </div>
 
@@ -4783,7 +4816,7 @@ function renderCardioBodyTab() {
       <div class="ios-row" onclick="openStreakSheet()" style="cursor:pointer;">
         <div>
           <div style="font-size:15px;font-weight:500;">Chuỗi Streak kỷ luật tuần</div>
-          <div style="font-size:12px;color:var(--label-secondary);">Tối thiểu 3 buổi/tuần · ≥3 bài/buổi</div>
+          <div style="font-size:12px;color:var(--label-secondary);">Tối thiểu 3 buổi/tuần · ≥3 bài Compound/buổi</div>
         </div>
         <span style="font-size:15px;font-weight:600;color:${streak.thisWeek.qualified ? 'var(--green)' : 'var(--orange)'};">🔥 ${streak.currentStreakWeeks} tuần (${streak.thisWeek.validSessions}/3)</span>
       </div>
@@ -4976,10 +5009,10 @@ async function saveWebhookUrl() {
 
 async function copyAppsScriptCode() {
   try {
-    const res = await fetch('./google-apps-script.gs?v=38', { cache: 'no-store' });
+    const res = await fetch('./google-apps-script.gs?v=39', { cache: 'no-store' });
     const code = await res.text();
     await navigator.clipboard.writeText(code);
-    showToast('Đã sao chép mã Google Apps Script v38');
+    showToast('Đã sao chép mã Google Apps Script v39');
   } catch (e) {
     showToast('Mở file google-apps-script.gs để chép mã');
   }
@@ -5076,7 +5109,7 @@ window.addEventListener('DOMContentLoaded', () => {
       refreshing = true;
       window.location.reload();
     });
-    navigator.serviceWorker.register('./sw.js?v=38', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('./sw.js?v=39', { updateViaCache: 'none' })
       .then((reg) => {
         reg.update();
       })
