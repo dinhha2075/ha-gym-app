@@ -74,7 +74,7 @@ function rubberband(overshoot, dimension, constant = 0.55) {
 }
 
 // ============================================================================
-// 2. CANONICAL EXERCISE DATA (17 Exercises — Paired with Live Google Sheet)
+// 2. CANONICAL EXERCISE DATA (18 Exercises — Paired with Live Google Sheet)
 // ============================================================================
 const EXERCISES = [
   {
@@ -495,8 +495,43 @@ const EXERCISES = [
     cues: 'Bộ ghế nằm tạ đòn đặt ngay sau lưng Ghế Vàng ở Tầng 2 vắng người: Ép chặt 2 bả vai xuống đệm, hai bàn chân cắm chắc xuống thảm, khép cùi chỏ 45–60° (cấm banh ngang 90° tránh viêm gân vai trước), hạ thanh đòn chạm nhẹ ngang ngực dưới (xương ức) rồi đẩy lên. QUY TẮC AN TOÀN TẬP 1 MÌNH: Luôn dừng ở 1–2 RIR (chắc chắn lên nổi mới hạ nhịp tiếp) và KHÔNG gắn kẹp khóa 2 đầu thanh đòn để lỡ kẹt tạ còn nghiêng đổ bánh tạ xuống thảm cao su.',
     mistakes: 'Cố ráng cái cuối khi không có người đỡ; gắn kẹp khóa tạ khi đi tập 1 mình; banh cùi chỏ 90° ngang cổ.',
     alt: 'EX08 Ngồi/Nằm Đẩy Ngực Ghế Vàng Tầng 2 / Máy Ngực 90° Xám'
+  },
+  {
+    id: 'EX18',
+    name: 'Dead Hang - Đu xà đơn giữ tĩnh',
+    title: 'Dead Hang (Đu xà giữ tĩnh)',
+    vnSub: 'Tay xà đơn trên đỉnh Máy Đen Tầng 1 · Bóp tĩnh & Giãn lưng',
+    floor: 1,
+    slotE7: null,
+    slot2F: null,
+    slotA: null,
+    slotB: null,
+    muscle: 'Sức bóp tĩnh (Support Grip), Cẳng tay & Giải nén cột sống',
+    equip: '2 Tay xà đơn cong trên đỉnh khung Máy Đen Tầng 1 (Dùng trọng lượng cơ thể ~71kg · Giữ 30–60 giây)',
+    sets: 2,
+    repMin: 30,
+    repMax: 60,
+    unit: 'giây',
+    wUnit: 'kg',
+    rir: 'Bám chặt',
+    restSec: 60,
+    inc: 2.5,
+    video: 'https://www.youtube.com/watch?v=d6V2PF5596E',
+    image: 'https://www.muscleandstrength.com/exercises/forearms',
+    cues: 'Bài chốt hạ kép vừa nổ cẳng tay vừa kéo giãn cột sống thắt lưng sau khi Squat/ngồi máy tính: Nắm chặt 2 tay xà đơn trên đỉnh khung Máy Đen Tầng 1, bấm nút [60s] trên thẻ bài, co nhẹ mũi chân rời sàn, hơi ghì nhẹ bả vai (Active Hang) để bảo vệ khớp vai và thả lỏng thắt lưng dưới kéo giãn tự nhiên.',
+    mistakes: 'Nhảy buông rơi đột ngột gây giật khớp vai; nín thở gồng cứng cổ.',
+    alt: 'EX14 Farmer Hold Xách tạ đơn kệ gương Tầng 1'
   }
 ];
+
+const FOREARM_EX_IDS = ['EX11', 'EX06', 'EX13', 'EX14', 'EX18'];
+const FOREARM_SLOT_TAGS = {
+  EX11: 'CT-1 · MẶT TRÊN KHUỶU',
+  EX06: 'CT-2 · BỤNG CƠ TRONG',
+  EX13: 'CT-3 · ĐƯỜNG GÂN NGOÀI',
+  EX14: 'CT-4 · XÁCH TẠ NẶNG',
+  EX18: 'CT-5 · ĐU XÀ & GIÃN LƯNG'
+};
 
 const INITIAL_LOGS = [
   { date: '23/09/2026', week: 1, workout: 'Workout B', exercise: 'Incline Chest Press - Ghế nghiêng đẩy ngực trên máy', weight: 60, reps: 24, volume: 1440, rir: '1 - 2 RIR', nextWeight: 65, note: '' },
@@ -601,7 +636,8 @@ const DEFAULT_EX_TARGETS_3M = {
   EX14: 30,    // Farmer Hold (mỗi tay): 20kg -> 30kg × 45s
   EX15: 100,   // Barbell Squat (có giá đỡ): 50kg -> 100kg × 6-8
   EX16: 17.5,  // Ngồi ghế đẩy tạ đơn qua vai (kg/tay): 10kg -> 17.5kg/tay
-  EX17: 75     // Barbell Bench Press (gồm đòn 20kg): 40kg -> 75kg × 5-8
+  EX17: 75,    // Barbell Bench Press (gồm đòn 20kg): 40kg -> 75kg × 5-8
+  EX18: 75     // Dead Hang (trọng lượng cơ thể + tạ): 71kg -> 75kg × 60s
 };
 
 const GOLDEN_40_TARGETS = {
@@ -1500,7 +1536,8 @@ function getExerciseStats(ex, options = {}) {
     (!options.excludeToday || normalizeDateVN(l.date) !== todayKey)
   );
   if (matches.length === 0) {
-    const defaultStart = ex.id === 'EX15' ? 50 : ex.id === 'EX17' ? 40 : (ex.id === 'EX05' || ex.id === 'EX14') ? 20 : ex.id === 'EX07' ? 35 : 10;
+    const latestW = Number((state.body && state.body[state.body.length - 1]?.weight) || 71);
+    const defaultStart = ex.id === 'EX18' ? latestW : ex.id === 'EX15' ? 50 : ex.id === 'EX17' ? 40 : (ex.id === 'EX05' || ex.id === 'EX14') ? 20 : ex.id === 'EX07' ? 35 : 10;
     return {
       firstWeight: 0,
       lastWeight: 0,
@@ -1871,7 +1908,7 @@ function getTodayActivity() {
 function getExerciseCalorieInfo(ex, weight, setsArr, numSets, bodyW, sessionObj = null) {
   const compoundIds = ['EX01', 'EX02', 'EX03', 'EX04', 'EX07', 'EX08', 'EX09', 'EX15', 'EX16', 'EX17'];
   const isCompound = compoundIds.includes(ex.id);
-  const met = ex.id === 'EX15' ? 6.3 : (ex.id === 'EX01' || ex.id === 'EX14') ? 6.0 : ex.id === 'EX17' ? 5.5 : isCompound ? 5.3 : 4.2;
+  const met = ex.id === 'EX15' ? 6.3 : (ex.id === 'EX01' || ex.id === 'EX14') ? 6.0 : ex.id === 'EX17' ? 5.5 : ex.id === 'EX18' ? 5.0 : isCompound ? 5.3 : 4.2;
   const estMinPerSet = ex.id === 'EX15' ? 2.4 : ex.id === 'EX01' ? 2.2 : isCompound ? 1.9 : 1.5;
   const volFactor = isCompound ? 0.0048 : 0.004;
 
@@ -1940,12 +1977,27 @@ function calculateEnergyStats() {
   let setsBurnedKcal = 0;
   let totalExSec = 0;
 
+  const exListIds = new Set(exList.map(e => e.id));
   exList.forEach(ex => {
     const numSets = getTargetSetsCount(ex);
     const stats = getExerciseStats(ex, { excludeToday: true });
     const s = state.todaySession[ex.id] || { weight: stats.recWeight, sets: [] };
     const info = getExerciseCalorieInfo(ex, s.weight, s.sets, numSets, bodyW, s);
     setsEstKcal += info.estKcal;
+    setsBurnedKcal += info.burnedKcal;
+    totalExSec += info.elapsedSec;
+  });
+
+  // Also credit extra exercises completed/running in the Forearm tab outside the active routine
+  EXERCISES.forEach(ex => {
+    if (exListIds.has(ex.id)) return;
+    const s = state.todaySession && state.todaySession[ex.id];
+    if (!s) return;
+    const numSets = getTargetSetsCount(ex);
+    const anyDone = Array.isArray(s.sets) && s.sets.slice(0, numSets).some(st => st.done);
+    const isRunning = Boolean(s.startedAt && !s.endedAt);
+    if (!anyDone && !isRunning) return;
+    const info = getExerciseCalorieInfo(ex, s.weight, s.sets, numSets, bodyW, s);
     setsBurnedKcal += info.burnedKcal;
     totalExSec += info.elapsedSec;
   });
@@ -2329,6 +2381,9 @@ const REAL_GYM_PHOTOS = {
   ],
   EX17: [
     { label: 'Ghế Nằm Tạ Đòn · Ngay sau lưng Ghế Vàng Tầng 2', src: './img/gym/t2_incline_press.jpg' }
+  ],
+  EX18: [
+    { label: 'Tay Xà Đơn Trên Đỉnh Khung Máy Đen · Tầng 1', src: './img/gym/t1_iso_chest_lat.jpg' }
   ]
 };
 
@@ -2357,7 +2412,8 @@ const EX_PHOTOS = {
   EX14: [{ label: '1. Nhấc cặp tạ mở ngực', url: 'Farmers_Walk/0.jpg' }, { label: '2. Giữ thẳng 45s siết cẳng tay', url: 'Farmers_Walk/1.jpg' }],
   EX15: [{ label: '1. Cài chốt đỡ ngang hông & gồng core', url: 'Barbell_Squat/0.jpg' }, { label: '2. Ngồi xuống ngang đùi song song', url: 'Barbell_Squat/1.jpg' }],
   EX16: [{ label: '1. Ngồi dốc 75° mở vai ngang tai', url: 'Dumbbell_Shoulder_Press/0.jpg' }, { label: '2. Đẩy thẳng qua đầu siết vai', url: 'Dumbbell_Shoulder_Press/1.jpg' }],
-  EX17: [{ label: '1. Ép bả vai, khép cùi chỏ 45° hạ chạm ức', url: 'Barbell_Bench_Press_-_Medium_Grip/0.jpg' }, { label: '2. Đẩy thẳng lên (dừng ở 1–2 RIR)', url: 'Barbell_Bench_Press_-_Medium_Grip/1.jpg' }]
+  EX17: [{ label: '1. Ép bả vai, khép cùi chỏ 45° hạ chạm ức', url: 'Barbell_Bench_Press_-_Medium_Grip/0.jpg' }, { label: '2. Đẩy thẳng lên (dừng ở 1–2 RIR)', url: 'Barbell_Bench_Press_-_Medium_Grip/1.jpg' }],
+  EX18: [{ label: '1. Nắm chặt thanh xà, ghì nhẹ bả vai', url: 'Pullups/0.jpg' }, { label: '2. Treo tĩnh 30–60s giãn thắt lưng', url: 'Hanging_Leg_Raise/0.jpg' }]
 };
 
 function openDetailSheet(exId) {
@@ -2998,19 +3054,18 @@ function resetSessionTimer() {
 }
 
 function updateLiveExerciseTimers() {
-  const exList = getTodayExercises();
   const latestBody = state.body[state.body.length - 1] || { weight: 74.0 };
   const bodyW = Number(latestBody.weight) || 74.0;
   const st = ensureSessionTimerState();
   const sessionRunning = Boolean(st.running && st.startedAt);
   let anyRunning = sessionRunning;
 
-  if (sessionRunning && state.activeTab === 'today') {
+  if (sessionRunning && (state.activeTab === 'today' || state.activeTab === 'forearms')) {
     const sessClockEl = document.getElementById('liveSessionClockVal');
     if (sessClockEl) sessClockEl.textContent = formatClockMMSS(getSessionTimerSec());
   }
 
-  exList.forEach(ex => {
+  EXERCISES.forEach(ex => {
     const s = state.todaySession && state.todaySession[ex.id];
     if (!s || !s.startedAt || s.endedAt) return;
     const numSets = getTargetSetsCount(ex);
@@ -3018,7 +3073,7 @@ function updateLiveExerciseTimers() {
     if (doneCount >= numSets) return;
 
     anyRunning = true;
-    if (state.activeTab === 'today') {
+    if (state.activeTab === 'today' || state.activeTab === 'forearms') {
       const elapsed = getExerciseElapsedSec(s);
       const timerTxtEl = document.getElementById(`exTimerText-${ex.id}`);
       if (timerTxtEl) {
@@ -3027,7 +3082,7 @@ function updateLiveExerciseTimers() {
       const metaEl = document.getElementById(`exMetaTag-${ex.id}`);
       if (metaEl) {
         const exCal = getExerciseCalorieInfo(ex, s.weight, s.sets, numSets, bodyW, s);
-        const slotLabel = getSlotLabel(ex);
+        const slotLabel = state.activeTab === 'forearms' ? (FOREARM_SLOT_TAGS[ex.id] || ex.id) : getSlotLabel(ex);
         metaEl.textContent = `${slotLabel} · TẦNG ${ex.floor} · ${exCal.burnedKcal}/${exCal.estKcal} KCAL`;
       }
     }
@@ -3389,6 +3444,114 @@ async function submitCardioLog() {
 // ============================================================================
 // 7. APPLE MINIMALIST VIEWS
 // ============================================================================
+function buildExerciseCardMarkup(ex, bodyW, slotOverride = null) {
+  const stats = getExerciseStats(ex, { excludeToday: true });
+  const numSets = getTargetSetsCount(ex);
+  const s = state.todaySession[ex.id] || { weight: stats.recWeight, sets: [] };
+  const exCal = getExerciseCalorieInfo(ex, s.weight, s.sets, numSets, bodyW, s);
+  const exDoneCount = s.sets.slice(0, numSets).filter(st => st.done).length;
+  const isCompleted = exDoneCount >= numSets;
+  const isRunning = Boolean(s.startedAt && !s.endedAt && !isCompleted);
+  const settledSec = getExerciseElapsedSec(s);
+  const slotLabel = slotOverride || getSlotLabel(ex);
+  const unitLbl = ex.unit || 'lần';
+  const wUnit = ex.wUnit || 'kg';
+
+  let timerBtnHtml = '';
+  if (isCompleted && settledSec > 0) {
+    timerBtnHtml = `
+      <button id="exTimerBtn-${ex.id}" class="ex-timer-pill done tabular" onclick="startExerciseTimer('${ex.id}')" aria-label="Thời gian hoàn thành bài tập">
+        ✓ ${formatDurationCompact(settledSec)}
+      </button>
+    `;
+  } else if (isRunning) {
+    timerBtnHtml = `
+      <button id="exTimerBtn-${ex.id}" class="ex-timer-pill running tabular" onclick="startExerciseTimer('${ex.id}')" aria-label="Đang bấm giờ bài tập">
+        <span class="ex-live-dot"></span>
+        <span id="exTimerText-${ex.id}">${formatClockMMSS(settledSec)}</span>
+      </button>
+    `;
+  } else {
+    timerBtnHtml = `
+      <button id="exTimerBtn-${ex.id}" class="ex-timer-pill tabular" onclick="startExerciseTimer('${ex.id}')" aria-label="Bắt đầu tính giờ bài tập">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        Bắt đầu
+      </button>
+    `;
+  }
+
+  let setRowsHtml = '';
+  const { repMin: tgtMin, repMax: tgtMax } = getTargetRepRange(ex);
+  const repRangeLabel = tgtMin === tgtMax ? `${tgtMax} ${unitLbl} (Nặng)` : `${tgtMin}–${tgtMax} ${unitLbl}`;
+  for (let i = 0; i < numSets; i++) {
+    const st = s.sets[i] || { reps: tgtMax, done: false };
+    setRowsHtml += `
+      <div class="set-row ${st.done ? 'done' : ''}">
+        <span class="set-index">Hiệp ${i + 1}</span>
+        <span class="set-target tabular">${repRangeLabel} · ${ex.rir}</span>
+        <div class="set-reps-box">
+          <input type="text" inputmode="numeric" pattern="[0-9]*" class="set-reps-field tabular" value="${st.reps}"
+            onfocus="this.select()" onchange="updateSetReps('${ex.id}', ${i}, this.value)" aria-label="Số ${unitLbl} hiệp ${i + 1}">
+          <span class="set-reps-lbl">${unitLbl}</span>
+        </div>
+        <button class="check-ring" onclick="toggleSetDone('${ex.id}', ${i})" aria-label="Hoàn thành hiệp ${i + 1}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+      </div>
+    `;
+  }
+
+  const metaCalText = isCompleted && settledSec > 0
+    ? `✓ ${exCal.burnedKcal} KCAL`
+    : `${exCal.burnedKcal}/${exCal.estKcal} KCAL`;
+  const cardThumbSrc = (REAL_GYM_PHOTOS[ex.id] && REAL_GYM_PHOTOS[ex.id][0]?.src) || '';
+
+  return `
+    <div class="apple-card ${isCompleted ? 'completed' : ''}">
+      <div class="card-top">
+        ${cardThumbSrc ? `<img src="${cardThumbSrc}" alt="${ex.title}" class="ex-card-thumb" loading="lazy" onclick="openDetailSheet('${ex.id}')">` : ''}
+        <div onclick="openDetailSheet('${ex.id}')" style="cursor:pointer;flex:1;min-width:0;">
+          <div id="exMetaTag-${ex.id}" class="ex-slot-tag tabular">${slotLabel} · TẦNG ${ex.floor} · ${metaCalText}</div>
+          <div class="ex-name">${ex.title}</div>
+          <div class="ex-sub">${ex.vnSub}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+          ${timerBtnHtml}
+          ${ex.unit === 'giây' ? `
+            <button class="icon-pill-btn tabular" style="background:var(--green-dim);color:var(--green);height:32px;padding:0 9px;font-size:12px;"
+              onclick="startRestTimer(${ex.repMax + 3}, '${ex.title} · Giữ ${ex.repMax}s (+3s cầm tạ)')" aria-label="Bấm giờ giữ ${ex.repMax} giây">
+              ${ex.repMax}s
+            </button>
+          ` : ''}
+          <button class="icon-circle-btn" style="width:32px;height:32px;" onclick="openDetailSheet('${ex.id}')" aria-label="Chi tiết kỹ thuật & video">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="weight-bar">
+        <div class="weight-hint" onclick="applyRecWeight('${ex.id}', ${stats.recWeight})" style="cursor:pointer;">
+          <span class="weight-hint-top tabular">Trước: ${stats.lastWeight > 0 ? `${stats.lastWeight} ${wUnit}` : '—'}</span>
+          <span class="weight-hint-rec tabular">${stats.recHint || `Đề xuất: ${stats.recWeight} ${wUnit}`}</span>
+        </div>
+        <div class="weight-stepper">
+          <button class="stepper-circle" onclick="stepWeight('${ex.id}', -${ex.inc})" aria-label="Giảm tạ">−</button>
+          <div class="weight-val-wrap">
+            <input type="text" inputmode="decimal" class="weight-val-input tabular" style="${wUnit === 'kg/tay' ? 'width:50px;' : ''}" value="${s.weight}"
+              onfocus="this.select()" onchange="updateWeightInput('${ex.id}', this.value)" aria-label="Mức tạ ${wUnit}">
+            <span class="weight-unit">${wUnit}</span>
+          </div>
+          <button class="stepper-circle" onclick="stepWeight('${ex.id}', ${ex.inc})" aria-label="Tăng tạ">+</button>
+        </div>
+      </div>
+
+      <div class="set-list">
+        ${setRowsHtml}
+      </div>
+    </div>
+  `;
+}
+
 function renderTodayTab() {
   const exList = getTodayExercises();
   const latestBody = state.body[state.body.length - 1] || { weight: 74.0 };
@@ -3415,11 +3578,7 @@ function renderTodayTab() {
   });
 
   const pct = totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0;
-  const radius = 26;
-  const circum = 2 * Math.PI * radius;
-  const dashOffset = circum - (pct / 100) * circum;
   const modeIdx = getModeIndex(state.workoutMode);
-  const isOnRecommendedMode = state.workoutMode === lastSession.nextMode;
 
   let listHtml = '';
   let currentFloor = null;
@@ -3440,112 +3599,7 @@ function renderTodayTab() {
         </div>
       `;
     }
-
-    const stats = getExerciseStats(ex, { excludeToday: true });
-    const numSets = getTargetSetsCount(ex);
-    const s = state.todaySession[ex.id] || { weight: stats.recWeight, sets: [] };
-    const exCal = getExerciseCalorieInfo(ex, s.weight, s.sets, numSets, bodyW, s);
-    const exDoneCount = s.sets.slice(0, numSets).filter(st => st.done).length;
-    const isCompleted = exDoneCount >= numSets;
-    const isRunning = Boolean(s.startedAt && !s.endedAt && !isCompleted);
-    const settledSec = getExerciseElapsedSec(s);
-    const slotLabel = getSlotLabel(ex);
-    const unitLbl = ex.unit || 'lần';
-    const wUnit = ex.wUnit || 'kg';
-
-    let timerBtnHtml = '';
-    if (isCompleted && settledSec > 0) {
-      timerBtnHtml = `
-        <button id="exTimerBtn-${ex.id}" class="ex-timer-pill done tabular" onclick="startExerciseTimer('${ex.id}')" aria-label="Thời gian hoàn thành bài tập">
-          ✓ ${formatDurationCompact(settledSec)}
-        </button>
-      `;
-    } else if (isRunning) {
-      timerBtnHtml = `
-        <button id="exTimerBtn-${ex.id}" class="ex-timer-pill running tabular" onclick="startExerciseTimer('${ex.id}')" aria-label="Đang bấm giờ bài tập">
-          <span class="ex-live-dot"></span>
-          <span id="exTimerText-${ex.id}">${formatClockMMSS(settledSec)}</span>
-        </button>
-      `;
-    } else {
-      timerBtnHtml = `
-        <button id="exTimerBtn-${ex.id}" class="ex-timer-pill tabular" onclick="startExerciseTimer('${ex.id}')" aria-label="Bắt đầu tính giờ bài tập">
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-          Bắt đầu
-        </button>
-      `;
-    }
-
-    let setRowsHtml = '';
-    const { repMin: tgtMin, repMax: tgtMax } = getTargetRepRange(ex);
-    const repRangeLabel = tgtMin === tgtMax ? `${tgtMax} ${unitLbl} (Nặng)` : `${tgtMin}–${tgtMax} ${unitLbl}`;
-    for (let i = 0; i < numSets; i++) {
-      const st = s.sets[i] || { reps: tgtMax, done: false };
-      setRowsHtml += `
-        <div class="set-row ${st.done ? 'done' : ''}">
-          <span class="set-index">Hiệp ${i + 1}</span>
-          <span class="set-target tabular">${repRangeLabel} · ${ex.rir}</span>
-          <div class="set-reps-box">
-            <input type="text" inputmode="numeric" pattern="[0-9]*" class="set-reps-field tabular" value="${st.reps}"
-              onfocus="this.select()" onchange="updateSetReps('${ex.id}', ${i}, this.value)" aria-label="Số ${unitLbl} hiệp ${i + 1}">
-            <span class="set-reps-lbl">${unitLbl}</span>
-          </div>
-          <button class="check-ring" onclick="toggleSetDone('${ex.id}', ${i})" aria-label="Hoàn thành hiệp ${i + 1}">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </button>
-        </div>
-      `;
-    }
-
-    const metaCalText = isCompleted && settledSec > 0
-      ? `✓ ${exCal.burnedKcal} KCAL`
-      : `${exCal.burnedKcal}/${exCal.estKcal} KCAL`;
-    const cardThumbSrc = (REAL_GYM_PHOTOS[ex.id] && REAL_GYM_PHOTOS[ex.id][0]?.src) || '';
-
-    listHtml += `
-      <div class="apple-card ${isCompleted ? 'completed' : ''}">
-        <div class="card-top">
-          ${cardThumbSrc ? `<img src="${cardThumbSrc}" alt="${ex.title}" class="ex-card-thumb" loading="lazy" onclick="openDetailSheet('${ex.id}')">` : ''}
-          <div onclick="openDetailSheet('${ex.id}')" style="cursor:pointer;flex:1;min-width:0;">
-            <div id="exMetaTag-${ex.id}" class="ex-slot-tag tabular">${slotLabel} · TẦNG ${ex.floor} · ${metaCalText}</div>
-            <div class="ex-name">${ex.title}</div>
-            <div class="ex-sub">${ex.vnSub}</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
-            ${timerBtnHtml}
-            ${ex.unit === 'giây' ? `
-              <button class="icon-pill-btn tabular" style="background:var(--green-dim);color:var(--green);height:32px;padding:0 9px;font-size:12px;"
-                onclick="startRestTimer(${ex.repMax + 3}, '${ex.title} · Giữ ${ex.repMax}s (+3s cầm tạ)')" aria-label="Bấm giờ giữ ${ex.repMax} giây">
-                ${ex.repMax}s
-              </button>
-            ` : ''}
-            <button class="icon-circle-btn" style="width:32px;height:32px;" onclick="openDetailSheet('${ex.id}')" aria-label="Chi tiết kỹ thuật & video">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="weight-bar">
-          <div class="weight-hint" onclick="applyRecWeight('${ex.id}', ${stats.recWeight})" style="cursor:pointer;">
-            <span class="weight-hint-top tabular">Trước: ${stats.lastWeight > 0 ? `${stats.lastWeight} ${wUnit}` : '—'}</span>
-            <span class="weight-hint-rec tabular">${stats.recHint || `Đề xuất: ${stats.recWeight} ${wUnit}`}</span>
-          </div>
-          <div class="weight-stepper">
-            <button class="stepper-circle" onclick="stepWeight('${ex.id}', -${ex.inc})" aria-label="Giảm tạ">−</button>
-            <div class="weight-val-wrap">
-              <input type="text" inputmode="decimal" class="weight-val-input tabular" style="${wUnit === 'kg/tay' ? 'width:50px;' : ''}" value="${s.weight}"
-                onfocus="this.select()" onchange="updateWeightInput('${ex.id}', this.value)" aria-label="Mức tạ ${wUnit}">
-              <span class="weight-unit">${wUnit}</span>
-            </div>
-            <button class="stepper-circle" onclick="stepWeight('${ex.id}', ${ex.inc})" aria-label="Tăng tạ">+</button>
-          </div>
-        </div>
-
-        <div class="set-list">
-          ${setRowsHtml}
-        </div>
-      </div>
-    `;
+    listHtml += buildExerciseCardMarkup(ex, bodyW);
   });
 
   // Concentric 3-ring geometry (Outer: Workout Calo, Middle: Sets, Inner: Steps)
@@ -3678,6 +3732,160 @@ function renderTodayTab() {
         <button class="btn-secondary-apple" onclick="copyLogsTSV()">Sao chép dòng Sheet</button>
         <a href="${SHEET_URL}" target="_blank" rel="noopener" class="btn-secondary-apple">Mở Google Sheet</a>
       </div>
+    </div>
+  `;
+}
+
+function saveQuickForearmCm() {
+  const raw = String(document.getElementById('faQuickInput')?.value || '').replace(',', '.').trim();
+  const val = parseFloat(raw);
+  if (!val || isNaN(val) || val < 18 || val > 50) {
+    showToast('Nhập số đo cẳng tay hợp lệ (cm, ví dụ 30.8)');
+    return;
+  }
+  const curProfile = getCurrentBodyProfile();
+  const todayKey = getTodayDateKey();
+  const existingIdx = state.body.findIndex(b => normalizeDateVN(b.date) === todayKey);
+  const prevToday = existingIdx >= 0 ? state.body[existingIdx] : {};
+
+  const entry = {
+    date: todayKey,
+    weight: prevToday.weight || curProfile.weight,
+    waist: prevToday.waist || '',
+    shoulder: prevToday.shoulder || '',
+    chest: prevToday.chest || '',
+    arm: prevToday.arm || '',
+    forearm: String(Number(val.toFixed(1))),
+    thigh: prevToday.thigh || '',
+    bf: prevToday.bf || '',
+    note: prevToday.note || 'Cập nhật Cẳng tay',
+    isLocal: true
+  };
+
+  if (existingIdx >= 0) state.body[existingIdx] = entry;
+  else state.body.push(entry);
+
+  hapticTap(15);
+  saveState();
+  render();
+  if (state.webhookUrl) {
+    postWebhookPayload({ action: 'appendBody', data: entry });
+  }
+  showToast(`✓ Đã lưu Cẳng tay ${entry.forearm} cm (Đích 33.0 cm)`);
+}
+
+function renderForearmTab() {
+  const curProfile = getCurrentBodyProfile();
+  const latestBody = state.body[state.body.length - 1] || { weight: 71.0 };
+  const bodyW = Number(latestBody.weight) || 71.0;
+  const targetFa = GOLDEN_40_TARGETS.forearm;
+  const curFa = curProfile.forearm;
+  const startFa = 28.5;
+  const faPct = Math.min(100, Math.max(8, Math.round(((curFa - startFa) / Math.max(0.5, targetFa - startFa)) * 100)));
+  const remainFa = Math.max(0, targetFa - curFa).toFixed(1);
+
+  const faExercises = FOREARM_EX_IDS.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
+  let doneSets = 0;
+  let totalSets = 0;
+  let faBurnedKcal = 0;
+
+  const isExAnyDone = (id) => {
+    const ex = EXERCISES.find(e => e.id === id);
+    const s = state.todaySession && state.todaySession[id];
+    if (!ex || !s || !Array.isArray(s.sets)) return false;
+    return s.sets.slice(0, getTargetSetsCount(ex)).some(st => st.done);
+  };
+
+  faExercises.forEach(ex => {
+    const numSets = getTargetSetsCount(ex);
+    totalSets += numSets;
+    const stats = getExerciseStats(ex, { excludeToday: true });
+    const s = state.todaySession[ex.id] || { weight: stats.recWeight, sets: [] };
+    doneSets += s.sets.slice(0, numSets).filter(st => st.done).length;
+    faBurnedKcal += getExerciseCalorieInfo(ex, s.weight, s.sets, numSets, bodyW, s).burnedKcal;
+  });
+
+  const zones = [
+    { done: isExAnyDone('EX11'), title: '1. Mặt trên khuỷu', sub: 'Brachioradialis · EX11 Búa/Sấp' },
+    { done: isExAnyDone('EX06'), title: '2. Bụng cơ trong', sub: 'Gập cổ tay · EX06 Wrist Curl' },
+    { done: isExAnyDone('EX13'), title: '3. Đường gân ngoài', sub: 'Duỗi mu tay · EX13 Reverse' },
+    { done: isExAnyDone('EX14') || isExAnyDone('EX18'), title: '4. Sức bóp tĩnh', sub: 'Xách tạ EX14 / Đu xà EX18' }
+  ];
+  const zonesDoneCount = zones.filter(z => z.done).length;
+
+  let cardsHtml = '';
+  let currentFloor = null;
+  faExercises.forEach(ex => {
+    if (ex.floor !== currentFloor) {
+      currentFloor = ex.floor;
+      const fTitle = currentFloor === 2
+        ? 'Trạm Tầng 2 · Đắp độ dày sát khuỷu tay'
+        : 'Trạm Tầng 1 · Gập/Duỗi cổ tay, Xách tạ & Đu xà';
+      const fMeta = currentFloor === 2 ? '1 bài · 2 hiệp' : '4 bài · 8 hiệp';
+      cardsHtml += `
+        <div class="section-header">
+          <span class="section-title">${fTitle}</span>
+          <span class="section-meta">${fMeta}</span>
+        </div>
+      `;
+    }
+    cardsHtml += buildExerciseCardMarkup(ex, bodyW, FOREARM_SLOT_TAGS[ex.id]);
+  });
+
+  return `
+    <div class="apple-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div class="ex-slot-tag" style="margin-bottom:0;">CHUYÊN ĐỀ CẲNG TAY THÉP · 90% BẮP TAY</div>
+        <span class="${curProfile.measured.forearm ? 'bp-tag-measured' : 'bp-tag-est'}">${curProfile.measured.forearm ? '✓ Đã đo' : 'Ước tính'}</span>
+      </div>
+
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:6px;" class="tabular">
+        <div>
+          <span style="font-size:28px;font-weight:700;letter-spacing:-0.025em;">${curFa.toFixed(1)}</span>
+          <span style="font-size:15px;color:var(--label-secondary);"> / ${targetFa.toFixed(1)} cm</span>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:13px;font-weight:700;color:var(--green);">${Number(remainFa) > 0 ? `Còn +${remainFa} cm` : '✓ Đạt chuẩn 40t'}</div>
+          <div style="font-size:11.5px;color:var(--label-secondary);margin-top:1px;">Hôm nay: ${doneSets}/${totalSets} hiệp · ${faBurnedKcal} kcal</div>
+        </div>
+      </div>
+
+      <div class="apple-progress-track" style="height:6px;margin:10px 0;">
+        <div class="apple-progress-fill" style="width:${faPct}%;"></div>
+      </div>
+
+      <div style="font-size:12px;color:var(--label-secondary);line-height:1.4;" class="tabular">
+        <strong>Độ phủ 4 mặt cẳng tay (${zonesDoneCount}/4):</strong> Không cần tập hết 5 bài 1 lúc — cuối buổi chính chỉ cần chọn thêm <strong>1–2 bài còn khuyết</strong> (tổng ~8 phút) là cẳng tay lên gân đặc chắc.
+      </div>
+
+      <div class="forearm-zone-grid tabular">
+        ${zones.map(z => `
+          <div class="forearm-zone-chip ${z.done ? 'done' : ''}">
+            <div class="fz-top">
+              <span>${z.title}</span>
+              <span style="color:${z.done ? 'var(--green)' : 'var(--label-tertiary)'};">${z.done ? '✓' : '○'}</span>
+            </div>
+            <div class="fz-sub">${z.sub}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    ${cardsHtml}
+
+    <div class="section-header">
+      <span class="section-title">Đo nhanh Cẳng tay gồng (cm)</span>
+      <span class="section-meta">Đích 40t: 33.0 cm</span>
+    </div>
+    <div class="ios-list tabular">
+      <div class="ios-input-row">
+        <label for="faQuickInput">Chu vi cẳng tay lớn nhất</label>
+        <input type="text" inputmode="decimal" id="faQuickInput" placeholder="${curFa.toFixed(1)}">
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+      <button class="btn-secondary-apple" style="color:var(--green);" onclick="saveQuickForearmCm()">Lưu số đo cm</button>
+      <button class="btn-primary-apple" onclick="saveTodayWorkout()">Lưu buổi tập</button>
     </div>
   `;
 }
@@ -3953,8 +4161,8 @@ function renderCardioBodyTab() {
       tag: badgeTag(curProfile.measured.forearm),
       curStr: `${curProfile.measured.forearm ? '' : '~'}${curProfile.forearm.toFixed(1)} / ${curProfile.arm.toFixed(1)}`,
       targetStr: `${GOLDEN_40_TARGETS.forearm.toFixed(1)} / ${GOLDEN_40_TARGETS.arm.toFixed(1)} cm`,
-      sub: `Cẳng tay = 90% Bắp tay · EX14 Farmer Hold + EX11 Cuộn búa`,
-      action: `openDetailSheet('EX14')`
+      sub: `Cẳng tay = 90% Bắp tay · Chạm mở Tab 5 bài Cẳng tay →`,
+      action: `switchTab('forearms')`
     },
     {
       title: 'Vòng Đùi săn gọn',
@@ -4365,10 +4573,10 @@ async function saveWebhookUrl() {
 
 async function copyAppsScriptCode() {
   try {
-    const res = await fetch('./google-apps-script.gs?v=34', { cache: 'no-store' });
+    const res = await fetch('./google-apps-script.gs?v=35', { cache: 'no-store' });
     const code = await res.text();
     await navigator.clipboard.writeText(code);
-    showToast('Đã sao chép mã Google Apps Script v34');
+    showToast('Đã sao chép mã Google Apps Script v35');
   } catch (e) {
     showToast('Mở file google-apps-script.gs để chép mã');
   }
@@ -4418,6 +4626,7 @@ function render() {
 
   const titles = {
     today: 'Tập luyện',
+    forearms: 'Cẳng tay thép',
     progress: 'Tiến độ',
     cardio: 'Mục tiêu & Form 40t',
     library: 'Thư viện'
@@ -4426,6 +4635,7 @@ function render() {
 
   if (!content) return;
   if (state.activeTab === 'today') content.innerHTML = renderTodayTab();
+  else if (state.activeTab === 'forearms') content.innerHTML = renderForearmTab();
   else if (state.activeTab === 'progress') content.innerHTML = renderProgressTab();
   else if (state.activeTab === 'cardio') content.innerHTML = renderCardioBodyTab();
   else if (state.activeTab === 'library') content.innerHTML = renderLibraryTab();
@@ -4463,7 +4673,7 @@ window.addEventListener('DOMContentLoaded', () => {
       refreshing = true;
       window.location.reload();
     });
-    navigator.serviceWorker.register('./sw.js?v=34', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('./sw.js?v=35', { updateViaCache: 'none' })
       .then((reg) => {
         reg.update();
       })
